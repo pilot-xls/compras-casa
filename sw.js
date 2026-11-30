@@ -1,5 +1,6 @@
 'use strict';
-const CACHE = 'compras-v7';
+// Atualiza os recursos offline para a nova interface.
+const CACHE = 'compras-v8-ios';
 const ASSETS = ['./', 'index.html', 'catalog.js', 'lib.js', 'sync.js', 'app.js', 'style.css',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
