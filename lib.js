@@ -141,20 +141,65 @@
     if (!d || !(d.preco > 0)) return null;
     const at = Date.parse(d.em || (api.online && api.online.atualizado) || 0) || 0;
     if ((now || Date.now()) - at > 14 * 864e5) return null; // demasiado antigo
-    return { store: storeId, price: d.preco, promo: !!d.promo, before: d.antes || null, source: 'online', name: d.nome, size: d.tamanho, url: d.url, at };
+    return { store: storeId, price: d.preco, promo: !!d.promo, before: d.antes || null, source: 'online', name: d.nome, size: d.tamanho, url: d.url, at,
+      min: d.min90 || null, avg: d.media90 || null, days: d.dias || 0 };
   }
 
-  // Adaptador de preços. Ordem: o mais recente entre "registado pela família" e "loja online";
-  // simulado só se não houver nenhum dos dois e os simulados estiverem ligados.
-  function pricesFor(state, key, stores, now) {
+  // Média dos preços online (Continente, Pingo Doce, Auchan) de um produto.
+  function onlineAvg(pid, now) {
+    const d = api.online && api.online.produtos && api.online.produtos[pid];
+    if (!d) return null;
+    const v = Object.keys(d).map(s => onlinePrice(pid, s, now)).filter(Boolean).map(x => x.price);
+    return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+  }
+
+  // Estimativa para lojas sem loja online (Lidl, Aldi, …): relação mediana entre os preços que a família
+  // registou nessa loja e a média online do mesmo produto. Só existe com pelo menos 3 comparações reais.
+  const EST_MIN = 3;
+  function storeRatio(state, storeId, now) {
+    const latest = new Map();
+    const lim = (now || Date.now()) - PRICE_MAX_AGE_DAYS * 864e5;
+    for (const r of state.prices) {
+      if (r.deleted || r.store !== storeId || r.key.startsWith('x:') || r.updatedAt < lim) continue;
+      const cur = latest.get(r.key);
+      if (!cur || r.updatedAt >= cur.updatedAt) latest.set(r.key, r);
+    }
+    const ratios = [];
+    for (const [key, r] of latest) {
+      const avg = onlineAvg(key, now);
+      if (avg) ratios.push(r.price / avg);
+    }
+    if (ratios.length < EST_MIN) return { ratio: null, n: ratios.length };
+    ratios.sort((a, b) => a - b);
+    const m = ratios.length >> 1;
+    const ratio = ratios.length % 2 ? ratios[m] : (ratios[m - 1] + ratios[m]) / 2;
+    return { ratio, n: ratios.length };
+  }
+
+  function estimated(state, pid, storeId, now) {
+    const avg = onlineAvg(pid, now);
+    if (!avg) return null;
+    const { ratio, n } = storeRatio(state, storeId, now);
+    if (!ratio) return null;
+    return { store: storeId, price: Math.round(avg * ratio * 100) / 100, promo: false, source: 'estimado', n, ratio };
+  }
+
+  // Adaptador de preços, por loja:
+  //   1. o mais recente entre "registado pela família" (real) e "loja online" (real)
+  //   2. senão, estimativa (só lojas sem preço online e com >= 3 registos reais da família)
+  //   3. senão, simulado (se ligado) — marcado ref:true, só para referência, nunca conta nas contas
+  // opts.decide = true devolve só preços que podem decidir onde comprar (sem simulados).
+  function pricesFor(state, key, stores, now, opts) {
     const pid = key.startsWith('x:') ? null : key;
+    const decide = opts && opts.decide;
     const out = [];
     for (const s of stores) {
       const fam = familyPrice(state, key, s, now);
       const onl = pid ? onlinePrice(pid, s, now) : null;
       let pr = fam && onl ? (fam.at >= onl.at ? fam : onl) : (fam || onl);
-      if (!pr && pid && api.useSimulated) pr = simulated(pid, s);
-      if (pr) out.push(pr);
+      if (!pr && pid) pr = estimated(state, pid, s, now);
+      if (!pr && pid && api.useSimulated && !decide) pr = Object.assign(simulated(pid, s) || {}, { ref: true });
+      if (pr && pr.price) out.push(pr);
     }
     return out.sort((a, b) => a.price - b.price);
   }
@@ -191,7 +236,7 @@
     const need = alive(state.items).filter(i => i.houseId === houseId && NEEDS(i.status));
     const buyHere = [], later = [], unknown = [];
     for (const it of need) {
-      const prices = pricesFor(state, keyOf(it), stores, now);
+      const prices = pricesFor(state, keyOf(it), stores, now, { decide: true });
       const mine = prices.find(p => p.store === here);
       if (!prices.length) { unknown.push({ item: it }); continue; }
       const best = prices[0];
@@ -211,7 +256,7 @@
     return stores.map(s => {
       let total = 0, known = 0;
       for (const it of need) {
-        const p = pricesFor(state, keyOf(it), [s], now)[0];
+        const p = pricesFor(state, keyOf(it), [s], now, { decide: true })[0];
         if (p) { total += p.price; known++; }
       }
       return { store: s, total: Math.round(total * 100) / 100, known, count: need.length };
@@ -242,7 +287,7 @@
     useSimulated: false,
     online: null,
     STATUS, NEEDS, uid, norm, byId, emptyShared, sanitize, mergeInto, prune, exportShared, alive, touch,
-    addHouse, addItem, keyOf, simulated, familyPrice, onlinePrice, pricesFor, addPrice, search, planFor, basketByStore, eur, imageFor, iconFor, inviteCode, readInvite
+    addHouse, addItem, keyOf, simulated, familyPrice, onlinePrice, onlineAvg, storeRatio, estimated, pricesFor, addPrice, search, planFor, basketByStore, eur, imageFor, iconFor, inviteCode, readInvite
   };
   root.CCLib = api;
   if (typeof module !== 'undefined') module.exports = api;

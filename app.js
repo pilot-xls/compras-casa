@@ -122,12 +122,23 @@
     return `<span class="store" style="--sc:${s ? s.color : '#888'}">${esc(storeName(id))}</span>`;
   };
   const SRC = {
-    simulado: '<span class="sim" title="Preço simulado, não é real">sim.</span>',
+    simulado: '<span class="sim" title="Preço simulado, não é real. Não conta para escolher a loja.">sim.</span>',
+    estimado: '<span class="est" title="Estimativa a partir dos preços que a família registou nesta loja">estim.</span>',
     familia: '<span class="real" title="Registado pela família">✓</span>',
     online: '<span class="onl" title="Preço da loja online">online</span>'
   };
   const priceTag = p => `${p.before ? `<s class="muted">${L.eur(p.before)}</s> ` : ''}${L.eur(p.price)}${p.promo ? ' <span class="promo">promo</span>' : ''} ${SRC[p.source] || ''}`;
-  const priceLine = (p, extra) => `<div class="row line${extra || ''}"><span class="grow">${storeChip(p.store)}${p.source === 'online' && p.name && /^https:\/\//.test(p.url || '') ? `<br><a class="pname" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}${p.size ? ' · ' + esc(p.size) : ''}</a>` : ''}</span><span class="pr">${priceTag(p)}</span></div>`;
+  // Linha extra com o histórico (online) ou a base da estimativa.
+  const priceNote = p => {
+    if (p.source === 'online' && p.days >= 2) {
+      const good = p.avg && p.price <= p.avg * 0.95;
+      return `<span class="hist${good ? ' good' : ''}">${good ? '👍 abaixo da média · ' : ''}mín. ${L.eur(p.min)} · média ${L.eur(p.avg)} (${p.days} dias)</span>`;
+    }
+    if (p.source === 'estimado') return `<span class="hist">estimado com ${p.n} preços registados aqui (${Math.round((p.ratio - 1) * 100)}% vs. online)</span>`;
+    if (p.ref) return '<span class="hist">simulado · só referência</span>';
+    return '';
+  };
+  const priceLine = (p, extra) => `<div class="row line${extra || ''}${p.ref ? ' ref' : ''}"><span class="grow">${storeChip(p.store)}${p.source === 'online' && p.name && /^https:\/\//.test(p.url || '') ? `<br><a class="pname" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}${p.size ? ' · ' + esc(p.size) : ''}</a>` : ''}${priceNote(p) ? '<br>' + priceNote(p) : ''}</span><span class="pr">${priceTag(p)}</span></div>`;
 
   const thumb = (key, cat) => {
     const img = L.imageFor(key);
@@ -312,7 +323,7 @@
       return `<div class="card prod" data-key="${esc(key)}" data-name="${esc(name)}" data-cat="${esc(cat)}" data-pid="${esc(pid || '')}">
         <div class="row">${thumb(key, cat)}<div class="grow"><b>${esc(name)}</b>${unit ? ` <span class="muted">${esc(unit)}</span>` : ''}</div>
         ${it ? `<span class="chip ${L.STATUS[it.status].cls}">${L.STATUS[it.status].label}</span>` : ''}</div>
-        ${prices.length ? `<div class="prices">${prices.map((p, i) => priceLine(p, i === 0 && prices.length > 1 ? ' cheapest' : '')).join('')}</div>` : '<p class="muted small">Sem preços conhecidos. Regista um quando o vires na loja.</p>'}
+        ${prices.length ? `<div class="prices">${prices.map(p => priceLine(p, !p.ref && p === prices.find(x => !x.ref) && prices.filter(x => !x.ref).length > 1 ? ' cheapest' : '')).join('')}</div>` : '<p class="muted small">Sem preços conhecidos. Regista um quando o vires na loja.</p>'}
         <div class="row gap"><button class="primary" data-add="comprar">${it ? 'Marcar Comprar' : '＋ Comprar'}</button>${it ? '' : '<button data-add="ha">＋ Já há</button>'}<span class="grow"></span><button data-price>€ Registar preço</button></div></div>`;
     };
     const exact = res.some(p => L.norm(p.name) === L.norm(q));
@@ -383,8 +394,11 @@
       <h3>Preços</h3>
       <div class="card">
         <p class="small"><b>Online</b>: ${L.online && L.online.atualizado ? 'lidos ' + esc(new Date(L.online.atualizado).toLocaleString('pt-PT', { dateStyle: 'short', timeStyle: 'short' })) : 'ainda sem leitura'} <button id="onr">Atualizar</button></p>
-        <p class="muted small">Continente, Pingo Doce e Auchan: preço da loja online, lido 1x por dia (pode diferir da loja física). Lidl e Aldi não vendem online, por isso só têm preço quando alguém o regista (✓). Entre online e ✓ vale o mais recente.</p>
-        <label class="switch">Mostrar preços simulados quando não há outro<input type="checkbox" id="sim"${local.simulated ? ' checked' : ''}></label></div>
+        <p class="muted small"><b>online</b> = loja online (Continente, Pingo Doce, Auchan), lido 1x por dia, com mínimo e média dos últimos 90 dias. <b>✓</b> = registado pela família. Entre os dois vale o mais recente.<br>
+        <b>estim.</b> = estimativa para lojas sem preço online (Lidl, Aldi…): a média online × a diferença habitual dessa loja, calculada com os preços que vocês lá registaram. Só aparece com 3 ou mais registos nessa loja. Conta para escolher a loja.<br>
+        <b>sim.</b> = simulado, inventado. Só referência: nunca conta para escolher a loja nem para os totais.</p>
+        ${estSummary()}
+        <label class="switch">Mostrar preços simulados (só referência)<input type="checkbox" id="sim"${local.simulated ? ' checked' : ''}></label></div>
       <h3>Partilha com a família</h3>
       <div class="card">
         <p class="muted small">A lista fica num ficheiro de um repositório GitHub <b>privado</b>. Cada telemóvel precisa do repositório e de um token com acesso "Contents: Read and write" só a esse repositório.</p>
@@ -406,6 +420,13 @@
       <h3>Cópia de segurança</h3>
       <div class="card row gap"><button id="exp">Exportar</button><button id="imp">Importar</button><input type="file" id="impf" accept="application/json" class="hidden"></div>
       <p class="muted small center">Compras casa · v1</p>`;
+  }
+  function estSummary() {
+    const rows = STORES.filter(s => !['continente', 'pingodoce', 'auchan'].includes(s.id)).map(s => {
+      const r = L.storeRatio(shared, s.id);
+      return `<div class="row line small"><span class="grow">${storeChip(s.id)}</span>${r.ratio ? `${r.ratio < 1 ? '' : '+'}${Math.round((r.ratio - 1) * 100)}% vs. online (${r.n} registos)` : `<span class="muted">${r.n}/3 registos para estimar</span>`}</div>`;
+    });
+    return `<div class="estbox">${rows.join('')}</div>`;
   }
   function bindSettings() {
     $('#unb').onclick = () => { local.user = $('#un').value.trim(); saveLocal(); toast('Nome guardado.'); render(); };

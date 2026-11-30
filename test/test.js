@@ -186,5 +186,51 @@ const t = (name, fn) => Promise.resolve().then(fn).then(() => { n++; console.log
     assert.throws(() => L.readInvite('lixo', S.b64dec));
   });
 
+  await t('simulados: só referência, nunca contam no plano nem nos totais', () => {
+    const s = L.emptyShared();
+    const h = L.addHouse(s, 'Casa', 'Ana');
+    L.addItem(s, h.id, { productId: 'arroz-agulha' }, 'Ana');
+    L.online = null; L.useSimulated = true;
+    const all = L.pricesFor(s, 'arroz-agulha', ids);
+    assert(all.length === ids.length && all.every(p => p.ref && p.source === 'simulado'));
+    assert.strictEqual(L.pricesFor(s, 'arroz-agulha', ids, undefined, { decide: true }).length, 0);
+    const plan = L.planFor(s, h.id, 'lidl', ids);
+    assert.strictEqual(plan.unknown.length, 1); assert.strictEqual(plan.buyHere.length, 0);
+    assert(L.basketByStore(s, h.id, ids).every(b => b.known === 0));
+  });
+
+  await t('estimativa Lidl: precisa de 3 registos, usa a relação mediana', () => {
+    const hoje = new Date().toISOString().slice(0, 10);
+    const on = (c, p) => ({ continente: { preco: c, em: hoje }, pingodoce: { preco: p, em: hoje } });
+    L.online = { produtos: { 'arroz-agulha': on(1.0, 1.2), 'acucar': on(1.0, 1.0), 'sal': on(0.5, 0.5), 'farinha': on(2.0, 2.0), 'oleo': on(2.0, 2.0) } };
+    L.useSimulated = false;
+    const s = L.emptyShared();
+    L.addPrice(s, 'acucar', 'lidl', 0.9, false, 'Ana');   // 0,90
+    L.addPrice(s, 'sal', 'lidl', 0.4, false, 'Ana');      // 0,80
+    assert.strictEqual(L.estimated(s, 'oleo', 'lidl'), null, 'só 2 registos');
+    L.addPrice(s, 'farinha', 'lidl', 1.7, false, 'Ana');  // 0,85
+    const e = L.estimated(s, 'oleo', 'lidl');
+    assert.strictEqual(e.source, 'estimado'); assert.strictEqual(e.n, 3); assert.strictEqual(e.price, 1.7);
+    const p = L.pricesFor(s, 'arroz-agulha', ['lidl'], undefined, { decide: true })[0];
+    assert.strictEqual(p.source, 'estimado'); assert.strictEqual(p.price, 0.94); // média 1,10 × 0,85
+    assert.strictEqual(L.pricesFor(s, 'acucar', ['lidl'])[0].source, 'familia', 'registo real ganha à estimativa');
+    L.online = null;
+  });
+
+  await t('histórico: acumula por dia, guarda 90 dias, calcula mínimo e média', () => {
+    const { updateHistory } = require('../scripts/precos.js');
+    let hist = { 'sal': { lidl: [['2000-01-01', 9, 0]] } };
+    const mk = (d, p) => ({ produtos: { sal: { continente: { preco: p, promo: false, em: d } } } });
+    hist = updateHistory(hist, mk('2026-11-28', 0.60), '2026-11-28');
+    hist = updateHistory(hist, mk('2026-11-29', 0.40), '2026-11-29');
+    const out = mk('2026-11-30', 0.50);
+    hist = updateHistory(hist, out, '2026-11-30');
+    hist = updateHistory(hist, out, '2026-11-30'); // repetir no mesmo dia não duplica
+    assert.strictEqual(hist.sal.continente.length, 3);
+    assert(!hist.sal.lidl, 'mais de 90 dias sai');
+    const e = out.produtos.sal.continente;
+    assert.strictEqual(e.min90, 0.4); assert.strictEqual(e.media90, 0.5); assert.strictEqual(e.dias, 3);
+  });
+
   console.log(`\n${n} testes passaram`);
 })();

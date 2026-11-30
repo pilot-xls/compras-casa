@@ -79,6 +79,38 @@ async function discover(store, pid, rule, urls) {
   return ok[0] || null;
 }
 
+// Histórico: { produto: { loja: [[data, preço, promo(0/1)], ...] } }, só dias lidos hoje, até 90 dias.
+// Junta a cada preço de hoje o mínimo e a média dos últimos 90 dias.
+const HIST_DAYS = 90;
+function updateHistory(hist, out, hoje) {
+  const lim = new Date(Date.parse(hoje) - HIST_DAYS * 864e5).toISOString().slice(0, 10);
+  for (const [pid, lojas] of Object.entries(out.produtos)) {
+    for (const [store, e] of Object.entries(lojas)) {
+      if (e.em !== hoje) continue; // preço antigo mantido: não entra no histórico de hoje
+      const h = ((hist[pid] = hist[pid] || {})[store] = (hist[pid][store] || []).filter(x => x[0] !== hoje));
+      h.push([hoje, e.preco, e.promo ? 1 : 0]);
+    }
+  }
+  for (const pid of Object.keys(hist)) {
+    for (const store of Object.keys(hist[pid])) {
+      hist[pid][store] = hist[pid][store].filter(x => x[0] >= lim).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+      if (!hist[pid][store].length) delete hist[pid][store];
+    }
+    if (!Object.keys(hist[pid]).length) delete hist[pid];
+  }
+  for (const [pid, lojas] of Object.entries(out.produtos)) {
+    for (const [store, e] of Object.entries(lojas)) {
+      const h = (hist[pid] && hist[pid][store]) || [];
+      if (!h.length) continue;
+      const v = h.map(x => x[1]);
+      e.min90 = Math.min(...v);
+      e.media90 = Math.round(v.reduce((a, b) => a + b, 0) / v.length * 100) / 100;
+      e.dias = h.length;
+    }
+  }
+  return hist;
+}
+
 async function main() {
   const soPrecos = process.argv.includes('--so-precos');
   const regras = readJson('precos/regras.json', {});
@@ -131,8 +163,11 @@ async function main() {
   }
   const n = Object.values(out.produtos).reduce((s, x) => s + Object.keys(x).length, 0);
   if (n === 0) { console.error('\nNenhum preço lido (bloqueado ou os sites mudaram). precos.json não foi alterado.'); process.exit(1); }
+  const hist = updateHistory(readJson('precos/historico.json', {}), out, hoje);
+  writeJson('precos/historico.json', hist);
   writeJson('precos.json', out);
   console.log(`\n${n} preços gravados em precos.json`);
 }
 
+module.exports = { updateHistory };
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });

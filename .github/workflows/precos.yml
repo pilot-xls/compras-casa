@@ -29,7 +29,7 @@ jobs:
         run: |
           git config user.name "compras-casa-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add precos.json precos/urls.json
+          git add precos.json precos/urls.json precos/historico.json
           if git diff --cached --quiet; then echo "Sem alterações"; exit 0; fi
           git commit -m "Preços atualizados $(date -u +%F)"
           git push

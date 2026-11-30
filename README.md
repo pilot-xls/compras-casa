@@ -32,7 +32,9 @@ GitHub Action (todos os dias 05:17 UTC)
 - **online**: preço da loja online, lido 1x por dia. Pode ser diferente na loja física.
 - **✓**: preço registado por alguém da família. Entre online e ✓ vale o mais recente.
 - **Lidl e Aldi** não vendem online em Portugal: só têm preço quando alguém o regista.
-- **sim.**: preço simulado, desligado por omissão (Definições → Preços).
+- **estim.**: estimativa para lojas sem preço online (Lidl, Aldi, Mercadona, Intermarché): média online × relação mediana entre os preços que a família registou nessa loja e os online. Só com 3 ou mais registos nessa loja.
+- **sim.**: preço simulado, desligado por omissão. Quando ligado, é só referência: nunca conta para escolher a loja nem para os totais.
+- `precos/historico.json` guarda 90 dias de preços online; cada preço leva o mínimo e a média desse período.
 - Respeita o `robots.txt` das lojas, só lê páginas de produto (nunca a pesquisa), um pedido de cada vez com 1,5 s de pausa, identificando-se no User-Agent.
 - `precos/regras.json` diz como encontrar cada produto (palavras e tamanho); entre os produtos com o tamanho certo escolhe o mais barato (normalmente a marca própria).
 - `precos/urls.json` guarda o produto escolhido em cada loja. Para fixar outro, troca o `url` e põe `"fixo": true`.

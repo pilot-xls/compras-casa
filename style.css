@@ -123,3 +123,8 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: v
 .need a.row { color: var(--text); text-decoration: none; gap: 10px; }
 .need .thumb { width: 36px; height: 36px; }
 .need .more { display: block; text-align: center; padding-top: 8px; font-size: 13px; }
+.est { font-size: 10.5px; color: var(--cpfg); background: var(--cpbg); border: 1px solid var(--cp); border-radius: 5px; padding: 0 4px; font-weight: 600; }
+.hist { font-size: 11px; color: var(--muted); }
+.hist.good { color: var(--ha); font-weight: 600; }
+.line.ref { opacity: .55; }
+.estbox { margin: 6px 0; }
