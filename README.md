@@ -3,11 +3,19 @@
 PWA de lista de compras partilhada pela família. HTML/CSS/JS sem build, publicada no GitHub Pages.
 
 ## Páginas
-- **Início**: resumo (Comprar / Não há / Há), botões "O que comprar aqui" por supermercado, custo estimado por loja, últimas alterações.
-- **Lista**: produtos da casa atual por categoria; cada pessoa muda o estado (Há / Não há / Comprar).
+- **Painel**: contadores (Comprar / Não há / Há), botão "Vou às compras", mosaicos do que falta, custo estimado de tudo numa só loja e atividade da família.
+- **Quadro**: os produtos são mosaicos com foto e etiqueta de prateleira (estado + preço mais barato). Dois modos:
+  - **Em casa**: colunas por estado (Comprar / Não há / Há). Cada mosaico tem um botão com o passo seguinte: "Comprei ✓", "Comprar" ou "Acabou".
+  - **Na loja**: colunas por supermercado, cada uma com o que é mais barato lá e o total; "✓ No carrinho" passa a Há para todos.
+  - Muda de coluna na barra de baixo ou a deslizar para o lado. Cada alteração tem "Desfazer" durante 4 s. Tocar na foto ou no nome abre os detalhes e preços.
 - **Pesquisar**: escreve "sumol" e vês os preços de referência por supermercado; adiciona à lista ou regista o preço que viste.
-- **Loja** (`#/loja/lidl`, …): o que comprar nesta loja (mais barato aqui ou em promoção). O resto fica para a loja onde é mais barato.
+- **Loja** (`#/loja/lidl`, …): plano completo para esta loja (mais barato aqui ou em promoção). O resto fica para a loja onde é mais barato.
 - **Definições**: o teu nome, casas (criar, renomear, apagar), supermercados, preços, partilha e cópia de segurança.
+
+```
+Painel ──► Vou às compras ──► Quadro NA LOJA (colunas = supermercados) ──► ✓ No carrinho = Há
+   └─► Quadro EM CASA (colunas = estados): Acabou ──► Comprar ──► Comprei ✓ ──► Há
+```
 
 ## Como funciona
 ```

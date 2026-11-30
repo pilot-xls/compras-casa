@@ -7,7 +7,7 @@
 
   // ---------- estado ----------
   let shared = L.emptyShared();
-  let local = { v: 2, user: '', house: null, stores: STORES.map(s => s.id), simulated: false, filter: 'todos' };
+  let local = { v: 2, user: '', house: null, stores: STORES.map(s => s.id), simulated: false, filter: 'todos', mode: 'casa', col: 'comprar', scol: null };
   let syncCfg = null;
   let syncInfo = { status: 'off', lastOk: null, error: null };
   let syncing = false, again = false, pushTimer = null;
@@ -102,12 +102,19 @@
     if (h < 24) return `há ${h} h`;
     return `há ${Math.round(h / 24)} d`;
   };
-  function toast(msg) {
+  function toast(msg, undo) {
     const t = $('#toast');
     t.textContent = msg;
+    if (undo) {
+      const b = document.createElement('button');
+      b.textContent = 'Desfazer';
+      b.onclick = () => { t.classList.add('hidden'); undo(); };
+      t.appendChild(b);
+    }
+    t.classList.toggle('undo', !!undo);
     t.classList.remove('hidden');
     clearTimeout(toast.t);
-    toast.t = setTimeout(() => t.classList.add('hidden'), 2200);
+    toast.t = setTimeout(() => t.classList.add('hidden'), undo ? 4000 : 2200);
   }
   function modal(html, onMount) {
     const m = $('#modal');
@@ -149,9 +156,9 @@
   // Imagem que não carrega: troca pelo ícone da categoria.
   document.addEventListener('error', e => {
     const t = e.target;
-    if (t && t.tagName === 'IMG' && t.classList.contains('thumb')) {
+    if (t && t.tagName === 'IMG' && (t.classList.contains('thumb') || t.classList.contains('pic'))) {
       const sp = document.createElement('span');
-      sp.className = 'thumb ic'; sp.textContent = t.dataset.ic || '🛒';
+      sp.className = (t.classList.contains('pic') ? 'pic' : 'thumb') + ' ic'; sp.textContent = t.dataset.ic || '🛒';
       t.replaceWith(sp);
     }
   }, true);
@@ -181,7 +188,7 @@
     d.className = 'sync s-' + syncInfo.status;
   }
   function paintNav(route) {
-    const items = [['#/', '🏠', 'Início'], ['#/lista', '📋', 'Lista'], ['#/pesquisa', '🔍', 'Pesquisar'], ['#/definicoes', '⚙️', 'Definições']];
+    const items = [['#/', '🏠', 'Painel'], ['#/lista', '▦', 'Quadro'], ['#/pesquisa', '🔍', 'Pesquisar'], ['#/definicoes', '⚙️', 'Definições']];
     $('#nav').innerHTML = items.map(([h, i, t]) => `<a href="${h}" class="${route === h || (h !== '#/' && route.startsWith(h)) ? 'on' : ''}"><span>${i}</span>${t}</a>`).join('');
   }
   const go = h => { location.hash = h; };
@@ -212,72 +219,163 @@
     };
   }
 
+  // ---------- quadro (Painel e Quadro) ----------
+  const COLS = ['comprar', 'nao', 'ha'];
+  const SHORT = { continente: 'Continente', pingodoce: 'P. Doce', auchan: 'Auchan', lidl: 'Lidl', aldi: 'Aldi', mercadona: 'Mercadona', intermarche: 'Intermarché' };
+  const houseItems = h => L.alive(shared.items).filter(i => i.houseId === h.id);
+  const bestPrice = i => L.pricesFor(shared, L.keyOf(i), storeIds(), undefined, { decide: true })[0] || null;
+  const SRCTXT = { online: 'online', familia: '✓', estimado: 'estim.' };
+
+  const pic = i => {
+    const img = L.imageFor(L.keyOf(i));
+    return img ? `<img class="pic" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-ic="${L.iconFor(i.cat)}">`
+      : `<span class="pic ic">${L.iconFor(i.cat)}</span>`;
+  };
+
+  // Mosaico de prateleira: foto, nome, etiqueta (estado + preço) e um botão com o passo seguinte.
+  // Na loja o botão é sempre "No carrinho" (passa a Há).
+  function tile(i, inStore, price) {
+    const p = price === undefined ? bestPrice(i) : price;
+    const step = inStore ? { to: 'ha', label: '✓ No carrinho' } : L.NEXT_STEP[i.status];
+    return `<div class="tile ${L.STATUS[i.status].cls}${i.id === tile.flash ? ' flash' : ''}" data-id="${esc(i.id)}">
+      <button class="tpic" data-edit aria-label="Detalhes de ${esc(i.name)}">${pic(i)}</button>
+      <button class="tname" data-edit>${esc(i.name)}<span>${esc(i.qty || '')}${i.note ? (i.qty ? ' · ' : '') + esc(i.note) : ''}</span></button>
+      <div class="shelf"><span class="tag">${L.STATUS[i.status].label}</span><span class="tp">${p ? `${L.eur(p.price)}${p.promo ? ' <span class="promo">promo</span>' : ''}<small>${esc(SHORT[p.store] || storeName(p.store))}${SRCTXT[p.source] ? ' · ' + SRCTXT[p.source] : ''}</small>` : '<small>sem preço</small>'}</span></div>
+      <button class="act to-${step.to}" data-act="${step.to}">${step.label}</button></div>`;
+  }
+  const grid = list => `<div class="grid">${list.join('')}</div>`;
+  const emptyCol = (t, s) => `<div class="empty board-empty"><div class="ill"><i></i><i></i><i></i></div><b>${t}</b>${s}</div>`;
+
+  function modeToggle() {
+    const m = local.mode === 'loja' ? 'loja' : 'casa';
+    return `<div class="mtog" role="group" aria-label="Modo"><button data-mode="casa" class="${m === 'casa' ? 'on' : ''}">Em casa</button><button data-mode="loja" class="${m === 'loja' ? 'on' : ''}">Na loja</button></div>`;
+  }
+
   function viewDashboard() {
     const h = currentHouse();
     if (!h) return viewNoHouse();
-    const items = L.alive(shared.items).filter(i => i.houseId === h.id);
+    const items = houseItems(h);
     const c = { ha: 0, nao: 0, comprar: 0 };
     items.forEach(i => { c[i.status] = (c[i.status] || 0) + 1; });
-    const baskets = L.basketByStore(shared, h.id, storeIds()).filter(b => b.known).sort((a, b) => a.total - b.total);
+    const need = items.filter(i => L.NEEDS(i.status)).sort((a, b) => a.name.localeCompare(b.name, 'pt'));
+    const baskets = L.basketByStore(shared, h.id, storeIds()).filter(b => b.known).sort((a, b) => b.known - a.known || a.total - b.total);
+    const max = Math.max(1, ...baskets.map(b => b.total));
     const recent = items.slice().sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 5);
-    const nNeed = c.nao + c.comprar;
+    const color = id => (STORES.find(s => s.id === id) || { color: '#888' }).color;
     return `
       ${local.user ? '' : '<div class="card warn">Define o teu nome em <a href="#/definicoes">Definições</a> para a família saber quem alterou o quê.</div>'}
-      <div class="stats">
-        <a class="stat st-comprar" href="#/lista?f=comprar"><b>${c.comprar}</b>Comprar</a>
-        <a class="stat st-nao" href="#/lista?f=nao"><b>${c.nao}</b>Não há</a>
-        <a class="stat st-ha" href="#/lista?f=ha"><b>${c.ha}</b>Há</a>
-      </div>
-      ${nNeed ? `<h3>Para comprar (${nNeed})</h3><div class="card need">${items.filter(i => L.NEEDS(i.status)).sort((a, b) => a.name.localeCompare(b.name, 'pt')).slice(0, 12).map(i => `<a class="row line" href="#/lista?f=falta">${thumb(L.keyOf(i), i.cat)}<span class="grow">${esc(i.name)}${i.qty ? ` <span class="muted">· ${esc(i.qty)}</span>` : ''}</span><span class="chip ${L.STATUS[i.status].cls}">${L.STATUS[i.status].label}</span></a>`).join('')}${nNeed > 12 ? `<a class="more" href="#/lista?f=falta">Ver todos (${nNeed})</a>` : ''}</div>` : ''}
-      <h3>O que comprar aqui</h3>
-      ${nNeed ? `<div class="stores">${stores().map(s => `<a class="storebtn" style="--sc:${s.color}" href="#/loja/${s.id}">${esc(s.name)}</a>`).join('')}</div>` : '<div class="empty small">Nada para comprar. 🎉</div>'}
-      ${baskets.length ? `<h3>Tudo numa só loja (estimativa)</h3><div class="card">${baskets.map((b, i) => `<div class="row line"><span class="grow">${storeChip(b.store)}${i === 0 ? ' <span class="best">mais barato</span>' : ''}</span><span class="muted">${b.known}/${b.count}</span><b>${L.eur(b.total)}</b></div>`).join('')}<small class="muted">Só conta produtos com preço conhecido (online ou registado pela família).</small></div>` : ''}
-      <h3>Últimas alterações</h3>
-      ${recent.length ? `<div class="card">${recent.map(i => `<div class="row line"><span class="dot ${L.STATUS[i.status].cls}"></span><span class="grow">${esc(i.name)}</span><span class="muted">${esc(L.STATUS[i.status].label)} · ${esc(i.by || '')} ${ago(i.updatedAt)}</span></div>`).join('')}</div>` : '<div class="empty small">Ainda não há produtos. <a href="#/pesquisa">Adicionar</a></div>'}`;
+      <div class="counts">${COLS.map(k => `<a class="cnt k-${k}" href="#/lista?f=${k}" data-mode="casa"><b>${c[k]}</b><span>${L.STATUS[k].label}</span></a>`).join('')}</div>
+      ${need.length ? `<button class="go" data-mode="loja" data-to="#/lista"><span>Vou às compras<small>${need.length} produto(s)${baskets[0] ? ` · cesto completo ${L.eur(baskets[0].total)} no ${esc(storeName(baskets[0].store))}` : ''}</small></span><span aria-hidden="true">›</span></button>` : ''}
+      ${need.length ? `<h3>Para comprar</h3><div class="rail">${need.slice(0, 12).map(i => tile(i)).join('')}</div>` : `<div class="card">${emptyCol('Nada em falta', 'Quando alguém marcar "Acabou", aparece aqui.')}</div>`}
+      ${baskets.length ? `<h3>Tudo numa só loja (estimativa)</h3><div class="card bars">${baskets.map(b => `<div class="br"><span>${esc(storeName(b.store))}</span><span class="trk"><i style="width:${Math.max(5, b.total / max * 100)}%;background:${color(b.store)}"></i></span><b>${L.eur(b.total)}</b><small>${b.known} de ${b.count} com preço</small></div>`).join('')}<small class="muted">Conta preços online, registados pela família (✓) e estimados. Os simulados nunca contam.</small></div>` : ''}
+      <h3>Atividade da família</h3>
+      ${recent.length ? `<div class="card">${recent.map(i => `<div class="ev"><i class="dot ${L.STATUS[i.status].cls}"></i><span><b>${esc(i.by || 'Alguém')}</b> · ${esc(i.name)} → ${esc(L.STATUS[i.status].label)} <span class="muted">${ago(i.updatedAt)}</span></span></div>`).join('')}</div>` : '<div class="empty small">Ainda não há produtos. <a href="#/pesquisa">Adicionar</a></div>'}`;
   }
 
   function viewList(params) {
     const h = currentHouse();
     if (!h) return viewNoHouse();
-    if (params.f) { local.filter = params.f; saveLocal(); }
-    const f = local.filter || 'todos';
+    if (params.f) { // links antigos (?f=falta, ?f=nao…) abrem o quadro em casa na coluna certa
+      local.mode = 'casa'; local.col = params.f === 'falta' || params.f === 'todos' ? 'comprar' : (COLS.includes(params.f) ? params.f : 'comprar'); saveLocal();
+      try { history.replaceState(null, '', '#/lista'); } catch { /* sem history: fica o parâmetro */ }
+    }
+    if (!COLS.includes(local.col)) local.col = 'comprar';
     const q = L.norm(viewList.q || '');
-    const items = L.alive(shared.items).filter(i => i.houseId === h.id)
-      .filter(i => f === 'todos' || i.status === f || (f === 'falta' && L.NEEDS(i.status)))
-      .filter(i => !q || L.norm(i.name).includes(q));
-    const groups = {};
-    items.forEach(i => { (groups[i.cat || 'Outros'] = groups[i.cat || 'Outros'] || []).push(i); });
-    const cats = CATEGORIES.filter(c => groups[c]).concat(Object.keys(groups).filter(c => !CATEGORIES.includes(c)));
-    const fl = [['todos', 'Todos'], ['falta', 'Falta'], ['comprar', 'Comprar'], ['nao', 'Não há'], ['ha', 'Há']];
-    return `
-      <div class="row"><input type="text" id="lq" placeholder="Filtrar a lista…" value="${esc(viewList.q || '')}"><a class="btn primary" href="#/pesquisa">＋</a></div>
-      <div class="filters">${fl.map(([k, t]) => `<button data-f="${k}" class="${f === k ? 'on' : ''}">${t}</button>`).join('')}</div>
-      ${cats.length ? cats.map(c => `<h3>${esc(c)}</h3>` + groups[c].sort((a, b) => a.name.localeCompare(b.name, 'pt')).map(itemRow).join('')).join('')
-        : '<div class="empty"><b>Sem produtos aqui</b>Usa <a href="#/pesquisa">Pesquisar</a> para adicionar.</div>'}`;
+    const all = houseItems(h);
+    const items = all.filter(i => !q || L.norm(i.name).includes(q));
+    const head = `<div class="row qhead"><input type="text" id="lq" placeholder="Filtrar…" value="${esc(viewList.q || '')}" autocomplete="off">${modeToggle()}</div>`;
+    let body, dock;
+    if (local.mode === 'loja') {
+      const board = L.boardByStore(shared, h.id, storeIds());
+      const keys = board.columns.map(c => c.store).concat(board.unknown.length ? ['sem'] : []);
+      if (!keys.includes(local.scol)) local.scol = keys[0] || 'sem';
+      const col = board.columns.find(c => c.store === local.scol);
+      const st = STORES.find(s => s.id === local.scol);
+      const list = (col ? col.items : board.unknown).filter(x => !q || L.norm(x.item.name).includes(q));
+      body = !keys.length ? emptyCol('Tudo comprado', 'Não falta nada em nenhuma loja.')
+        : `<div class="shead" style="--sc:${st ? st.color : '#5d6b64'}"><span><b>${st ? 'Comprar no ' + esc(st.name) : 'Sem preço conhecido'}</b><small>${st ? `${list.length} mais barato(s) aqui · <a href="#/loja/${st.id}">ver plano completo</a>` : 'compra onde houver'}</small></span>${col ? `<span class="tot">${L.eur(col.total)}</span>` : ''}</div>
+          ${list.length ? grid(list.map(x => tile(x.item, true, x.price || null))) : emptyCol('Nada aqui', 'Desliza para outra loja.')}`;
+      dock = keys.length ? `<div class="seg" data-swipe="scol" data-keys="${keys.join(',')}">${keys.map(k => {
+        const s = STORES.find(x => x.id === k);
+        const n = k === 'sem' ? board.unknown.length : board.columns.find(c => c.store === k).items.length;
+        return `<button data-scol="${k}" class="${local.scol === k ? 'on' : ''}" style="--sc:${s ? s.color : 'var(--muted)'}"><b>${n}</b>${esc(k === 'sem' ? 'S/ preço' : SHORT[k] || s.name)}</button>`;
+      }).join('')}</div>` : '';
+    } else {
+      const k = local.col;
+      const list = items.filter(i => i.status === k);
+      const groups = {};
+      list.forEach(i => { (groups[i.cat || 'Outros'] = groups[i.cat || 'Outros'] || []).push(i); });
+      const cats = CATEGORIES.filter(c => groups[c]).concat(Object.keys(groups).filter(c => !CATEGORIES.includes(c)));
+      const hint = { comprar: 'Toca em "Comprei ✓" quando meteres no carrinho.', nao: 'O que acabou. "Comprar" põe na lista de compras.', ha: 'O que há em casa. "Acabou" quando terminar.' }[k];
+      body = `<div class="coltitle k-${k}"><b>${L.STATUS[k].label}</b><span>${list.length} produto(s)</span></div><p class="muted small hint">${hint}</p>
+        ${cats.length ? '<div class="sp"></div>' + grid(cats.flatMap(c => groups[c].sort((a, b) => a.name.localeCompare(b.name, 'pt'))).map(i => tile(i)))
+          : emptyCol({ comprar: 'Lista de compras vazia', nao: 'Nada acabou', ha: 'Nada marcado como "Há"' }[k], q ? 'Nenhum produto com esse nome nesta coluna.' : 'Desliza para outra coluna ou <a href="#/pesquisa">adiciona produtos</a>.')}`;
+      const c = { ha: 0, nao: 0, comprar: 0 };
+      items.forEach(i => { c[i.status] = (c[i.status] || 0) + 1; });
+      dock = `<div class="seg" data-swipe="col" data-keys="${COLS.join(',')}">${COLS.map(x => `<button data-col="${x}" class="k-${x}${k === x ? ' on' : ''}"><b>${c[x]}</b>${L.STATUS[x].label}</button>`).join('')}</div>`;
+    }
+    viewList.dock = dock ? `${dock}<a class="addbtn" href="#/pesquisa" aria-label="Adicionar produto">＋</a>` : '';
+    return `${head}<div class="board">${body}</div>`;
   }
-  function itemRow(i) {
-    return `<div class="item ${L.STATUS[i.status].cls}" data-id="${esc(i.id)}">
-      <div class="info row" data-edit>${thumb(L.keyOf(i), i.cat)}<div class="grow"><div class="name">${esc(i.name)}${i.qty ? ` <span class="muted">· ${esc(i.qty)}</span>` : ''}</div>
-      <div class="meta">${esc(i.by || '')} ${ago(i.updatedAt)}${i.note ? ' · ' + esc(i.note) : ''}</div></div></div>
-      <div class="seg3">${Object.keys(L.STATUS).map(k => `<button data-st="${k}" class="${i.status === k ? 'on ' + L.STATUS[k].cls : ''}">${L.STATUS[k].label}</button>`).join('')}</div></div>`;
-  }
+
   function bindList() {
     const lq = $('#lq');
     if (lq) lq.oninput = () => { viewList.q = lq.value; const pos = lq.selectionStart; render(); const n = $('#lq'); n.focus(); n.setSelectionRange(pos, pos); };
-    document.querySelectorAll('.filters button').forEach(b => { b.onclick = () => { local.filter = b.dataset.f; saveLocal(); go('#/lista'); render(); }; });
-    bindItems();
   }
-  function bindItems() {
-    document.querySelectorAll('.item').forEach(el => {
-      const it = shared.items.find(i => i.id === el.dataset.id);
-      if (!it) return;
-      el.querySelectorAll('[data-st]').forEach(b => {
-        b.onclick = () => { it.status = b.dataset.st; L.touch(it, me()); saveShared(); render(); };
-      });
-      const ed = el.querySelector('[data-edit]');
-      if (ed) ed.onclick = () => editItem(it);
+
+  // Mudar estado com "Desfazer".
+  function setStatus(it, to) {
+    if (!it || it.status === to) return;
+    const prev = { status: it.status, by: it.by, updatedAt: it.updatedAt };
+    it.status = to; L.touch(it, me()); saveShared();
+    tile.flash = it.id; render(); tile.flash = null;
+    toast(`${it.name} → ${L.STATUS[to].label}`, () => {
+      it.status = prev.status; L.touch(it, me()); saveShared(); tile.flash = it.id; render(); tile.flash = null;
     });
   }
+
+  // Um só ouvinte para os botões dos mosaicos, modos e colunas (Painel e Quadro).
+  document.addEventListener('click', e => {
+    const v = e.target.closest('#view, #top, #dock');
+    if (!v) return;
+    const md = e.target.closest('[data-mode]');
+    if (md) {
+      local.mode = md.dataset.mode; saveLocal();
+      if (md.dataset.to) { e.preventDefault(); go(md.dataset.to); }
+      if (md.tagName !== 'A') render();
+      return;
+    }
+    const cb = e.target.closest('[data-col]');
+    if (cb) { local.col = cb.dataset.col; saveLocal(); render(); $('#view').scrollTop = 0; return; }
+    const sb = e.target.closest('[data-scol]');
+    if (sb) { local.scol = sb.dataset.scol; saveLocal(); render(); $('#view').scrollTop = 0; return; }
+    const t = e.target.closest('.tile');
+    if (!t) return;
+    const it = shared.items.find(i => i.id === t.dataset.id);
+    if (!it) return;
+    const a = e.target.closest('[data-act]');
+    if (a) return setStatus(it, a.dataset.act);
+    if (e.target.closest('[data-edit]')) editItem(it);
+  });
+
+  // Deslizar para o lado muda de coluna (estado em casa, loja na loja).
+  let sx = null, sy = 0;
+  document.addEventListener('touchstart', e => {
+    sx = e.target.closest('.board') && !e.target.closest('.rail') ? e.touches[0].clientX : null; sy = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (sx == null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
+    const seg = document.querySelector('#dock .seg');
+    if (!seg) return;
+    const keys = seg.dataset.keys.split(','), prop = seg.dataset.swipe;
+    const i = keys.indexOf(local[prop]) + (dx < 0 ? 1 : -1);
+    if (i < 0 || i >= keys.length) return;
+    local[prop] = keys[i]; saveLocal(); render(); $('#view').scrollTop = 0;
+  }, { passive: true });
+
   function editItem(it) {
     const prices = L.pricesFor(shared, L.keyOf(it), storeIds());
     modal(`<h2>${esc(it.name)}</h2>
@@ -524,7 +622,7 @@
     syncInfo.status = 'idle';
     await runSync();
     if (!houses().find(h => h.id === local.house) && houses()[0]) local.house = houses()[0].id;
-    local.filter = 'falta'; saveLocal();
+    local.mode = 'casa'; local.col = 'comprar'; saveLocal();
     location.replace('#/lista?f=falta'); // tira o convite do histórico
     render();
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
@@ -562,11 +660,14 @@
       return;
     }
     if (path.startsWith('#/loja/')) { v.innerHTML = viewStore(path.slice(7)); bindStore(); }
-    else if (path === '#/lista') { v.innerHTML = viewList(params); bindList(); }
+    else if (path === '#/lista') { viewList.dock = ''; v.innerHTML = viewList(params); bindList(); }
     else if (path === '#/pesquisa') { v.innerHTML = viewSearch(); bindSearch(); }
     else if (path === '#/definicoes') { v.innerHTML = viewSettings(); bindSettings(); }
     else { v.innerHTML = viewDashboard(); }
     bindNoHouse();
+    const dk = $('#dock');
+    dk.innerHTML = path === '#/lista' ? viewList.dock || '' : '';
+    dk.classList.toggle('hidden', !dk.innerHTML);
   }
   let lastPath = '';
   window.addEventListener('hashchange', () => {
