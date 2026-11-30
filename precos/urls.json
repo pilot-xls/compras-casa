@@ -852,5 +852,65 @@
    "tamanho": "2L",
    "visto": "2026-11-30T14:52:44.021Z"
   }
+ },
+ "iogurte-grego": {
+  "continente": {
+   "url": "https://www.continente.pt/produto/iogurte-grego-mythos-natural-continente-8966544.html",
+   "nome": "Iogurte Grego Mythos Natural Continente",
+   "tamanho": "emb. 460 gr (4 un)",
+   "visto": "2026-11-30T14:54:07.715Z"
+  },
+  "pingodoce": {
+   "url": "https://www.pingodoce.pt/home/produtos/iogurtes-e-sobremesas/iogurtes/iogurtes-naturais%E2%80%8B/iogurte-grego-natural-acucarado-pack-4-pingo-doce-753134.html",
+   "nome": "Iogurte Grego Natural Açucarado Pack 4",
+   "tamanho": "0.5 Kg",
+   "visto": "2026-11-30T14:55:32.022Z"
+  },
+  "auchan": {
+   "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/magros-e-naturais/iogurte-auchan-grego-natural-acucarado-4x125g/1039534.html",
+   "nome": "Iogurte Auchan Grego Natural Açúcarado 4x125g",
+   "tamanho": "125G",
+   "visto": "2026-11-30T14:56:54.538Z"
+  }
+ },
+ "maionese": {
+  "continente": {
+   "url": "https://www.continente.pt/produto/maionese-sem-gluten-continente-7466427.html",
+   "nome": "Maionese sem Glúten Continente",
+   "tamanho": "emb. 250 ml",
+   "visto": "2026-11-30T14:54:45.584Z"
+  },
+  "pingodoce": {
+   "url": "https://www.pingodoce.pt/home/produtos/mercearia/temperos-e-molhos/maionese-mostarda-e-ketchup/maionese-baixo-teor-de-sal-com-tomilho-top-down-pingo-doce-897433.html",
+   "nome": "Maionese Baixo Teor de Sal com Tomilho Top Down",
+   "tamanho": "0.25 Kg",
+   "visto": "2026-11-30T14:56:06.573Z"
+  },
+  "auchan": {
+   "url": "https://www.auchan.pt/pt/alimentacao/mercearia/maionese-ketchup-mostarda-e-especialidades/maionese-ketchup-e-mostarda/maionese-top-down-260ml-auchan/3923406.html",
+   "nome": "Maionese Top Down 260ml Auchan",
+   "tamanho": "260ML",
+   "visto": "2026-11-30T14:57:30.533Z"
+  }
+ },
+ "bolachas-maria": {
+  "continente": {
+   "url": "https://www.continente.pt/produto/bolacha-maria-moida-vieira-8059874.html",
+   "nome": "Bolacha Maria Moída Vieira",
+   "tamanho": "emb. 200 gr",
+   "visto": "2026-11-30T14:54:57.628Z"
+  },
+  "pingodoce": {
+   "url": "https://www.pingodoce.pt/home/produtos/bolachas-cereais-e-guloseimas/bolachas-e-biscoitos/maria-manteiga-e-classicas/bolacha-maria-pingo-doce-808838.html",
+   "nome": "Bolacha Maria",
+   "tamanho": "0.2 Kg",
+   "visto": "2026-11-30T14:56:17.061Z"
+  },
+  "auchan": {
+   "url": "https://www.auchan.pt/pt/alimentacao/mercearia/bolachas-e-bolos/bolacha-maria-manteiga-e-sortidos/bolacha-cuetara-maria-200g/55274.html",
+   "nome": "Bolacha Cuétara Maria 200g",
+   "tamanho": "200G",
+   "visto": "2026-11-30T14:57:42.511Z"
+  }
  }
 }

@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-30T14:34:13.030Z",
+ "atualizado": "2026-11-30T14:53:47.653Z",
  "fonte": "Páginas de produto das lojas online, lidas 1x por dia",
  "lojas": [
   "continente",
@@ -12,7 +12,7 @@
     "preco": 0.87,
     "antes": null,
     "promo": false,
-    "nome": "Leite Meio Gordo A&ccedil;ores com Tampa Rosca Continente",
+    "nome": "Leite Meio Gordo Açores com Tampa Rosca Continente",
     "tamanho": "emb. 1 lt",
     "url": "https://www.continente.pt/produto/leite-meio-gordo-acores-com-tampa-rosca-continente-8912985.html",
     "em": "2026-11-30"
@@ -41,7 +41,7 @@
     "preco": 0.87,
     "antes": null,
     "promo": false,
-    "nome": "Leite Magro A&ccedil;ores com Tampa Rosca Continente",
+    "nome": "Leite Magro Açores com Tampa Rosca Continente",
     "tamanho": "emb. 1 lt",
     "url": "https://www.continente.pt/produto/leite-magro-acores-com-tampa-rosca-continente-8912893.html",
     "em": "2026-11-30"
@@ -79,9 +79,9 @@
     "preco": 1.65,
     "antes": null,
     "promo": false,
-    "nome": "Iogurte Grego Maracuj&aacute; Pack 4",
+    "nome": "Iogurte Grego Natural Açucarado Pack 4",
     "tamanho": "0.5 Kg",
-    "url": "https://www.pingodoce.pt/home/produtos/iogurtes-e-sobremesas/iogurtes/iogurtes-gregos%E2%80%8B/iogurte-grego-maracuja-pack-4-pingo-doce-982297.html",
+    "url": "https://www.pingodoce.pt/home/produtos/iogurtes-e-sobremesas/iogurtes/iogurtes-naturais%E2%80%8B/iogurte-grego-natural-acucarado-pack-4-pingo-doce-753134.html",
     "em": "2026-11-30"
    },
    "auchan": {
@@ -128,7 +128,7 @@
     "preco": 0.79,
     "antes": null,
     "promo": false,
-    "nome": "Natas UHT para Culin&aacute;ria Continente",
+    "nome": "Natas UHT para Culinária Continente",
     "tamanho": "emb. 200 ml",
     "url": "https://www.continente.pt/produto/natas-uht-para-culinaria-continente-6896860.html",
     "em": "2026-11-30"
@@ -137,7 +137,7 @@
     "preco": 0.79,
     "antes": null,
     "promo": false,
-    "nome": "Natas UHT para Culin&aacute;ria",
+    "nome": "Natas UHT para Culinária",
     "tamanho": "0.2 L",
     "url": "https://www.pingodoce.pt/home/produtos/manteiga-margarina-e-natas/natas-bechamel-e-chantilly/natas-uht-para-culinaria-pingo-doce-888830.html",
     "em": "2026-11-30"
@@ -168,7 +168,7 @@
     "preco": 1.21,
     "antes": null,
     "promo": false,
-    "nome": "P&atilde;o de Forma com C&ocirc;dea Continente",
+    "nome": "Pão de Forma com Côdea Continente",
     "tamanho": "emb. 520 gr",
     "url": "https://www.continente.pt/produto/pao-de-forma-com-codea-continente-7158620.html",
     "em": "2026-11-30"
@@ -177,7 +177,7 @@
     "preco": 1.09,
     "antes": null,
     "promo": false,
-    "nome": "P&atilde;o de Forma Branco com C&ocirc;dea",
+    "nome": "Pão de Forma Branco com Côdea",
     "tamanho": "0.6 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/padaria-e-pastelaria/pao-embalado/pao-de-forma-e-embalado/pao-de-forma-branco-com-codea-pingo-doce-872540.html",
     "em": "2026-11-30"
@@ -342,7 +342,7 @@
     "preco": 0.89,
     "antes": null,
     "promo": false,
-    "nome": "Massa Macarr&atilde;o Riscado Continente",
+    "nome": "Massa Macarrão Riscado Continente",
     "tamanho": "emb. 500 gr",
     "url": "https://www.continente.pt/produto/massa-macarrao-riscado-continente-2015465.html",
     "em": "2026-11-30"
@@ -351,7 +351,7 @@
     "preco": 0.93,
     "antes": null,
     "promo": false,
-    "nome": "Massa Macarr&atilde;o Riscado",
+    "nome": "Massa Macarrão Riscado",
     "tamanho": "0.5 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/arroz-massa-e-leguminosas/massa/massa-macarrao-riscado-nacional-834106.html",
     "em": "2026-11-30"
@@ -371,7 +371,7 @@
     "preco": 0.89,
     "antes": null,
     "promo": false,
-    "nome": "A&ccedil;&uacute;car Branco Continente",
+    "nome": "Açúcar Branco Continente",
     "tamanho": "emb. 1 kg",
     "url": "https://www.continente.pt/produto/acucar-branco-continente-8786957.html",
     "em": "2026-11-30"
@@ -380,7 +380,7 @@
     "preco": 0.8,
     "antes": null,
     "promo": false,
-    "nome": "A&ccedil;&uacute;car Branco Granulado",
+    "nome": "Açúcar Branco Granulado",
     "tamanho": "1 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/farinha-fermento-e-acucar/acucar-e-adocante/acucar-branco-granulado-pingo-doce-643460.html",
     "em": "2026-11-30"
@@ -429,7 +429,7 @@
     "preco": 1.55,
     "antes": null,
     "promo": false,
-    "nome": "&Oacute;leo Alimentar Gesi",
+    "nome": "Óleo Alimentar Gesi",
     "tamanho": "emb. 1 lt",
     "url": "https://www.continente.pt/produto/oleo-alimentar-gesi-4603911.html",
     "em": "2026-11-30"
@@ -438,7 +438,7 @@
     "preco": 1.79,
     "antes": null,
     "promo": false,
-    "nome": "&Oacute;leo Alimentar",
+    "nome": "Óleo Alimentar",
     "tamanho": "1 L",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/azeite-oleo-e-vinagre/oleo/oleo-alimentar-pingo-doce-922815.html",
     "em": "2026-11-30"
@@ -458,7 +458,7 @@
     "preco": 0.84,
     "antes": null,
     "promo": false,
-    "nome": "Feij&atilde;o Encarnado Cozido Continente",
+    "nome": "Feijão Encarnado Cozido Continente",
     "tamanho": "emb. 420 gr (peso escorrido 260 gr)",
     "url": "https://www.continente.pt/produto/feijao-encarnado-cozido-continente-2859808.html",
     "em": "2026-11-30"
@@ -467,7 +467,7 @@
     "preco": 0.84,
     "antes": null,
     "promo": false,
-    "nome": "Feij&atilde;o Encarnado em Lata",
+    "nome": "Feijão Encarnado em Lata",
     "tamanho": "0.26 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/conservas/feijao-grao-e-outros/feijao-encarnado-em-lata-pingo-doce-44621.html",
     "em": "2026-11-30"
@@ -487,7 +487,7 @@
     "preco": 0.84,
     "antes": null,
     "promo": false,
-    "nome": "Gr&atilde;o de Bico Cozido Continente",
+    "nome": "Grão de Bico Cozido Continente",
     "tamanho": "emb. 420 gr (peso escorrido 260 gr)",
     "url": "https://www.continente.pt/produto/grao-de-bico-cozido-continente-2859825.html",
     "em": "2026-11-30"
@@ -496,7 +496,7 @@
     "preco": 0.84,
     "antes": null,
     "promo": false,
-    "nome": "Gr&atilde;o de Bico em Lata",
+    "nome": "Grão de Bico em Lata",
     "tamanho": "0.26 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/conservas/feijao-grao-e-outros/grao-de-bico-em-lata-pingo-doce-44611.html",
     "em": "2026-11-30"
@@ -516,7 +516,7 @@
     "preco": 0.85,
     "antes": 0.93,
     "promo": true,
-    "nome": "Atum em &Oacute;leo Trit&atilde;o",
+    "nome": "Atum em Óleo Tritão",
     "tamanho": "emb. 72 gr",
     "url": "https://www.continente.pt/produto/atum-em-oleo-tritao-8613074.html",
     "em": "2026-11-30"
@@ -525,7 +525,7 @@
     "preco": 0.83,
     "antes": null,
     "promo": false,
-    "nome": "Atum em &Oacute;leo",
+    "nome": "Atum em Óleo",
     "tamanho": "0.072 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/conservas/atum/atum-em-oleo-dorita-978188.html",
     "em": "2026-11-30"
@@ -603,7 +603,7 @@
     "preco": 0.99,
     "antes": null,
     "promo": false,
-    "nome": "Ketchup Top Down sem Gl&uacute;ten Continente",
+    "nome": "Ketchup Top Down sem Glúten Continente",
     "tamanho": "emb. 340 gr",
     "url": "https://www.continente.pt/produto/ketchup-top-down-sem-gluten-continente-7441448.html",
     "em": "2026-11-30"
@@ -632,7 +632,7 @@
     "preco": 1.39,
     "antes": null,
     "promo": false,
-    "nome": "Maionese sem Gl&uacute;ten Continente",
+    "nome": "Maionese sem Glúten Continente",
     "tamanho": "emb. 250 ml",
     "url": "https://www.continente.pt/produto/maionese-sem-gluten-continente-7466427.html",
     "em": "2026-11-30"
@@ -641,9 +641,9 @@
     "preco": 1.59,
     "antes": null,
     "promo": false,
-    "nome": "Maionese com Manjeric&atilde;o Top Down",
-    "tamanho": "0.25 L",
-    "url": "https://www.pingodoce.pt/home/produtos/mercearia/temperos-e-molhos/maionese-mostarda-e-ketchup/maionese-com-manjericao-top-down-pingo-doce-834053.html",
+    "nome": "Maionese Baixo Teor de Sal com Tomilho Top Down",
+    "tamanho": "0.25 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/temperos-e-molhos/maionese-mostarda-e-ketchup/maionese-baixo-teor-de-sal-com-tomilho-top-down-pingo-doce-897433.html",
     "em": "2026-11-30"
    },
    "auchan": {
@@ -661,7 +661,7 @@
     "preco": 2.95,
     "antes": null,
     "promo": false,
-    "nome": "Caf&eacute; Mo&iacute;do Moagem Universal Intenso Int 10 Continente",
+    "nome": "Café Moído Moagem Universal Intenso Int 10 Continente",
     "tamanho": "emb. 250 gr",
     "url": "https://www.continente.pt/produto/cafe-moido-moagem-universal-intenso-int-10-continente-8773239.html",
     "em": "2026-11-30"
@@ -670,7 +670,7 @@
     "preco": 2.95,
     "antes": null,
     "promo": false,
-    "nome": "Caf&eacute; Mo&iacute;do Moagem Universal Intenso",
+    "nome": "Café Moído Moagem Universal Intenso",
     "tamanho": "0.25 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/cafe-cha-e-achocolatados/cafe-moido-e-grao/cafe-moido-moagem-universal-intenso-pingo-doce-991804.html",
     "em": "2026-11-30"
@@ -690,7 +690,7 @@
     "preco": 2.09,
     "antes": null,
     "promo": false,
-    "nome": "C&aacute;psulas de Caf&eacute; Suave Int 8 Continente",
+    "nome": "Cápsulas de Café Suave Int 8 Continente",
     "tamanho": "emb. 10 un",
     "url": "https://www.continente.pt/produto/capsulas-de-cafe-suave-int-8-continente-6231759.html",
     "em": "2026-11-30"
@@ -710,7 +710,7 @@
     "preco": 0.89,
     "antes": null,
     "promo": false,
-    "nome": "Ch&aacute; Verde Lim&atilde;o, Mel e Ginseng Saquetas Continente",
+    "nome": "Chá Verde Limão, Mel e Ginseng Saquetas Continente",
     "tamanho": "emb. 10 un",
     "url": "https://www.continente.pt/produto/cha-verde-limao-mel-e-ginseng-saquetas-continente-5679834.html",
     "em": "2026-11-30"
@@ -719,7 +719,7 @@
     "preco": 0.99,
     "antes": null,
     "promo": false,
-    "nome": "Ch&aacute; Verde",
+    "nome": "Chá Verde",
     "tamanho": "25 Un",
     "url": "https://www.pingodoce.pt/home/produtos/cafe-cha-e-achocolatados/cha-e-infusoes/cha-verde-pingo-doce-690943.html",
     "em": "2026-11-30"
@@ -739,7 +739,7 @@
     "preco": 1.21,
     "antes": null,
     "promo": false,
-    "nome": "Bolacha Maria Mo&iacute;da Vieira",
+    "nome": "Bolacha Maria Moída Vieira",
     "tamanho": "emb. 200 gr",
     "url": "https://www.continente.pt/produto/bolacha-maria-moida-vieira-8059874.html",
     "em": "2026-11-30"
@@ -754,12 +754,12 @@
     "em": "2026-11-30"
    },
    "auchan": {
-    "preco": 0.75,
+    "preco": 0.99,
     "antes": null,
     "promo": false,
-    "nome": "Saqueta Fruta Auchan Baby Bolacha Maria 120g",
-    "tamanho": "120G",
-    "url": "https://www.auchan.pt/pt/o-mundo-do-bebe/preparacao-e-alimentacao-infantil/pacotinhos-fruta-bebe/saqueta-fruta-auchan-baby-bolacha-maria-120g/3600336.html",
+    "nome": "Bolacha Cuétara Maria 200g",
+    "tamanho": "200G",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/bolachas-e-bolos/bolacha-maria-manteiga-e-sortidos/bolacha-cuetara-maria-200g/55274.html",
     "em": "2026-11-30"
    }
   },
@@ -797,7 +797,7 @@
     "preco": 1.19,
     "antes": 1.65,
     "promo": true,
-    "nome": "Refrigerante com G&aacute;s Laranja sem A&ccedil;&uacute;car Sumol",
+    "nome": "Refrigerante com Gás Laranja sem Açúcar Sumol",
     "tamanho": "emb. 1,5 lt",
     "url": "https://www.continente.pt/produto/refrigerante-com-gas-laranja-sem-acucar-sumol-8772094.html",
     "em": "2026-11-30"
@@ -826,7 +826,7 @@
     "preco": 1.29,
     "antes": 1.75,
     "promo": true,
-    "nome": "Refrigerante com G&aacute;s de Anan&aacute;s Sumol",
+    "nome": "Refrigerante com Gás de Ananás Sumol",
     "tamanho": "emb. 1,5 lt",
     "url": "https://www.continente.pt/produto/refrigerante-com-gas-de-ananas-sumol-8771756.html",
     "em": "2026-11-30"
@@ -835,7 +835,7 @@
     "preco": 1.29,
     "antes": null,
     "promo": false,
-    "nome": "Refrigerante Sumol de Anan&aacute;s",
+    "nome": "Refrigerante Sumol de Ananás",
     "tamanho": "1.5 L",
     "url": "https://www.pingodoce.pt/home/produtos/aguas-sumos-e-refrigerantes/sumos-e-refrigerantes/refrigerantes-com-gas/refrigerante-sumol-de-ananas-sumol-1007199.html",
     "em": "2026-11-30"
@@ -855,7 +855,7 @@
     "preco": 1.19,
     "antes": null,
     "promo": false,
-    "nome": "Ice Tea Lim&atilde;o Continente",
+    "nome": "Ice Tea Limão Continente",
     "tamanho": "emb. 1,5 lt",
     "url": "https://www.continente.pt/produto/ice-tea-limao-continente-8502742.html",
     "em": "2026-11-30"
@@ -864,7 +864,7 @@
     "preco": 1.19,
     "antes": null,
     "promo": false,
-    "nome": "Ice Tea de Lim&atilde;o",
+    "nome": "Ice Tea de Limão",
     "tamanho": "1.5 L",
     "url": "https://www.pingodoce.pt/home/produtos/aguas-sumos-e-refrigerantes/sumos-e-refrigerantes/iced-tea-tisanas-e-kombuchas/ice-tea-de-limao-pingo-doce-874240.html",
     "em": "2026-11-30"
@@ -899,35 +899,6 @@
     "em": "2026-11-30"
    }
   },
-  "frango": {
-   "continente": {
-    "preco": 2.79,
-    "antes": 2.99,
-    "promo": true,
-    "nome": "Peito de Frango ao Natural Continente Equil&iacute;brio",
-    "tamanho": "emb. 2 x 52 gr",
-    "url": "https://www.continente.pt/produto/peito-de-frango-ao-natural-continente-equilibrio-8623213.html",
-    "em": "2026-11-30"
-   },
-   "pingodoce": {
-    "preco": 6.19,
-    "antes": null,
-    "promo": false,
-    "nome": "Bife/Peito de Frango a granel",
-    "tamanho": "0.5 Kg",
-    "url": "https://www.pingodoce.pt/home/produtos/talho/aves/frango/bife%2Fpeito-de-frango-a-granel-nosso-talho-544184.html",
-    "em": "2026-11-30"
-   },
-   "auchan": {
-    "preco": 6.49,
-    "antes": null,
-    "promo": false,
-    "nome": "Peito De Frango Auchan Vacuo Kg",
-    "tamanho": "",
-    "url": "https://www.auchan.pt/pt/produtos-frescos/talho/frango-e-galinha/peito-de-frango-auchan-vacuo-kg/3549210.html",
-    "em": "2026-11-30"
-   }
-  },
   "fiambre": {
    "continente": {
     "preco": 1.99,
@@ -957,64 +928,6 @@
     "em": "2026-11-30"
    }
   },
-  "bacalhau": {
-   "continente": {
-    "preco": 54.8,
-    "antes": null,
-    "promo": false,
-    "nome": "Bacalhau Gra&uacute;do 1&ordf; Noruega Seco",
-    "tamanho": "Quant. M&iacute;nima = 2,55 kg",
-    "url": "https://www.continente.pt/produto/bacalhau-graudo-1-noruega-seco-2202534.html",
-    "em": "2026-11-30"
-   },
-   "pingodoce": {
-    "preco": 21.99,
-    "antes": null,
-    "promo": false,
-    "nome": "Bacalhau Graudo 1&ordf;",
-    "tamanho": "2.37 Kg",
-    "url": "https://www.pingodoce.pt/home/produtos/peixaria/bacalhau/bacalhau-salgado-seco/bacalhau-graudo-1%C2%AA-nossa-peixaria-350213.html",
-    "em": "2026-11-30"
-   },
-   "auchan": {
-    "preco": 21.99,
-    "antes": null,
-    "promo": false,
-    "nome": "Bacalhau Graúdo Noruega Kg",
-    "tamanho": "",
-    "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/bacalhau/bacalhau-graudo-noruega-kg/100949.html",
-    "em": "2026-11-30"
-   }
-  },
-  "pescada": {
-   "continente": {
-    "preco": 1.99,
-    "antes": null,
-    "promo": false,
-    "nome": "Ovas de Pescada Cozidas Continente",
-    "tamanho": "emb. 90 gr",
-    "url": "https://www.continente.pt/produto/ovas-de-pescada-cozidas-continente-8479528.html",
-    "em": "2026-11-30"
-   },
-   "pingodoce": {
-    "preco": 1.79,
-    "antes": null,
-    "promo": false,
-    "nome": "Riss&oacute;is de Pescada Congelados",
-    "tamanho": "0.42 Kg",
-    "url": "https://www.pingodoce.pt/home/produtos/congelados/refeicoes-e-salgados/salgados-e-aperitivos-congelados/rissois-de-pescada-congelados-pingo-doce-655209.html",
-    "em": "2026-11-30"
-   },
-   "auchan": {
-    "preco": 1.49,
-    "antes": null,
-    "promo": false,
-    "nome": "Refeição Auchan Baby Legumes Com Pescada Sem Glutén 250g",
-    "tamanho": "250G",
-    "url": "https://www.auchan.pt/pt/o-mundo-do-bebe/preparacao-e-alimentacao-infantil/boioes-refeicao-bebe/refeicao-auchan-baby-legumes-com-pescada-sem-gluten-250g/3833201.html",
-    "em": "2026-11-30"
-   }
-  },
   "douradinhos": {
    "continente": {
     "preco": 3.49,
@@ -1029,7 +942,7 @@
     "preco": 2.99,
     "antes": null,
     "promo": false,
-    "nome": "Douradinhos de Salm&atilde;o",
+    "nome": "Douradinhos de Salmão",
     "tamanho": "0.27 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/congelados/refeicoes-e-salgados/douradinhos-e-panados-de-peixe/douradinhos-de-salmao-pingo-doce-1008609.html",
     "em": "2026-11-30"
@@ -1049,7 +962,7 @@
     "preco": 2.59,
     "antes": null,
     "promo": false,
-    "nome": "Papel Higi&eacute;nico 2 Folhas Suave Continente",
+    "nome": "Papel Higiénico 2 Folhas Suave Continente",
     "tamanho": "emb. 12 rolos",
     "url": "https://www.continente.pt/produto/papel-higienico-2-folhas-suave-continente-8540751.html",
     "em": "2026-11-30"
@@ -1058,7 +971,7 @@
     "preco": 2.59,
     "antes": null,
     "promo": false,
-    "nome": "Papel Higi&eacute;nico 2 Folhas 12 Rolos",
+    "nome": "Papel Higiénico 2 Folhas 12 Rolos",
     "tamanho": "12 Un",
     "url": "https://www.pingodoce.pt/home/produtos/limpeza/wc/papel-higienico/papel-higienico-2-folhas-12-rolos-pingo-doce-913052.html",
     "em": "2026-11-30"
@@ -1078,7 +991,7 @@
     "preco": 1.85,
     "antes": null,
     "promo": false,
-    "nome": "Rolo de Cozinha Cl&aacute;ssico Continente",
+    "nome": "Rolo de Cozinha Clássico Continente",
     "tamanho": "4 rolos",
     "url": "https://www.continente.pt/produto/rolo-de-cozinha-classico-continente-8586249.html",
     "em": "2026-11-30"
@@ -1098,7 +1011,7 @@
     "preco": 0.99,
     "antes": null,
     "promo": false,
-    "nome": "Detergente Manual Loi&ccedil;a Lim&atilde;o Continente",
+    "nome": "Detergente Manual Loiça Limão Continente",
     "tamanho": "emb. 1 lt",
     "url": "https://www.continente.pt/produto/detergente-manual-loica-limao-continente-7946224.html",
     "em": "2026-11-30"
@@ -1107,7 +1020,7 @@
     "preco": 0.99,
     "antes": null,
     "promo": false,
-    "nome": "Detergente Loi&ccedil;a Manual Lim&atilde;o",
+    "nome": "Detergente Loiça Manual Limão",
     "tamanho": "1 L",
     "url": "https://www.pingodoce.pt/home/produtos/limpeza/loica/detergentes-manuais/detergente-loica-manual-limao-ultra-744398.html",
     "em": "2026-11-30"
@@ -1127,7 +1040,7 @@
     "preco": 0.79,
     "antes": null,
     "promo": false,
-    "nome": "Lix&iacute;via Power+ Tradicional Continente",
+    "nome": "Lixívia Power+ Tradicional Continente",
     "tamanho": "emb. 2 lt",
     "url": "https://www.continente.pt/produto/lixivia-power-tradicional-continente-8844292.html",
     "em": "2026-11-30"
@@ -1136,7 +1049,7 @@
     "preco": 0.99,
     "antes": null,
     "promo": false,
-    "nome": "Lix&iacute;via Delicada",
+    "nome": "Lixívia Delicada",
     "tamanho": "2 L",
     "url": "https://www.pingodoce.pt/home/produtos/limpeza/casa/lixivias/lixivia-delicada-ultra-898839.html",
     "em": "2026-11-30"
@@ -1148,17 +1061,6 @@
     "nome": "Lixívia Auchan Tradicional 2l",
     "tamanho": "2L",
     "url": "https://www.auchan.pt/pt/limpeza-e-cuidados-do-lar/limpeza-casa/lixivia/lixivia-auchan-tradicional-2l/2157643.html",
-    "em": "2026-11-30"
-   }
-  },
-  "carne-picada": {
-   "pingodoce": {
-    "preco": 6.98,
-    "antes": null,
-    "promo": false,
-    "nome": "Carne Picada Novilho Angus",
-    "tamanho": "0.4 Un",
-    "url": "https://www.pingodoce.pt/home/produtos/talho/vitela-vitelao-e-bovino/angus/carne-picada-novilho-angus-pingo-doce-1001696.html",
     "em": "2026-11-30"
    }
   },
