@@ -255,5 +255,28 @@ const t = (name, fn) => Promise.resolve().then(fn).then(() => { n++; console.log
     assert.strictEqual(e.min90, 0.4); assert.strictEqual(e.media90, 0.5); assert.strictEqual(e.dias, 3);
   });
 
+  await t('importar checklist: categorias, estados, catálogo e sem duplicados', () => {
+    const txt = '# Lista\n```\n🥦 Frutaria e Legumes\n```\n    - [ ] Alhos  \n    - [x] Tomates cherry\n```\n🥚 Frescos, Ovos e Laticínios\n```\n- [x] Ovos\n- [ ] Queijo fatiado (Limiano)\n- [ ] Leite magro\nFarmácia:\n- [x] Xarope\n';
+    const rows = L.parseChecklist(txt);
+    assert.deepStrictEqual(rows.map(r => [r.cat, r.name, r.status]), [
+      ['Frutaria e Legumes', 'Alhos', 'comprar'], ['Frutaria e Legumes', 'Tomates cherry', 'ha'],
+      ['Frescos, Ovos e Laticínios', 'Ovos', 'ha'], ['Frescos, Ovos e Laticínios', 'Queijo fatiado (Limiano)', 'comprar'],
+      ['Frescos, Ovos e Laticínios', 'Leite magro', 'comprar'], ['Farmácia', 'Xarope', 'ha']]);
+    assert.strictEqual(L.matchCatalog('Alhos'), 'alho');
+    assert.strictEqual(L.matchCatalog('Tomates cherry'), null, 'sem aproximações');
+    assert.strictEqual(L.matchCatalog('Queijo fatiado (Limiano)'), null);
+    const s = L.emptyShared();
+    const h = L.addHouse(s, 'Casa', 'Ana');
+    L.addItem(s, h.id, { productId: 'ovos', status: 'comprar' }, 'Ana');
+    L.addItem(s, h.id, { name: 'xarope' }, 'Ana');
+    const r = L.importRows(s, h.id, rows, 'Ana');
+    assert.strictEqual(r.added.length, 4); assert.deepStrictEqual(r.skipped.map(x => x.name), ['Ovos', 'Xarope']);
+    assert.strictEqual(s.items.find(i => i.productId === 'ovos').status, 'comprar', 'existente não é alterado');
+    const leite = s.items.find(i => i.name === 'Leite magro');
+    assert.strictEqual(leite.productId, 'leite-magro'); assert.strictEqual(leite.cat, 'Frescos, Ovos e Laticínios');
+    assert.strictEqual(L.importRows(s, h.id, rows, 'Ana').added.length, 0, 'importar 2x não duplica');
+    assert.strictEqual(L.iconFor('Farmácia'), '💊');
+  });
+
   console.log(`\n${n} testes passaram`);
 })();
