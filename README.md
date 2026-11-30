@@ -22,11 +22,21 @@ telemóvel A ──grava──▶ compras.json (repo GitHub privado) ◀──l�
 3. Na app: Definições → Partilha → repositório + token → Ligar.
 4. "Copiar código de ligação" e envia aos familiares; eles colam em "Colar código de ligação".
 
-## Preços: o que é real e o que é simulado
-- Não existe API pública nem dados abertos de preços do Continente, Pingo Doce, Lidl, Aldi, Mercadona, Auchan ou Intermarché. A app não faz scraping.
-- **sim.** = preço simulado: gerado a partir de um preço base aproximado (`catalog.js`) e de um fator por loja. Serve para testar; não é real.
-- **✓** = preço registado por alguém da família na loja. Tem sempre prioridade e vale 90 dias.
-- Para ligar uma fonte real no futuro, basta acrescentar uma origem em `pricesFor()` em `lib.js`.
+## Preços: de onde vêm
+```
+GitHub Action (todos os dias 05:17 UTC)
+  └─▶ scripts/precos.js lê as páginas de produto do Continente, Pingo Doce e Auchan
+        └─▶ grava precos.json neste repo
+              └─▶ a app lê precos.json (etiqueta "online")
+```
+- **online**: preço da loja online, lido 1x por dia. Pode ser diferente na loja física.
+- **✓**: preço registado por alguém da família. Entre online e ✓ vale o mais recente.
+- **Lidl e Aldi** não vendem online em Portugal: só têm preço quando alguém o regista.
+- **sim.**: preço simulado, desligado por omissão (Definições → Preços).
+- Respeita o `robots.txt` das lojas, só lê páginas de produto (nunca a pesquisa), um pedido de cada vez com 1,5 s de pausa, identificando-se no User-Agent.
+- `precos/regras.json` diz como encontrar cada produto (palavras e tamanho); entre os produtos com o tamanho certo escolhe o mais barato (normalmente a marca própria).
+- `precos/urls.json` guarda o produto escolhido em cada loja. Para fixar outro, troca o `url` e põe `"fixo": true`.
+- Para correr à mão: separador **Actions** → "Preços das lojas online" → **Run workflow**.
 
 ## Desenvolvimento
 - `node test/test.js` corre os testes da lógica e da sincronização.

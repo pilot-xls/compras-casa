@@ -1,0 +1,854 @@
+{
+ "_info": "Como encontrar cada produto do catálogo nas lojas online. t = palavras que o endereço do produto tem de ter; x = palavras que não pode ter; q + u = tamanho (u: ml, g ou un); sem q aceita qualquer tamanho. Entre os candidatos com o tamanho certo escolhe o mais barato.",
+ "_x_comum": [
+  "bio",
+  "biologico",
+  "sem-lactose",
+  "zero",
+  "light",
+  "kids",
+  "infantil",
+  "mini",
+  "pack-poupanca"
+ ],
+ "leite-meio-gordo": {
+  "t": [
+   "leite",
+   "meio",
+   "gordo"
+  ],
+  "x": [
+   "lactose",
+   "chocolate",
+   "achocolatado",
+   "soja",
+   "aveia",
+   "condensado",
+   "po",
+   "creme",
+   "cabra",
+   "proteina",
+   "calcio",
+   "vitamina",
+   "fermentado",
+   "acucar",
+   "cafe"
+  ],
+  "q": 1000,
+  "u": "ml"
+ },
+ "leite-magro": {
+  "t": [
+   "leite",
+   "magro"
+  ],
+  "x": [
+   "lactose",
+   "chocolate",
+   "soja",
+   "aveia",
+   "condensado",
+   "po",
+   "proteina",
+   "calcio",
+   "vitamina",
+   "iogurte",
+   "queijo"
+  ],
+  "q": 1000,
+  "u": "ml"
+ },
+ "iogurte-natural": {
+  "t": [
+   "iogurte",
+   "natural"
+  ],
+  "x": [
+   "grego",
+   "liquido",
+   "magro",
+   "proteina",
+   "skyr",
+   "aroma",
+   "pedacos",
+   "soja"
+  ],
+  "q": 500,
+  "u": "g"
+ },
+ "iogurte-grego": {
+  "t": [
+   "iogurte",
+   "grego"
+  ],
+  "x": [
+   "liquido",
+   "proteina",
+   "pedacos",
+   "ligeiro",
+   "mel",
+   "morango",
+   "frutos",
+   "manga",
+   "limao",
+   "coco",
+   "stracciatella",
+   "maracuja",
+   "ananas",
+   "framboesa",
+   "pessego",
+   "baunilha",
+   "cereja",
+   "figo",
+   "kiwi",
+   "banana",
+   "caramelo"
+  ],
+  "q": 460,
+  "u": "g"
+ },
+ "queijo-flamengo": {
+  "t": [
+   "queijo",
+   "flamengo",
+   "fatias"
+  ],
+  "x": [
+   "light",
+   "magro",
+   "ralado",
+   "barra",
+   "bola"
+  ],
+  "q": 200,
+  "u": "g"
+ },
+ "manteiga": {
+  "t": [
+   "manteiga",
+   "com",
+   "sal"
+  ],
+  "x": [
+   "meio",
+   "magra",
+   "barrar",
+   "alho",
+   "ervas",
+   "amendoim"
+  ],
+  "q": 250,
+  "u": "g"
+ },
+ "natas": {
+  "t": [
+   "natas",
+   "culinaria"
+  ],
+  "x": [
+   "soja",
+   "aveia",
+   "light",
+   "magras"
+  ],
+  "q": 200,
+  "u": "ml"
+ },
+ "ovos": {
+  "t": [
+   "ovos"
+  ],
+  "x": [
+   "codorniz",
+   "chocolate",
+   "pascoa",
+   "liquido",
+   "cozidos",
+   "biologico",
+   "campo",
+   "solo"
+  ],
+  "q": 12,
+  "u": "un"
+ },
+ "pao-forma": {
+  "t": [
+   "pao",
+   "forma"
+  ],
+  "x": [
+   "sem-gluten",
+   "integral",
+   "cereais",
+   "sementes",
+   "brioche",
+   "hamburguer",
+   "hot-dog",
+   "mini",
+   "sem-codea"
+  ],
+  "q": null
+ },
+ "tostas": {
+  "t": [
+   "tostas"
+  ],
+  "x": [
+   "integrais",
+   "integral",
+   "sem-gluten",
+   "mini",
+   "arroz",
+   "milho",
+   "sementes",
+   "cereais"
+  ],
+  "q": null
+ },
+ "cereais": {
+  "t": [
+   "cereais",
+   "corn",
+   "flakes"
+  ],
+  "x": [
+   "chocolate",
+   "mel",
+   "barras",
+   "integral"
+  ],
+  "q": null
+ },
+ "arroz-agulha": {
+  "t": [
+   "arroz",
+   "agulha"
+  ],
+  "x": [
+   "vaporizado",
+   "integral",
+   "basmati",
+   "jasmim",
+   "cozido",
+   "microondas",
+   "saquetas"
+  ],
+  "q": 1000,
+  "u": "g"
+ },
+ "arroz-carolino": {
+  "t": [
+   "arroz",
+   "carolino"
+  ],
+  "x": [
+   "vaporizado",
+   "integral",
+   "cozido",
+   "saquetas"
+  ],
+  "q": 1000,
+  "u": "g"
+ },
+ "massa-esparguete": {
+  "t": [
+   "esparguete"
+  ],
+  "x": [
+   "integral",
+   "sem-gluten",
+   "molho",
+   "bolonhesa",
+   "fresco",
+   "lentilhas",
+   "grao"
+  ],
+  "q": 500,
+  "u": "g"
+ },
+ "massa-macarrao": {
+  "t": [
+   "macarrao"
+  ],
+  "x": [
+   "integral",
+   "sem-gluten",
+   "queijo",
+   "fresco",
+   "lentilhas"
+  ],
+  "q": 500,
+  "u": "g"
+ },
+ "farinha": {
+  "t": [
+   "farinha",
+   "t65"
+  ],
+  "x": [
+   "fermento",
+   "integral",
+   "milho",
+   "arroz",
+   "aveia"
+  ],
+  "q": 1000,
+  "u": "g"
+ },
+ "acucar": {
+  "t": [
+   "acucar",
+   "branco"
+  ],
+  "x": [
+   "mascavado",
+   "amarelo",
+   "baunilha",
+   "po",
+   "pacotes",
+   "saquetas",
+   "cubos",
+   "stevia",
+   "sem"
+  ],
+  "q": 1000,
+  "u": "g"
+ },
+ "sal": {
+  "t": [
+   "sal",
+   "fino"
+  ],
+  "x": [
+   "flor",
+   "ervas",
+   "iodado",
+   "marinho-grosso",
+   "moinho",
+   "light"
+  ],
+  "q": 1000,
+  "u": "g"
+ },
+ "azeite": {
+  "t": [
+   "azeite",
+   "virgem",
+   "extra"
+  ],
+  "x": [
+   "spray",
+   "biologico",
+   "alho",
+   "ervas",
+   "piri",
+   "limao",
+   "selecao",
+   "gourmet",
+   "doc"
+  ],
+  "q": 750,
+  "u": "ml"
+ },
+ "oleo": {
+  "t": [
+   "oleo",
+   "alimentar"
+  ],
+  "x": [
+   "spray",
+   "coco",
+   "fritar-sem"
+  ],
+  "q": 1000,
+  "u": "ml"
+ },
+ "feijao-lata": {
+  "t": [
+   "feijao",
+   "encarnado"
+  ],
+  "x": [
+   "seco",
+   "chouri",
+   "frade",
+   "preto",
+   "branco",
+   "frasco"
+  ],
+  "q": null
+ },
+ "grao-lata": {
+  "t": [
+   "grao",
+   "bico"
+  ],
+  "x": [
+   "seco",
+   "farinha",
+   "massa",
+   "snack",
+   "hummus",
+   "frasco"
+  ],
+  "q": null
+ },
+ "atum": {
+  "t": [
+   "atum",
+   "oleo"
+  ],
+  "x": [
+   "azeite",
+   "natural",
+   "posta",
+   "ventresca",
+   "picante",
+   "salada",
+   "molho"
+  ],
+  "q": null
+ },
+ "salsichas": {
+  "t": [
+   "salsichas"
+  ],
+  "x": [
+   "frango",
+   "peru",
+   "vegetais",
+   "vegan",
+   "cocktail",
+   "frescas",
+   "queijo"
+  ],
+  "q": null
+ },
+ "polpa-tomate": {
+  "t": [
+   "polpa",
+   "tomate"
+  ],
+  "x": [
+   "biologico",
+   "manjericao",
+   "alho",
+   "cebola",
+   "picante"
+  ],
+  "q": 500,
+  "u": "g"
+ },
+ "ketchup": {
+  "t": [
+   "ketchup"
+  ],
+  "x": [
+   "zero",
+   "picante",
+   "light",
+   "bio",
+   "saquetas",
+   "mini"
+  ],
+  "q": null
+ },
+ "maionese": {
+  "t": [
+   "maionese"
+  ],
+  "x": [
+   "light",
+   "alho",
+   "lima",
+   "trufa",
+   "picante",
+   "vegan",
+   "saquetas",
+   "mini",
+   "manjericao",
+   "oregaos",
+   "mostarda",
+   "ketchup"
+  ],
+  "q": null
+ },
+ "cafe-moido": {
+  "t": [
+   "cafe",
+   "moido"
+  ],
+  "x": [
+   "descafeinado",
+   "capsulas",
+   "graos",
+   "soluvel",
+   "biologico"
+  ],
+  "q": 250,
+  "u": "g"
+ },
+ "cafe-capsulas": {
+  "t": [
+   "capsulas",
+   "cafe"
+  ],
+  "x": [
+   "descafeinado",
+   "dolce",
+   "tassimo",
+   "leite",
+   "cappuccino",
+   "cha"
+  ],
+  "q": 10,
+  "u": "un"
+ },
+ "cha": {
+  "t": [
+   "cha",
+   "verde"
+  ],
+  "x": [
+   "gelado",
+   "ice",
+   "limonada",
+   "matcha",
+   "bebida"
+  ],
+  "q": null
+ },
+ "bolachas-maria": {
+  "t": [
+   "bolacha",
+   "maria"
+  ],
+  "x": [
+   "integral",
+   "chocolate",
+   "sem-acucar",
+   "sem-gluten",
+   "mini",
+   "torrada",
+   "saqueta",
+   "baby",
+   "fruta",
+   "papa",
+   "iogurte"
+  ],
+  "q": null
+ },
+ "chocolate": {
+  "t": [
+   "chocolate",
+   "leite",
+   "tablete"
+  ],
+  "x": [
+   "branco",
+   "negro",
+   "amendoas",
+   "avelas",
+   "bolacha",
+   "bebida",
+   "cereais",
+   "mini"
+  ],
+  "q": 100,
+  "u": "g"
+ },
+ "sumol-laranja": {
+  "t": [
+   "sumol",
+   "laranja"
+  ],
+  "x": [
+   "zero",
+   "algarve",
+   "lata",
+   "clementina",
+   "mini",
+   "pack"
+  ],
+  "q": 1500,
+  "u": "ml"
+ },
+ "sumol-ananas": {
+  "t": [
+   "sumol",
+   "ananas"
+  ],
+  "x": [
+   "zero",
+   "lata",
+   "mini",
+   "pack"
+  ],
+  "q": 1500,
+  "u": "ml"
+ },
+ "sumol-lata": {
+  "t": [
+   "sumol",
+   "laranja",
+   "lata"
+  ],
+  "x": [
+   "zero",
+   "algarve",
+   "pack"
+  ],
+  "q": 330,
+  "u": "ml"
+ },
+ "coca-cola": {
+  "t": [
+   "coca",
+   "cola"
+  ],
+  "x": [
+   "zero",
+   "light",
+   "lata",
+   "cherry",
+   "vanilla",
+   "pack",
+   "mini",
+   "lima",
+   "caffeine",
+   "sem"
+  ],
+  "q": 1500,
+  "u": "ml"
+ },
+ "ice-tea": {
+  "t": [
+   "ice",
+   "tea",
+   "limao"
+  ],
+  "x": [
+   "zero",
+   "lata",
+   "pack",
+   "mini",
+   "pessego",
+   "manga"
+  ],
+  "q": 1500,
+  "u": "ml"
+ },
+ "agua-6": {
+  "t": [
+   "agua"
+  ],
+  "x": [
+   "gas",
+   "gaseificada",
+   "aromatizada",
+   "limao",
+   "tonica",
+   "garrafao",
+   "5l",
+   "5-l",
+   "33cl",
+   "50cl"
+  ],
+  "q": 9000,
+  "u": "ml"
+ },
+ "agua-gas": {
+  "t": [
+   "agua",
+   "gas"
+  ],
+  "x": [
+   "sem-gas",
+   "limao",
+   "aroma",
+   "tonica",
+   "pack"
+  ],
+  "q": 1000,
+  "u": "ml"
+ },
+ "sumo-laranja": {
+  "t": [
+   "sumo",
+   "laranja",
+   "100"
+  ],
+  "x": [
+   "polpa",
+   "pack",
+   "mini",
+   "cenoura",
+   "manga",
+   "refrigerado",
+   "espremido"
+  ],
+  "q": 1000,
+  "u": "ml"
+ },
+ "cerveja": {
+  "t": [
+   "cerveja"
+  ],
+  "x": [
+   "sem-alcool",
+   "0-0",
+   "lata",
+   "radler",
+   "preta",
+   "stout",
+   "ipa",
+   "trigo",
+   "abadia"
+  ],
+  "q": 1500,
+  "u": "ml"
+ },
+ "vinho-tinto": null,
+ "frango": null,
+ "carne-picada": null,
+ "febras": null,
+ "fiambre": {
+  "t": [
+   "fiambre",
+   "perna"
+  ],
+  "x": [
+   "peru",
+   "frango",
+   "pizza",
+   "sandes",
+   "pack",
+   "sem"
+  ],
+  "q": 200,
+  "u": "g"
+ },
+ "bacalhau": null,
+ "pescada": null,
+ "douradinhos": {
+  "t": [
+   "douradinhos"
+  ],
+  "x": [
+   "frango",
+   "mini",
+   "queijo"
+  ],
+  "q": null
+ },
+ "ervilhas": {
+  "t": [
+   "ervilhas",
+   "congeladas"
+  ],
+  "x": [
+   "cenoura",
+   "lata",
+   "frasco",
+   "extrafinas",
+   "salteado",
+   "milho"
+  ],
+  "q": 1000,
+  "u": "g"
+ },
+ "batata-frita-cong": {
+  "t": [
+   "batata",
+   "frita",
+   "congelada"
+  ],
+  "x": [
+   "doce",
+   "temperada",
+   "airfryer-gourmet",
+   "rodelas",
+   "gomos"
+  ],
+  "q": 1000,
+  "u": "g"
+ },
+ "gelado": null,
+ "batata": null,
+ "cebola": null,
+ "alho": null,
+ "tomate": null,
+ "alface": null,
+ "cenoura": null,
+ "banana": null,
+ "maca": null,
+ "laranja": null,
+ "limao": null,
+ "papel-higienico": {
+  "t": [
+   "papel",
+   "higienico"
+  ],
+  "x": [
+   "humido",
+   "humidas",
+   "toalhetes",
+   "mini"
+  ],
+  "q": 12,
+  "u": "un"
+ },
+ "rolo-cozinha": {
+  "t": [
+   "rolo",
+   "cozinha"
+  ],
+  "x": [
+   "mini",
+   "maxi-xxl"
+  ],
+  "q": 4,
+  "u": "un"
+ },
+ "detergente-roupa": null,
+ "amaciador": null,
+ "detergente-loica": {
+  "t": [
+   "detergente",
+   "loica",
+   "manual"
+  ],
+  "x": [
+   "maquina",
+   "pastilhas",
+   "gel-maquina",
+   "eco",
+   "recarga"
+  ],
+  "q": null
+ },
+ "pastilhas-maquina": null,
+ "lixivia": {
+  "t": [
+   "lixivia"
+  ],
+  "x": [
+   "gel",
+   "perfumada",
+   "toalhetes",
+   "spray",
+   "wc"
+  ],
+  "q": 2000,
+  "u": "ml"
+ },
+ "sacos-lixo": null,
+ "esponjas": null,
+ "champo": null,
+ "gel-banho": null,
+ "pasta-dentes": null,
+ "desodorizante": null,
+ "fraldas": null,
+ "racao-cao": null,
+ "racao-gato": null
+}

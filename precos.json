@@ -1,0 +1,1123 @@
+{
+ "atualizado": "2026-11-30T14:53:47.653Z",
+ "fonte": "Páginas de produto das lojas online, lidas 1x por dia",
+ "lojas": [
+  "continente",
+  "pingodoce",
+  "auchan"
+ ],
+ "produtos": {
+  "leite-meio-gordo": {
+   "continente": {
+    "preco": 0.87,
+    "antes": null,
+    "promo": false,
+    "nome": "Leite Meio Gordo Açores com Tampa Rosca Continente",
+    "tamanho": "emb. 1 lt",
+    "url": "https://www.continente.pt/produto/leite-meio-gordo-acores-com-tampa-rosca-continente-8912985.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.85,
+    "antes": null,
+    "promo": false,
+    "nome": "Leite UHT Meio Gordo",
+    "tamanho": "1 L",
+    "url": "https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais/leite/leite-meio-gordo-e-gordo%E2%80%8B/leite-uht-meio-gordo-pingo-doce-48150.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.85,
+    "antes": null,
+    "promo": false,
+    "nome": "Leite Uht Auchan Meio Gordo 1l",
+    "tamanho": "1L",
+    "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-uht-auchan-meio-gordo-1l/3010403.html",
+    "em": "2026-11-30"
+   }
+  },
+  "leite-magro": {
+   "continente": {
+    "preco": 0.87,
+    "antes": null,
+    "promo": false,
+    "nome": "Leite Magro Açores com Tampa Rosca Continente",
+    "tamanho": "emb. 1 lt",
+    "url": "https://www.continente.pt/produto/leite-magro-acores-com-tampa-rosca-continente-8912893.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.85,
+    "antes": null,
+    "promo": false,
+    "nome": "Leite UHT Magro",
+    "tamanho": "1 L",
+    "url": "https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais/leite/leite-magro%E2%80%8B/leite-uht-magro-pingo-doce-48149.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.85,
+    "antes": null,
+    "promo": false,
+    "nome": "Leite Uht Auchan Magro 1l",
+    "tamanho": "1L",
+    "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-uht-auchan-magro-1l/3010400.html",
+    "em": "2026-11-30"
+   }
+  },
+  "iogurte-grego": {
+   "continente": {
+    "preco": 1.69,
+    "antes": null,
+    "promo": false,
+    "nome": "Iogurte Grego Mythos Natural Continente",
+    "tamanho": "emb. 460 gr (4 un)",
+    "url": "https://www.continente.pt/produto/iogurte-grego-mythos-natural-continente-8966544.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 1.65,
+    "antes": null,
+    "promo": false,
+    "nome": "Iogurte Grego Natural Açucarado Pack 4",
+    "tamanho": "0.5 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/iogurtes-e-sobremesas/iogurtes/iogurtes-naturais%E2%80%8B/iogurte-grego-natural-acucarado-pack-4-pingo-doce-753134.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 1.49,
+    "antes": null,
+    "promo": false,
+    "nome": "Iogurte Auchan Grego Natural Açúcarado 4x125g",
+    "tamanho": "125G",
+    "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/magros-e-naturais/iogurte-auchan-grego-natural-acucarado-4x125g/1039534.html",
+    "em": "2026-11-30"
+   }
+  },
+  "manteiga": {
+   "continente": {
+    "preco": 1.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Manteiga com Sal Continente",
+    "tamanho": "emb. 250 gr",
+    "url": "https://www.continente.pt/produto/manteiga-com-sal-continente-8696605.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 1.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Manteiga com Sal",
+    "tamanho": "0.25 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/manteiga-margarina-e-natas/manteiga-e-margarina/manteiga-com-sal-pingo-doce-893201.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 1.99,
+    "antes": null,
+    "promo": true,
+    "nome": "Manteiga Gresso Com Sal 250g",
+    "tamanho": "250G",
+    "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/manteiga-cremes-e-margarina/manteiga/manteiga-gresso-com-sal-250g/358612.html",
+    "em": "2026-11-30"
+   }
+  },
+  "natas": {
+   "continente": {
+    "preco": 0.79,
+    "antes": null,
+    "promo": false,
+    "nome": "Natas UHT para Culinária Continente",
+    "tamanho": "emb. 200 ml",
+    "url": "https://www.continente.pt/produto/natas-uht-para-culinaria-continente-6896860.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.79,
+    "antes": null,
+    "promo": false,
+    "nome": "Natas UHT para Culinária",
+    "tamanho": "0.2 L",
+    "url": "https://www.pingodoce.pt/home/produtos/manteiga-margarina-e-natas/natas-bechamel-e-chantilly/natas-uht-para-culinaria-pingo-doce-888830.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.79,
+    "antes": null,
+    "promo": false,
+    "nome": "Natas Uht Auchan Para Culinária -50% De Gordura 200ml",
+    "tamanho": "200ML",
+    "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-uht-auchan-para-culinaria--50-de-gordura-200ml/3290450.html",
+    "em": "2026-11-30"
+   }
+  },
+  "ovos": {
+   "continente": {
+    "preco": 3.45,
+    "antes": null,
+    "promo": false,
+    "nome": "Ovos de Ar Livre Classe M/L Continente",
+    "tamanho": "emb. 12 un",
+    "url": "https://www.continente.pt/produto/ovos-de-ar-livre-classe-m-l-continente-8660017.html",
+    "em": "2026-11-30"
+   }
+  },
+  "pao-forma": {
+   "continente": {
+    "preco": 1.21,
+    "antes": null,
+    "promo": false,
+    "nome": "Pão de Forma com Côdea Continente",
+    "tamanho": "emb. 520 gr",
+    "url": "https://www.continente.pt/produto/pao-de-forma-com-codea-continente-7158620.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 1.09,
+    "antes": null,
+    "promo": false,
+    "nome": "Pão de Forma Branco com Côdea",
+    "tamanho": "0.6 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/padaria-e-pastelaria/pao-embalado/pao-de-forma-e-embalado/pao-de-forma-branco-com-codea-pingo-doce-872540.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.98,
+    "antes": null,
+    "promo": false,
+    "nome": "Pão De Forma Auchan 600g",
+    "tamanho": "600G",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-600g/3930693.html",
+    "em": "2026-11-30"
+   }
+  },
+  "tostas": {
+   "continente": {
+    "preco": 0.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Tostas de Trigo Continente",
+    "tamanho": "2 un x 112.5 gr (225 gr)",
+    "url": "https://www.continente.pt/produto/tostas-de-trigo-continente-5128353.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Tostas de Trigo",
+    "tamanho": "0.225 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/bolachas-cereais-e-guloseimas/bolachas-e-biscoitos/tostas-gressinos-e-croutons/tostas-de-trigo-pingo-doce-33519.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 1.19,
+    "antes": null,
+    "promo": false,
+    "nome": "Tostas Auchan De Trigo 270g",
+    "tamanho": "270G",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/tostas-mini-tostas-e-gressinos/tostas-auchan-de-trigo-270g/57770.html",
+    "em": "2026-11-30"
+   }
+  },
+  "cereais": {
+   "continente": {
+    "preco": 1.75,
+    "antes": null,
+    "promo": false,
+    "nome": "Cereais Corn Flakes Milho Continente",
+    "tamanho": "emb. 500 gr",
+    "url": "https://www.continente.pt/produto/cereais-corn-flakes-milho-continente-2539737.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 1.65,
+    "antes": null,
+    "promo": false,
+    "nome": "Cereais Corn Flakes",
+    "tamanho": "0.5 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/bolachas-cereais-e-guloseimas/cereais-barras-e-bolsas-de-fruta/cereais-linha-e-fibra/cereais-corn-flakes-pingo-doce-723079.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 1.65,
+    "antes": null,
+    "promo": false,
+    "nome": "Cereais Auchan Corn Flakes Flocos De Milho 500g",
+    "tamanho": "500G",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/cereais-e-barras/corn-flakes-e-muesli/cereais-auchan-corn-flakes-flocos-de-milho-500g/393671.html",
+    "em": "2026-11-30"
+   }
+  },
+  "arroz-agulha": {
+   "continente": {
+    "preco": 1.15,
+    "antes": null,
+    "promo": false,
+    "nome": "Arroz Agulha Continente",
+    "tamanho": "emb. 1 kg",
+    "url": "https://www.continente.pt/produto/arroz-agulha-continente-6927230.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 1.15,
+    "antes": null,
+    "promo": false,
+    "nome": "Arroz Agulha Europa",
+    "tamanho": "1 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/arroz-massa-e-leguminosas/arroz/arroz-agulha-europa-pingo-doce-651178.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 1.15,
+    "antes": null,
+    "promo": false,
+    "nome": "Arroz Agulha Auchan Cob Extra Longo 1kg",
+    "tamanho": "1KG",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/arroz-e-massa/arroz/arroz-agulha-auchan-cob-extra-longo-1kg/4080849.html",
+    "em": "2026-11-30"
+   }
+  },
+  "arroz-carolino": {
+   "continente": {
+    "preco": 1.05,
+    "antes": null,
+    "promo": false,
+    "nome": "Arroz Carolino Continente",
+    "tamanho": "emb. 1 kg",
+    "url": "https://www.continente.pt/produto/arroz-carolino-continente-8966552.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 1.05,
+    "antes": null,
+    "promo": false,
+    "nome": "Arroz Carolino",
+    "tamanho": "1 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/arroz-massa-e-leguminosas/arroz/arroz-carolino-pingo-doce-918813.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 1.05,
+    "antes": null,
+    "promo": false,
+    "nome": "Arroz Carolino Auchan Extra Longo 1kg",
+    "tamanho": "1KG",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/arroz-e-massa/arroz/arroz-carolino-auchan-extra-longo-1kg/56832.html",
+    "em": "2026-11-30"
+   }
+  },
+  "massa-esparguete": {
+   "continente": {
+    "preco": 0.69,
+    "antes": null,
+    "promo": false,
+    "nome": "Massa Esparguete Continente",
+    "tamanho": "emb. 500 gr",
+    "url": "https://www.continente.pt/produto/massa-esparguete-continente-5254224.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.69,
+    "antes": null,
+    "promo": false,
+    "nome": "Massa Esparguete",
+    "tamanho": "0.5 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/arroz-massa-e-leguminosas/massa-esparguete-pingo-doce-1010174.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.69,
+    "antes": null,
+    "promo": false,
+    "nome": "Esparguete Auchan 500g",
+    "tamanho": "500G",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/arroz-e-massa/esparguete-aletria-e-meadas/esparguete-auchan-500g/3771760.html",
+    "em": "2026-11-30"
+   }
+  },
+  "massa-macarrao": {
+   "continente": {
+    "preco": 0.89,
+    "antes": null,
+    "promo": false,
+    "nome": "Massa Macarrão Riscado Continente",
+    "tamanho": "emb. 500 gr",
+    "url": "https://www.continente.pt/produto/massa-macarrao-riscado-continente-2015465.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.93,
+    "antes": null,
+    "promo": false,
+    "nome": "Massa Macarrão Riscado",
+    "tamanho": "0.5 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/arroz-massa-e-leguminosas/massa/massa-macarrao-riscado-nacional-834106.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.74,
+    "antes": null,
+    "promo": false,
+    "nome": "Macarrão Auchan Riscado 500g",
+    "tamanho": "500G",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/arroz-e-massa/tagliatelli-e-macarrao/macarrao-auchan-riscado-500g/56770.html",
+    "em": "2026-11-30"
+   }
+  },
+  "acucar": {
+   "continente": {
+    "preco": 0.89,
+    "antes": null,
+    "promo": false,
+    "nome": "Açúcar Branco Continente",
+    "tamanho": "emb. 1 kg",
+    "url": "https://www.continente.pt/produto/acucar-branco-continente-8786957.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.8,
+    "antes": null,
+    "promo": false,
+    "nome": "Açúcar Branco Granulado",
+    "tamanho": "1 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/farinha-fermento-e-acucar/acucar-e-adocante/acucar-branco-granulado-pingo-doce-643460.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.89,
+    "antes": null,
+    "promo": false,
+    "nome": "Açúcar Auchan Branco Granulado 1kg",
+    "tamanho": "1KG",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/acucar-e-adocante/acucar/acucar-auchan-branco-granulado-1kg/4002491.html",
+    "em": "2026-11-30"
+   }
+  },
+  "azeite": {
+   "continente": {
+    "preco": 3.65,
+    "antes": 4.69,
+    "promo": true,
+    "nome": "Azeite Virgem Extra Continente",
+    "tamanho": "emb. 75 cl",
+    "url": "https://www.continente.pt/produto/azeite-virgem-extra-continente-7108347.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 3.85,
+    "antes": null,
+    "promo": false,
+    "nome": "Azeite Virgem Extra Os Nossos Planaltos",
+    "tamanho": "0.75 L",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/azeite-oleo-e-vinagre/azeite/azeite-virgem-extra-os-nossos-planaltos-pingo-doce-653553.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 4.29,
+    "antes": null,
+    "promo": false,
+    "nome": "Azeite Virgem Extra Auchan 750 Ml",
+    "tamanho": "750 ML",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/azeite-oleo-e-vinagre/azeite-virgem-e-extra-virgem/azeite-virgem-extra-auchan-750-ml/3829993.html",
+    "em": "2026-11-30"
+   }
+  },
+  "oleo": {
+   "continente": {
+    "preco": 1.55,
+    "antes": null,
+    "promo": false,
+    "nome": "Óleo Alimentar Gesi",
+    "tamanho": "emb. 1 lt",
+    "url": "https://www.continente.pt/produto/oleo-alimentar-gesi-4603911.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 1.79,
+    "antes": null,
+    "promo": false,
+    "nome": "Óleo Alimentar",
+    "tamanho": "1 L",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/azeite-oleo-e-vinagre/oleo/oleo-alimentar-pingo-doce-922815.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 1.79,
+    "antes": null,
+    "promo": false,
+    "nome": "Óleo Alimentar Auchan 1l",
+    "tamanho": "1L",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/azeite-oleo-e-vinagre/oleo-girassol-amendoim-e-vegetal/oleo-alimentar-auchan-1l/3994247.html",
+    "em": "2026-11-30"
+   }
+  },
+  "feijao-lata": {
+   "continente": {
+    "preco": 0.84,
+    "antes": null,
+    "promo": false,
+    "nome": "Feijão Encarnado Cozido Continente",
+    "tamanho": "emb. 420 gr (peso escorrido 260 gr)",
+    "url": "https://www.continente.pt/produto/feijao-encarnado-cozido-continente-2859808.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.84,
+    "antes": null,
+    "promo": false,
+    "nome": "Feijão Encarnado em Lata",
+    "tamanho": "0.26 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/conservas/feijao-grao-e-outros/feijao-encarnado-em-lata-pingo-doce-44621.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.84,
+    "antes": null,
+    "promo": false,
+    "nome": "Feijão Encarnado Auchan Cozido 420(260)g",
+    "tamanho": "",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/cogumelo-milho-ervilha-feijao-e-outros/feijao-encarnado-auchan-cozido-420%28260%29g/640330.html",
+    "em": "2026-11-30"
+   }
+  },
+  "grao-lata": {
+   "continente": {
+    "preco": 0.84,
+    "antes": null,
+    "promo": false,
+    "nome": "Grão de Bico Cozido Continente",
+    "tamanho": "emb. 420 gr (peso escorrido 260 gr)",
+    "url": "https://www.continente.pt/produto/grao-de-bico-cozido-continente-2859825.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.84,
+    "antes": null,
+    "promo": false,
+    "nome": "Grão de Bico em Lata",
+    "tamanho": "0.26 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/conservas/feijao-grao-e-outros/grao-de-bico-em-lata-pingo-doce-44611.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.84,
+    "antes": null,
+    "promo": false,
+    "nome": "Grão De Bico Auchan Cozido 420(260)g",
+    "tamanho": "",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/cogumelo-milho-ervilha-feijao-e-outros/grao-de-bico-auchan-cozido-420%28260%29g/640352.html",
+    "em": "2026-11-30"
+   }
+  },
+  "atum": {
+   "continente": {
+    "preco": 0.85,
+    "antes": 0.93,
+    "promo": true,
+    "nome": "Atum em Óleo Tritão",
+    "tamanho": "emb. 72 gr",
+    "url": "https://www.continente.pt/produto/atum-em-oleo-tritao-8613074.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.83,
+    "antes": null,
+    "promo": false,
+    "nome": "Atum em Óleo",
+    "tamanho": "0.072 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/conservas/atum/atum-em-oleo-dorita-978188.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.79,
+    "antes": null,
+    "promo": false,
+    "nome": "Atum Polegar Em Óleo 110 (72)g",
+    "tamanho": "",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/atum/atum-polegar-em-oleo-110-%2872%29g/3877262.html",
+    "em": "2026-11-30"
+   }
+  },
+  "salsichas": {
+   "continente": {
+    "preco": 1.09,
+    "antes": null,
+    "promo": false,
+    "nome": "Salsichas de Aves em Lata 8 un Continente",
+    "tamanho": "emb. 350 gr (peso escorrido 200 gr)",
+    "url": "https://www.continente.pt/produto/salsichas-de-aves-em-lata-8-un-continente-6498858.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.95,
+    "antes": null,
+    "promo": false,
+    "nome": "Salsichas Frankfurt Lata",
+    "tamanho": "0.2 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/conservas/salsichas/salsichas-frankfurt-lata-pingo-doce-972377.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.85,
+    "antes": null,
+    "promo": false,
+    "nome": "Salsichas Polegar Frankfurt Lata 8un 350 (200) G",
+    "tamanho": "8UN",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/salsichas-porco/salsichas-polegar-frankfurt-lata-8un-350-%28200%29-g/3486452.html",
+    "em": "2026-11-30"
+   }
+  },
+  "polpa-tomate": {
+   "continente": {
+    "preco": 0.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Polpa de Tomate Continente",
+    "tamanho": "emb. 500 gr",
+    "url": "https://www.continente.pt/produto/polpa-de-tomate-continente-4898365.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Polpa de Tomate",
+    "tamanho": "0.5 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/temperos-e-molhos/polpas-e-concentrados/polpa-de-tomate-pingo-doce-927480.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Polpa De Tomate Auchan 500g",
+    "tamanho": "500G",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/polpas-caldos-e-temperos/polpa-tomate/polpa-de-tomate-auchan-500g/3528662.html",
+    "em": "2026-11-30"
+   }
+  },
+  "ketchup": {
+   "continente": {
+    "preco": 0.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Ketchup Top Down sem Glúten Continente",
+    "tamanho": "emb. 340 gr",
+    "url": "https://www.continente.pt/produto/ketchup-top-down-sem-gluten-continente-7441448.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.98,
+    "antes": null,
+    "promo": false,
+    "nome": "Ketchup Top Down",
+    "tamanho": "0.56 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/temperos-e-molhos/maionese-mostarda-e-ketchup/ketchup-top-down-pingo-doce-764927.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.89,
+    "antes": null,
+    "promo": false,
+    "nome": "Ketchup Auchan Top Down 340g",
+    "tamanho": "340G",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/maionese-ketchup-mostarda-e-especialidades/maionese-ketchup-e-mostarda/ketchup-auchan-top-down-340g/4000623.html",
+    "em": "2026-11-30"
+   }
+  },
+  "maionese": {
+   "continente": {
+    "preco": 1.39,
+    "antes": null,
+    "promo": false,
+    "nome": "Maionese sem Glúten Continente",
+    "tamanho": "emb. 250 ml",
+    "url": "https://www.continente.pt/produto/maionese-sem-gluten-continente-7466427.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 1.59,
+    "antes": null,
+    "promo": false,
+    "nome": "Maionese Baixo Teor de Sal com Tomilho Top Down",
+    "tamanho": "0.25 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/mercearia/temperos-e-molhos/maionese-mostarda-e-ketchup/maionese-baixo-teor-de-sal-com-tomilho-top-down-pingo-doce-897433.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 1.59,
+    "antes": null,
+    "promo": false,
+    "nome": "Maionese Top Down 260ml Auchan",
+    "tamanho": "260ML",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/maionese-ketchup-mostarda-e-especialidades/maionese-ketchup-e-mostarda/maionese-top-down-260ml-auchan/3923406.html",
+    "em": "2026-11-30"
+   }
+  },
+  "cafe-moido": {
+   "continente": {
+    "preco": 2.95,
+    "antes": null,
+    "promo": false,
+    "nome": "Café Moído Moagem Universal Intenso Int 10 Continente",
+    "tamanho": "emb. 250 gr",
+    "url": "https://www.continente.pt/produto/cafe-moido-moagem-universal-intenso-int-10-continente-8773239.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 2.95,
+    "antes": null,
+    "promo": false,
+    "nome": "Café Moído Moagem Universal Intenso",
+    "tamanho": "0.25 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/cafe-cha-e-achocolatados/cafe-moido-e-grao/cafe-moido-moagem-universal-intenso-pingo-doce-991804.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 2.95,
+    "antes": null,
+    "promo": false,
+    "nome": "Café Auchan Moído Tradição Intensidade 8 250g",
+    "tamanho": "250G",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/cafe-cha-e-infusao/cafe-de-maquina-grao-e-pastilhas/cafe-auchan-moido-tradicao-intensidade-8-250g/2956462.html",
+    "em": "2026-11-30"
+   }
+  },
+  "cafe-capsulas": {
+   "continente": {
+    "preco": 2.09,
+    "antes": null,
+    "promo": false,
+    "nome": "Cápsulas de Café Suave Int 8 Continente",
+    "tamanho": "emb. 10 un",
+    "url": "https://www.continente.pt/produto/capsulas-de-cafe-suave-int-8-continente-6231759.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 1.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Cápsulas Café Polegar Nsp Clássico 10 Un",
+    "tamanho": "10 UN",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/cafe-cha-e-infusao/capsulas-compativeis-nespresso/capsulas-cafe-polegar-nsp-classico-10-un/3493324.html",
+    "em": "2026-11-30"
+   }
+  },
+  "cha": {
+   "continente": {
+    "preco": 0.89,
+    "antes": null,
+    "promo": false,
+    "nome": "Chá Verde Limão, Mel e Ginseng Saquetas Continente",
+    "tamanho": "emb. 10 un",
+    "url": "https://www.continente.pt/produto/cha-verde-limao-mel-e-ginseng-saquetas-continente-5679834.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Chá Verde",
+    "tamanho": "25 Un",
+    "url": "https://www.pingodoce.pt/home/produtos/cafe-cha-e-achocolatados/cha-e-infusoes/cha-verde-pingo-doce-690943.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.89,
+    "antes": null,
+    "promo": false,
+    "nome": "Chá Auchan Verde Limão E Mel Ginseng 10 Saquetas",
+    "tamanho": "",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/cafe-cha-e-infusao/cha-ervas-e-frutos/cha-auchan-verde-limao-e-mel-ginseng-10-saquetas/2231977.html",
+    "em": "2026-11-30"
+   }
+  },
+  "bolachas-maria": {
+   "continente": {
+    "preco": 1.21,
+    "antes": null,
+    "promo": false,
+    "nome": "Bolacha Maria Moída Vieira",
+    "tamanho": "emb. 200 gr",
+    "url": "https://www.continente.pt/produto/bolacha-maria-moida-vieira-8059874.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.59,
+    "antes": null,
+    "promo": false,
+    "nome": "Bolacha Maria",
+    "tamanho": "0.2 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/bolachas-cereais-e-guloseimas/bolachas-e-biscoitos/maria-manteiga-e-classicas/bolacha-maria-pingo-doce-808838.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Bolacha Cuétara Maria 200g",
+    "tamanho": "200G",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/bolachas-e-bolos/bolacha-maria-manteiga-e-sortidos/bolacha-cuetara-maria-200g/55274.html",
+    "em": "2026-11-30"
+   }
+  },
+  "chocolate": {
+   "continente": {
+    "preco": 0.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Tablete de Chocolate de Leite Continente",
+    "tamanho": "emb.100 gr",
+    "url": "https://www.continente.pt/produto/tablete-de-chocolate-de-leite-continente-7367945.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Tablete de Chocolate de Leite Original",
+    "tamanho": "0.1 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/bolachas-cereais-e-guloseimas/chocolates-e-guloseimas/tabletes-de-chocolate/tablete-de-chocolate-de-leite-original-pingo-doce-1000468.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 1.59,
+    "antes": null,
+    "promo": true,
+    "nome": "Tablete Nestlé Dolca Chocolate Leite 100 G",
+    "tamanho": "100 G",
+    "url": "https://www.auchan.pt/pt/alimentacao/mercearia/chocolates-e-achocolatados/tablete-de-chocolate/tablete-nestle-dolca-chocolate-leite-100-g/3793473.html",
+    "em": "2026-11-30"
+   }
+  },
+  "sumol-laranja": {
+   "continente": {
+    "preco": 1.19,
+    "antes": 1.65,
+    "promo": true,
+    "nome": "Refrigerante com Gás Laranja sem Açúcar Sumol",
+    "tamanho": "emb. 1,5 lt",
+    "url": "https://www.continente.pt/produto/refrigerante-com-gas-laranja-sem-acucar-sumol-8772094.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 1.29,
+    "antes": null,
+    "promo": false,
+    "nome": "Refrigerante Sumol de Laranja",
+    "tamanho": "1.5 L",
+    "url": "https://www.pingodoce.pt/home/produtos/aguas-sumos-e-refrigerantes/sumos-e-refrigerantes/refrigerantes-com-gas/refrigerante-sumol-de-laranja-sumol-1007100.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 1.29,
+    "antes": null,
+    "promo": false,
+    "nome": "Refrigerantes Com Gás Sumol Laranja 1.5l (sdr)",
+    "tamanho": "1.5L",
+    "url": "https://www.auchan.pt/pt/bebidas-e-garrafeira/refrigerantes/refrigerantes-com-gas/refrigerantes-com-gas-sumol-laranja-1.5l-%28sdr%29/4020795.html",
+    "em": "2026-11-30"
+   }
+  },
+  "sumol-ananas": {
+   "continente": {
+    "preco": 1.29,
+    "antes": 1.75,
+    "promo": true,
+    "nome": "Refrigerante com Gás de Ananás Sumol",
+    "tamanho": "emb. 1,5 lt",
+    "url": "https://www.continente.pt/produto/refrigerante-com-gas-de-ananas-sumol-8771756.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 1.29,
+    "antes": null,
+    "promo": false,
+    "nome": "Refrigerante Sumol de Ananás",
+    "tamanho": "1.5 L",
+    "url": "https://www.pingodoce.pt/home/produtos/aguas-sumos-e-refrigerantes/sumos-e-refrigerantes/refrigerantes-com-gas/refrigerante-sumol-de-ananas-sumol-1007199.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 1.29,
+    "antes": null,
+    "promo": false,
+    "nome": "Refrigerantes Com Gás Sumol Ananás 1.5l (sdr)",
+    "tamanho": "1.5L",
+    "url": "https://www.auchan.pt/pt/bebidas-e-garrafeira/refrigerantes/refrigerantes-com-gas/refrigerantes-com-gas-sumol-ananas-1.5l--%28sdr%29/4020801.html",
+    "em": "2026-11-30"
+   }
+  },
+  "ice-tea": {
+   "continente": {
+    "preco": 1.19,
+    "antes": null,
+    "promo": false,
+    "nome": "Ice Tea Limão Continente",
+    "tamanho": "emb. 1,5 lt",
+    "url": "https://www.continente.pt/produto/ice-tea-limao-continente-8502742.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 1.19,
+    "antes": null,
+    "promo": false,
+    "nome": "Ice Tea de Limão",
+    "tamanho": "1.5 L",
+    "url": "https://www.pingodoce.pt/home/produtos/aguas-sumos-e-refrigerantes/sumos-e-refrigerantes/iced-tea-tisanas-e-kombuchas/ice-tea-de-limao-pingo-doce-874240.html",
+    "em": "2026-11-30"
+   }
+  },
+  "sumo-laranja": {
+   "continente": {
+    "preco": 3.69,
+    "antes": null,
+    "promo": false,
+    "nome": "Sumo 100% Laranja Natural Continente",
+    "tamanho": "emb. 1 lt",
+    "url": "https://www.continente.pt/produto/sumo-100--laranja-natural-continente-5727228.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 1.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Sumo de 100% Laranja",
+    "tamanho": "1 L",
+    "url": "https://www.pingodoce.pt/home/produtos/aguas-sumos-e-refrigerantes/sumos-e-refrigerantes/nectares/sumo-de-100%25-laranja-compal-100%25-fruta-11825.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 2.29,
+    "antes": null,
+    "promo": false,
+    "nome": "Sumo Compal 100% Laranja 1l",
+    "tamanho": "1L",
+    "url": "https://www.auchan.pt/pt/bebidas-e-garrafeira/sumos-e-nectares/100-fruta/sumo-compal-100-laranja-1l/22721.html",
+    "em": "2026-11-30"
+   }
+  },
+  "fiambre": {
+   "continente": {
+    "preco": 1.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Fiambre da Perna Extra Fatiado Continente",
+    "tamanho": "emb. 200 gr",
+    "url": "https://www.continente.pt/produto/fiambre-da-perna-extra-fatiado-continente-7102481.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 1.79,
+    "antes": null,
+    "promo": false,
+    "nome": "Fiambre da Perna Extra Fatiado",
+    "tamanho": "0.2 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/charcutaria-e-queijos/charcutaria/fiambre-mortadela-e-chouricao%E2%80%8B/fiambre-da-perna-extra-fatiado-pingo-doce-739880.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 1.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Fiambre Da Perna Extra Auchan Fatias 200 G",
+    "tamanho": "200 G",
+    "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/fiambre-de-porco/fiambre-da-perna-extra-auchan-fatias-200-g/2179834.html",
+    "em": "2026-11-30"
+   }
+  },
+  "douradinhos": {
+   "continente": {
+    "preco": 3.49,
+    "antes": null,
+    "promo": false,
+    "nome": "Douradinhos de Peixe Continente",
+    "tamanho": "emb. 450 gr (15 un)",
+    "url": "https://www.continente.pt/produto/douradinhos-de-peixe-continente-8771114.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 2.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Douradinhos de Salmão",
+    "tamanho": "0.27 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/congelados/refeicoes-e-salgados/douradinhos-e-panados-de-peixe/douradinhos-de-salmao-pingo-doce-1008609.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 2.79,
+    "antes": null,
+    "promo": false,
+    "nome": "Douradinhos Polegar Peixe Panado 15un 450g",
+    "tamanho": "15UN",
+    "url": "https://www.auchan.pt/pt/congelados/refeicoes-rapidas/refeicoes-prontas/douradinhos-polegar-peixe-panado-15un-450g/3484695.html",
+    "em": "2026-11-30"
+   }
+  },
+  "papel-higienico": {
+   "continente": {
+    "preco": 2.59,
+    "antes": null,
+    "promo": false,
+    "nome": "Papel Higiénico 2 Folhas Suave Continente",
+    "tamanho": "emb. 12 rolos",
+    "url": "https://www.continente.pt/produto/papel-higienico-2-folhas-suave-continente-8540751.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 2.59,
+    "antes": null,
+    "promo": false,
+    "nome": "Papel Higiénico 2 Folhas 12 Rolos",
+    "tamanho": "12 Un",
+    "url": "https://www.pingodoce.pt/home/produtos/limpeza/wc/papel-higienico/papel-higienico-2-folhas-12-rolos-pingo-doce-913052.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 5.05,
+    "antes": null,
+    "promo": false,
+    "nome": "Papel Higiénico Auchan Extrassuave E Sedoso 4f 12un",
+    "tamanho": "12UN",
+    "url": "https://www.auchan.pt/pt/beleza-e-higiene/papel-higienico-e-lencos-papel/papel-higienico/papel-higienico-auchan-extrassuave-e-sedoso-4f-12un/4042256.html",
+    "em": "2026-11-30"
+   }
+  },
+  "rolo-cozinha": {
+   "continente": {
+    "preco": 1.85,
+    "antes": null,
+    "promo": false,
+    "nome": "Rolo de Cozinha Clássico Continente",
+    "tamanho": "4 rolos",
+    "url": "https://www.continente.pt/produto/rolo-de-cozinha-classico-continente-8586249.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 1.85,
+    "antes": null,
+    "promo": false,
+    "nome": "Rolo de Cozinha 2 Folhas - 4 un",
+    "tamanho": "4 Un",
+    "url": "https://www.pingodoce.pt/home/produtos/casa-e-eletrodomesticos/guardanapos-e-rolos-de-cozinha/rolos-de-cozinha/rolo-de-cozinha-2-folhas---4-un-pingo-doce-921733.html",
+    "em": "2026-11-30"
+   }
+  },
+  "detergente-loica": {
+   "continente": {
+    "preco": 0.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Detergente Manual Loiça Limão Continente",
+    "tamanho": "emb. 1 lt",
+    "url": "https://www.continente.pt/produto/detergente-manual-loica-limao-continente-7946224.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Detergente Loiça Manual Limão",
+    "tamanho": "1 L",
+    "url": "https://www.pingodoce.pt/home/produtos/limpeza/loica/detergentes-manuais/detergente-loica-manual-limao-ultra-744398.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Detergente Loiça Manual Polegar Maçã 1l",
+    "tamanho": "1L",
+    "url": "https://www.auchan.pt/pt/limpeza-e-cuidados-do-lar/limpeza-cozinha/detergente-manual-loica/detergente-loica-manual-polegar-maca-1l/3391383.html",
+    "em": "2026-11-30"
+   }
+  },
+  "lixivia": {
+   "continente": {
+    "preco": 0.79,
+    "antes": null,
+    "promo": false,
+    "nome": "Lixívia Power+ Tradicional Continente",
+    "tamanho": "emb. 2 lt",
+    "url": "https://www.continente.pt/produto/lixivia-power-tradicional-continente-8844292.html",
+    "em": "2026-11-30"
+   },
+   "pingodoce": {
+    "preco": 0.99,
+    "antes": null,
+    "promo": false,
+    "nome": "Lixívia Delicada",
+    "tamanho": "2 L",
+    "url": "https://www.pingodoce.pt/home/produtos/limpeza/casa/lixivias/lixivia-delicada-ultra-898839.html",
+    "em": "2026-11-30"
+   },
+   "auchan": {
+    "preco": 0.79,
+    "antes": null,
+    "promo": false,
+    "nome": "Lixívia Auchan Tradicional 2l",
+    "tamanho": "2L",
+    "url": "https://www.auchan.pt/pt/limpeza-e-cuidados-do-lar/limpeza-casa/lixivia/lixivia-auchan-tradicional-2l/2157643.html",
+    "em": "2026-11-30"
+   }
+  },
+  "ervilhas": {
+   "pingodoce": {
+    "preco": 1.49,
+    "antes": null,
+    "promo": false,
+    "nome": "Ervilhas Congeladas",
+    "tamanho": "1 Kg",
+    "url": "https://www.pingodoce.pt/home/produtos/congelados/frutas-e-vegetais/vegetais-congelados/ervilhas-congeladas-pingo-doce-989315.html",
+    "em": "2026-11-30"
+   }
+  },
+  "iogurte-natural": {
+   "auchan": {
+    "preco": 0.79,
+    "antes": null,
+    "promo": false,
+    "nome": "Iogurte Auchan Natural 4x125g",
+    "tamanho": "125G",
+    "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/magros-e-naturais/iogurte-auchan-natural-4x125g/726765.html",
+    "em": "2026-11-30"
+   }
+  },
+  "queijo-flamengo": {
+   "auchan": {
+    "preco": 1.79,
+    "antes": null,
+    "promo": false,
+    "nome": "Queijo Flamengo Polegar Fatias 200g",
+    "tamanho": "200G",
+    "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-fatiado-e-barra/queijo-flamengo-polegar-fatias--200g/3509339.html",
+    "em": "2026-11-30"
+   }
+  },
+  "sumol-lata": {
+   "auchan": {
+    "preco": 0.85,
+    "antes": null,
+    "promo": false,
+    "nome": "Refrigerante Com Gás Sumol Laranja Lata 0.33l (sdr)",
+    "tamanho": "0.33L",
+    "url": "https://www.auchan.pt/pt/bebidas-e-garrafeira/refrigerantes/refrigerantes-com-gas/refrigerante-com-gas-sumol-laranja-lata-0.33l-%28sdr%29/4018257.html",
+    "em": "2026-11-30"
+   }
+  },
+  "cerveja": {
+   "auchan": {
+    "preco": 8.89,
+    "antes": null,
+    "promo": false,
+    "nome": "Cerveja Bud 6x0.25l",
+    "tamanho": "0.25L",
+    "url": "https://www.auchan.pt/pt/bebidas-e-garrafeira/cervejas-e-sidras/cerveja-estrangeira/cerveja-bud-6x0.25l/3506450.html",
+    "em": "2026-11-30"
+   }
+  }
+ }
+}

@@ -135,13 +135,25 @@
 
   // Adaptador de preços: junta o que a família registou (real) com o simulado.
   // Para ligar uma fonte real no futuro, basta acrescentar aqui outra origem.
+  // Preço lido das lojas online (precos.json, gerado 1x por dia por uma GitHub Action).
+  function onlinePrice(pid, storeId, now) {
+    const d = api.online && api.online.produtos && api.online.produtos[pid] && api.online.produtos[pid][storeId];
+    if (!d || !(d.preco > 0)) return null;
+    const at = Date.parse(d.em || (api.online && api.online.atualizado) || 0) || 0;
+    if ((now || Date.now()) - at > 14 * 864e5) return null; // demasiado antigo
+    return { store: storeId, price: d.preco, promo: !!d.promo, before: d.antes || null, source: 'online', name: d.nome, size: d.tamanho, url: d.url, at };
+  }
+
+  // Adaptador de preços. Ordem: o mais recente entre "registado pela família" e "loja online";
+  // simulado só se não houver nenhum dos dois e os simulados estiverem ligados.
   function pricesFor(state, key, stores, now) {
     const pid = key.startsWith('x:') ? null : key;
     const out = [];
     for (const s of stores) {
       const fam = familyPrice(state, key, s, now);
-      const sim = pid && api.useSimulated ? simulated(pid, s) : null;
-      const pr = fam || sim;
+      const onl = pid ? onlinePrice(pid, s, now) : null;
+      let pr = fam && onl ? (fam.at >= onl.at ? fam : onl) : (fam || onl);
+      if (!pr && pid && api.useSimulated) pr = simulated(pid, s);
       if (pr) out.push(pr);
     }
     return out.sort((a, b) => a.price - b.price);
@@ -209,9 +221,10 @@
   const eur = v => (v == null ? '—' : v.toFixed(2).replace('.', ',') + ' €');
 
   const api = {
-    useSimulated: true,
+    useSimulated: false,
+    online: null,
     STATUS, NEEDS, uid, norm, byId, emptyShared, sanitize, mergeInto, prune, exportShared, alive, touch,
-    addHouse, addItem, keyOf, simulated, familyPrice, pricesFor, addPrice, search, planFor, basketByStore, eur
+    addHouse, addItem, keyOf, simulated, familyPrice, onlinePrice, pricesFor, addPrice, search, planFor, basketByStore, eur
   };
   root.CCLib = api;
   if (typeof module !== 'undefined') module.exports = api;
