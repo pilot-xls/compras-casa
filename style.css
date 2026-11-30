@@ -318,3 +318,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .tp { max-width:180px; }
 }
 @media (prefers-reduced-motion:reduce) { button:active,.btn:active { transform:none; } }
+.importsum { margin-top: 10px; font-size: 13.5px; }
+#ilt { font-size: 13px; }

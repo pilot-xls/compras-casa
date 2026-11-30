@@ -84,7 +84,7 @@
 
   function addItem(state, houseId, data, by, now) {
     const pid = data.productId && byId(data.productId) ? data.productId : null;
-    const name = pid ? byId(pid).name : String(data.name || '').trim();
+    const name = String(data.name || '').trim() || (pid ? byId(pid).name : '');
     if (!name) throw new Error('Falta o nome do produto.');
     const exists = alive(state.items).find(i => i.houseId === houseId && keyOf(i) === (pid || 'x:' + norm(name)));
     if (exists) {
@@ -100,6 +100,64 @@
     }, by, now);
     state.items.push(it);
     return it;
+  }
+
+  // ---------- importar lista em texto ----------
+  // Formato de checklist (Notas/Markdown): "- [x] Produto" = Há, "- [ ] Produto" = Comprar.
+  // Linhas soltas (sem "- [") são categorias; emojis, ``` e ":" final são ignorados.
+  const cleanCat = l => l.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}#*`]/gu, '').replace(/:\s*$/, '').replace(/\s+/g, ' ').trim();
+  function parseChecklist(text) {
+    const rows = [];
+    let cat = 'Outros';
+    for (const raw of String(text || '').split(/\r?\n/)) {
+      const m = /^\s*[-*]\s*\[([ xX])\]\s*(.+?)\s*$/.exec(raw);
+      if (m) {
+        const name = m[2].replace(/\s+/g, ' ').trim();
+        if (name) rows.push({ cat, name, status: m[1] === ' ' ? 'comprar' : 'ha' });
+        continue;
+      }
+      const c = cleanCat(raw);
+      if (c && !/^-/.test(raw.trim())) cat = c;
+    }
+    return rows;
+  }
+
+  // Só liga ao catálogo quando o nome é igual (sem acentos/maiúsculas) ao de um produto ou a um sinónimo claro.
+  // Nada de aproximações: "Queijo fatiado (Limiano)" não vira "Queijo flamengo".
+  const ALIASES = {
+    'ovos': 'ovos', 'manteiga': 'manteiga', 'natas': 'natas', 'leite magro': 'leite-magro', 'leite meio gordo': 'leite-meio-gordo', 'leite meio-gordo': 'leite-meio-gordo',
+    'polpa de tomate': 'polpa-tomate', 'esparguete': 'massa-esparguete', 'macarrao': 'massa-macarrao', 'arroz carolino': 'arroz-carolino', 'arroz agulha': 'arroz-agulha',
+    'alface': 'alface', 'cenouras': 'cenoura', 'cenoura': 'cenoura', 'alhos': 'alho', 'alho': 'alho', 'cebolas': 'cebola', 'cebola': 'cebola', 'tomate': 'tomate', 'tomates': 'tomate',
+    'bananas': 'banana', 'banana': 'banana', 'macas': 'maca', 'laranjas': 'laranja', 'limoes': 'limao',
+    'lixivia': 'lixivia', 'rolo de cozinha': 'rolo-cozinha', 'champo': 'champo', 'gel de banho': 'gel-banho', 'pasta de dentes': 'pasta-dentes',
+    'detergente roupa': 'detergente-roupa', 'detergente de roupa': 'detergente-roupa', 'amaciador': 'amaciador', 'amaciador de roupa': 'amaciador',
+    'azeite': 'azeite', 'oleo': 'oleo', 'oleo alimentar': 'oleo', 'vinho tinto': 'vinho-tinto', 'cafe capsulas': 'cafe-capsulas', 'capsulas de cafe': 'cafe-capsulas',
+    'cervejas': 'cerveja', 'cerveja': 'cerveja', 'pescada': 'pescada', 'bacalhau': 'bacalhau', 'carne picada': 'carne-picada', 'febras': 'febras',
+    'sal': 'sal', 'acucar': 'acucar', 'farinha': 'farinha', 'feijao encarnado': 'feijao-lata', 'grao': 'grao-lata', 'grao de bico': 'grao-lata',
+    'esponjas': 'esponjas', 'papel higienico': 'papel-higienico', 'sacos do lixo': 'sacos-lixo', 'fiambre': 'fiambre', 'ketchup': 'ketchup', 'maionese': 'maionese',
+    'bolacha maria': 'bolachas-maria', 'cafe moido': 'cafe-moido', 'agua com gas': 'agua-gas', 'coca-cola': 'coca-cola', 'ice tea': 'ice-tea', 'iogurte grego': 'iogurte-grego'
+  };
+  function matchCatalog(name) {
+    const n = norm(name).replace(/\s+/g, ' ');
+    if (ALIASES[n]) return ALIASES[n];
+    const p = PRODUCTS.find(x => norm(x.name) === n);
+    return p ? p.id : null;
+  }
+
+  // Junta à casa, sem duplicar: um produto que já existe (mesmo produto do catálogo ou mesmo nome) fica como está.
+  function importRows(state, houseId, rows, by, now) {
+    const res = { added: [], skipped: [], linked: 0 };
+    const seen = new Set(alive(state.items).filter(i => i.houseId === houseId).flatMap(i => [keyOf(i), 'n:' + norm(i.name)]));
+    for (const r of rows) {
+      const pid = matchCatalog(r.name);
+      const k1 = pid || 'x:' + norm(r.name), k2 = 'n:' + norm(r.name);
+      if (seen.has(k1) || seen.has(k2)) { res.skipped.push(r); continue; }
+      const it = addItem(state, houseId, { productId: pid, name: r.name, cat: r.cat, status: r.status }, by, now);
+      seen.add(k1); seen.add(k2);
+      res.added.push(it);
+      if (pid) res.linked++;
+    }
+    return res;
   }
 
   // ---------- preços ----------
@@ -299,7 +357,17 @@
     return null;
   }
   const CAT_ICON = { 'Laticínios': '🥛', 'Padaria': '🍞', 'Mercearia': '🥫', 'Bebidas': '🥤', 'Talho e peixaria': '🥩', 'Congelados': '🧊', 'Frutas e legumes': '🥕', 'Casa e limpeza': '🧽', 'Higiene': '🧴', 'Animais': '🐾', 'Outros': '🛒' };
-  const iconFor = cat => CAT_ICON[cat] || '🛒';
+  // Categorias livres (vindas de listas importadas): ícone por palavra-chave.
+  const ICON_WORDS = [[/frutos secos|semente/, '🥜'], [/frut|legum|horta/, '🥕'], [/padaria|pao/, '🍞'], [/latic|ovos|frescos/, '🥛'], [/conserva|enlatad/, '🥫'],
+    [/especiar|tempero/, '🧂'], [/higiene|beleza|wells/, '🧴'], [/limpeza|drogaria/, '🧽'], [/peix/, '🐟'], [/talho|carne/, '🥩'], [/congelad/, '🧊'],
+    [/casa|utilidad|cozinha/, '🏠'], [/bebe|crianc/, '👶'], [/tecnolog|pilhas/, '🔋'], [/snack|doce|lanche/, '🍫'], [/cafe|bebida/, '☕'], [/animai/, '🐾'],
+    [/farmac/, '💊'], [/mercearia|acompanhamento/, '🍚'], [/takeaway|refei|rosmaninho/, '🍱']];
+  const iconFor = cat => {
+    if (CAT_ICON[cat]) return CAT_ICON[cat];
+    const n = norm(cat);
+    const hit = ICON_WORDS.find(([re]) => re.test(n));
+    return hit ? hit[1] : '🛒';
+  };
 
   // Código de convite: configuração da partilha em base64 (vai no # do link, não chega a nenhum servidor).
   function inviteCode(cfg, b64) { return 'CC1:' + b64(JSON.stringify({ repo: cfg.repo, path: cfg.path, token: cfg.token })); }
@@ -315,7 +383,7 @@
     useSimulated: false,
     online: null,
     STATUS, NEEDS, uid, norm, byId, emptyShared, sanitize, mergeInto, prune, exportShared, alive, touch,
-    addHouse, addItem, keyOf, simulated, familyPrice, onlinePrice, onlineAvg, storeRatio, estimated, pricesFor, addPrice, search, planFor, basketByStore, boardByStore, NEXT_STEP, eur, imageFor, iconFor, inviteCode, readInvite
+    addHouse, addItem, keyOf, simulated, familyPrice, onlinePrice, onlineAvg, storeRatio, estimated, pricesFor, addPrice, search, planFor, basketByStore, boardByStore, NEXT_STEP, eur, parseChecklist, matchCatalog, importRows, imageFor, iconFor, inviteCode, readInvite
   };
   root.CCLib = api;
   if (typeof module !== 'undefined') module.exports = api;

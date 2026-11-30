@@ -388,7 +388,7 @@
     modal(`<h2>${esc(it.name)}</h2>
       <label class="f">Quantidade</label><input type="text" id="eq" value="${esc(it.qty)}" placeholder="Ex.: 2 pacotes" maxlength="30">
       <label class="f">Nota</label><input type="text" id="en" value="${esc(it.note)}" placeholder="Ex.: marca X" maxlength="80">
-      <label class="f">Categoria</label><select id="ec">${CATEGORIES.map(c => `<option${c === it.cat ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
+      <label class="f">Categoria</label><select id="ec">${Array.from(new Set(CATEGORIES.concat(L.alive(shared.items).filter(x => x.houseId === it.houseId).map(x => x.cat).filter(Boolean)))).map(c => `<option${c === it.cat ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
       <h3>Preços</h3>${prices.length ? prices.map(p => priceLine(p)).join('') : '<p class="muted">Sem preços conhecidos.</p>'}
       <button class="big" id="ep">Registar preço que vi</button>
       <div class="row gap"><button class="danger" id="ed">Apagar</button><span class="grow"></span><button data-close>Cancelar</button><button class="primary" id="es">Guardar</button></div>`, () => {
@@ -522,6 +522,13 @@
         <p class="muted small">O link liga o telemóvel do familiar à lista sem configurar nada. Leva o token: envia só à família. Para cortar o acesso, apaga o token no GitHub e cria outro.</p>
         <label class="f">Colar convite</label><div class="row"><input type="text" id="code" placeholder="Link ou código" autocomplete="off"><button id="codeb">Usar</button></div>
       </div>
+      <h3>Importar lista</h3>
+      <div class="card">
+        <p class="muted small">Cola uma lista em formato checklist (ex.: das Notas): <b>- [x] Produto</b> = Há, <b>- [ ] Produto</b> = Comprar. As linhas sem "- [" são categorias. Produtos que já existem na casa não são duplicados.</p>
+        <textarea id="ilt" rows="5" placeholder="🥦 Frutaria e Legumes&#10;- [ ] Alhos&#10;- [x] Alface"></textarea>
+        <div class="row gap"><button id="ilf">📄 Escolher ficheiro</button><input type="file" id="ilff" accept=".md,.txt,text/plain,text/markdown" class="hidden"><span class="grow"></span><button class="primary" id="ilp">Pré-visualizar</button></div>
+        <div id="ilr"></div>
+      </div>
       <h3>Cópia de segurança</h3>
       <div class="card row gap"><button id="exp">Exportar</button><button id="imp">Importar</button><input type="file" id="impf" accept="application/json" class="hidden"></div>
       <p class="muted small center">Compras casa · v1</p>`;
@@ -533,7 +540,48 @@
     });
     return `<div class="estbox">${rows.join('')}</div>`;
   }
+  function bindImport() {
+    const show = () => {
+      const rows = L.parseChecklist($('#ilt').value);
+      const box = $('#ilr');
+      if (!rows.length) { box.innerHTML = '<p class="err">Não encontrei linhas "- [ ]" ou "- [x]".</p>'; return; }
+      const hs = houses();
+      const h0 = currentHouse();
+      const preview = hid => {
+        const tmp = JSON.parse(JSON.stringify(shared));
+        return L.importRows(tmp, hid, rows, me());
+      };
+      const draw = hid => {
+        const r = preview(hid);
+        const cats = Array.from(new Set(rows.map(x => x.cat)));
+        const nComprar = r.added.filter(i => i.status === 'comprar').length;
+        box.innerHTML = `<div class="importsum">
+            <p><b>${rows.length}</b> produtos em ${cats.length} categorias. Vão entrar <b>${r.added.length}</b>: ${nComprar} em <b>Comprar</b> e ${r.added.length - nComprar} em <b>Há</b>.
+            ${r.skipped.length ? `<br>${r.skipped.length} já existem nesta casa e ficam como estão.` : ''}
+            <br>${r.linked} ligados ao catálogo (preço e imagem): ${esc(r.added.filter(i => i.productId).map(i => i.name).join(', ') || '—')}.</p>
+            <label class="f">Para que casa?</label>
+            ${hs.length ? `<select id="ilh">${hs.map(x => `<option value="${esc(x.id)}"${h0 && x.id === h0.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>` : '<p class="muted small">Ainda não tens casas: vai ser criada a "Casa 1".</p>'}
+            <button class="primary big" id="ilgo"${r.added.length ? '' : ' disabled'}>Importar ${r.added.length} produtos</button></div>`;
+        const sel = $('#ilh');
+        if (sel) sel.onchange = () => draw(sel.value);
+        $('#ilgo').onclick = () => {
+          let hid = sel ? sel.value : null;
+          if (!hid) { const h = L.addHouse(shared, 'Casa 1', me()); hid = h.id; }
+          const res = L.importRows(shared, hid, rows, me());
+          local.house = hid; local.filter = 'falta'; saveLocal(); saveShared();
+          toast(`${res.added.length} produtos importados.`);
+          location.hash = '#/lista?f=falta';
+        };
+      };
+      draw(h0 ? h0.id : null);
+    };
+    $('#ilp').onclick = show;
+    $('#ilf').onclick = () => $('#ilff').click();
+    $('#ilff').onchange = async () => { const f = $('#ilff').files[0]; if (f) { $('#ilt').value = await f.text(); show(); } };
+  }
+
   function bindSettings() {
+    bindImport();
     $('#unb').onclick = () => { local.user = $('#un').value.trim(); saveLocal(); toast('Nome guardado.'); render(); };
     $('#nhb').onclick = () => {
       const n = $('#nh').value.trim();
