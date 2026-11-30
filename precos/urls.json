@@ -55,26 +55,6 @@
    "visto": "2026-11-30T14:47:06.347Z"
   }
  },
- "iogurte-grego": {
-  "continente": {
-   "url": "https://www.continente.pt/produto/iogurte-grego-mythos-natural-continente-8966544.html",
-   "nome": "Iogurte Grego Mythos Natural Continente",
-   "tamanho": "emb. 460 gr (4 un)",
-   "visto": "2026-11-30T14:34:52.511Z"
-  },
-  "pingodoce": {
-   "url": "https://www.pingodoce.pt/home/produtos/iogurtes-e-sobremesas/iogurtes/iogurtes-gregos%E2%80%8B/iogurte-grego-maracuja-pack-4-pingo-doce-982297.html",
-   "nome": "Iogurte Grego Maracuj&aacute; Pack 4",
-   "tamanho": "0.5 Kg",
-   "visto": "2026-11-30T14:41:21.399Z"
-  },
-  "auchan": {
-   "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/magros-e-naturais/iogurte-auchan-grego-natural-acucarado-4x125g/1039534.html",
-   "nome": "Iogurte Auchan Grego Natural Açúcarado 4x125g",
-   "tamanho": "125G",
-   "visto": "2026-11-30T14:47:13.876Z"
-  }
- },
  "queijo-flamengo": {
   "continente": {
    "url": null,
@@ -495,26 +475,6 @@
    "visto": "2026-11-30T14:49:49.886Z"
   }
  },
- "maionese": {
-  "continente": {
-   "url": "https://www.continente.pt/produto/maionese-sem-gluten-continente-7466427.html",
-   "nome": "Maionese sem Gl&uacute;ten Continente",
-   "tamanho": "emb. 250 ml",
-   "visto": "2026-11-30T14:37:51.071Z"
-  },
-  "pingodoce": {
-   "url": "https://www.pingodoce.pt/home/produtos/mercearia/temperos-e-molhos/maionese-mostarda-e-ketchup/maionese-com-manjericao-top-down-pingo-doce-834053.html",
-   "nome": "Maionese com Manjeric&atilde;o Top Down",
-   "tamanho": "0.25 L",
-   "visto": "2026-11-30T14:43:51.426Z"
-  },
-  "auchan": {
-   "url": "https://www.auchan.pt/pt/alimentacao/mercearia/maionese-ketchup-mostarda-e-especialidades/maionese-ketchup-e-mostarda/maionese-top-down-260ml-auchan/3923406.html",
-   "nome": "Maionese Top Down 260ml Auchan",
-   "tamanho": "260ML",
-   "visto": "2026-11-30T14:49:57.493Z"
-  }
- },
  "cafe-moido": {
   "continente": {
    "url": "https://www.continente.pt/produto/cafe-moido-moagem-universal-intenso-int-10-continente-8773239.html",
@@ -571,26 +531,6 @@
    "nome": "Chá Auchan Verde Limão E Mel Ginseng 10 Saquetas",
    "tamanho": "",
    "visto": "2026-11-30T14:50:19.853Z"
-  }
- },
- "bolachas-maria": {
-  "continente": {
-   "url": "https://www.continente.pt/produto/bolacha-maria-moida-vieira-8059874.html",
-   "nome": "Bolacha Maria Mo&iacute;da Vieira",
-   "tamanho": "emb. 200 gr",
-   "visto": "2026-11-30T14:38:21.060Z"
-  },
-  "pingodoce": {
-   "url": "https://www.pingodoce.pt/home/produtos/bolachas-cereais-e-guloseimas/bolachas-e-biscoitos/maria-manteiga-e-classicas/bolacha-maria-pingo-doce-808838.html",
-   "nome": "Bolacha Maria",
-   "tamanho": "0.2 Kg",
-   "visto": "2026-11-30T14:44:21.453Z"
-  },
-  "auchan": {
-   "url": "https://www.auchan.pt/pt/o-mundo-do-bebe/preparacao-e-alimentacao-infantil/pacotinhos-fruta-bebe/saqueta-fruta-auchan-baby-bolacha-maria-120g/3600336.html",
-   "nome": "Saqueta Fruta Auchan Baby Bolacha Maria 120g",
-   "tamanho": "120G",
-   "visto": "2026-11-30T14:50:27.330Z"
   }
  },
  "chocolate": {
@@ -765,56 +705,6 @@
    "visto": "2026-11-30T14:51:36.369Z"
   }
  },
- "frango": {
-  "continente": {
-   "url": "https://www.continente.pt/produto/peito-de-frango-ao-natural-continente-equilibrio-8623213.html",
-   "nome": "Peito de Frango ao Natural Continente Equil&iacute;brio",
-   "tamanho": "emb. 2 x 52 gr",
-   "visto": "2026-11-30T14:39:37.551Z"
-  },
-  "pingodoce": {
-   "url": "https://www.pingodoce.pt/home/produtos/talho/aves/frango/bife%2Fpeito-de-frango-a-granel-nosso-talho-544184.html",
-   "nome": "Bife/Peito de Frango a granel",
-   "tamanho": "0.5 Kg",
-   "visto": "2026-11-30T14:45:30.387Z"
-  },
-  "auchan": {
-   "url": "https://www.auchan.pt/pt/produtos-frescos/talho/frango-e-galinha/peito-de-frango-auchan-vacuo-kg/3549210.html",
-   "nome": "Peito De Frango Auchan Vacuo Kg",
-   "tamanho": "",
-   "visto": "2026-11-30T14:51:43.879Z"
-  }
- },
- "carne-picada": {
-  "continente": {
-   "url": null,
-   "visto": "2026-11-30T14:39:37.746Z"
-  },
-  "pingodoce": {
-   "url": "https://www.pingodoce.pt/home/produtos/talho/vitela-vitelao-e-bovino/angus/carne-picada-novilho-angus-pingo-doce-1001696.html",
-   "nome": "Carne Picada Novilho Angus",
-   "tamanho": "0.4 Un",
-   "visto": "2026-11-30T14:45:31.906Z"
-  },
-  "auchan": {
-   "url": null,
-   "visto": "2026-11-30T14:51:44.040Z"
-  }
- },
- "febras": {
-  "continente": {
-   "url": null,
-   "visto": "2026-11-30T14:39:37.913Z"
-  },
-  "pingodoce": {
-   "url": null,
-   "visto": "2026-11-30T14:45:31.953Z"
-  },
-  "auchan": {
-   "url": null,
-   "visto": "2026-11-30T14:51:44.208Z"
-  }
- },
  "fiambre": {
   "continente": {
    "url": "https://www.continente.pt/produto/fiambre-da-perna-extra-fatiado-continente-7102481.html",
@@ -833,46 +723,6 @@
    "nome": "Fiambre Da Perna Extra Auchan Fatias 200 G",
    "tamanho": "200 G",
    "visto": "2026-11-30T14:51:51.350Z"
-  }
- },
- "bacalhau": {
-  "continente": {
-   "url": "https://www.continente.pt/produto/bacalhau-graudo-1-noruega-seco-2202534.html",
-   "nome": "Bacalhau Gra&uacute;do 1&ordf; Noruega Seco",
-   "tamanho": "Quant. M&iacute;nima = 2,55 kg",
-   "visto": "2026-11-30T14:39:58.825Z"
-  },
-  "pingodoce": {
-   "url": "https://www.pingodoce.pt/home/produtos/peixaria/bacalhau/bacalhau-salgado-seco/bacalhau-graudo-1%C2%AA-nossa-peixaria-350213.html",
-   "nome": "Bacalhau Graudo 1&ordf;",
-   "tamanho": "2.37 Kg",
-   "visto": "2026-11-30T14:45:43.888Z"
-  },
-  "auchan": {
-   "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/bacalhau/bacalhau-graudo-noruega-kg/100949.html",
-   "nome": "Bacalhau Graúdo Noruega Kg",
-   "tamanho": "",
-   "visto": "2026-11-30T14:51:58.715Z"
-  }
- },
- "pescada": {
-  "continente": {
-   "url": "https://www.continente.pt/produto/ovas-de-pescada-cozidas-continente-8479528.html",
-   "nome": "Ovas de Pescada Cozidas Continente",
-   "tamanho": "emb. 90 gr",
-   "visto": "2026-11-30T14:40:06.333Z"
-  },
-  "pingodoce": {
-   "url": "https://www.pingodoce.pt/home/produtos/congelados/refeicoes-e-salgados/salgados-e-aperitivos-congelados/rissois-de-pescada-congelados-pingo-doce-655209.html",
-   "nome": "Riss&oacute;is de Pescada Congelados",
-   "tamanho": "0.42 Kg",
-   "visto": "2026-11-30T14:45:51.489Z"
-  },
-  "auchan": {
-   "url": "https://www.auchan.pt/pt/o-mundo-do-bebe/preparacao-e-alimentacao-infantil/boioes-refeicao-bebe/refeicao-auchan-baby-legumes-com-pescada-sem-gluten-250g/3833201.html",
-   "nome": "Refeição Auchan Baby Legumes Com Pescada Sem Glutén 250g",
-   "tamanho": "250G",
-   "visto": "2026-11-30T14:52:06.442Z"
   }
  },
  "douradinhos": {

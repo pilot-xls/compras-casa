@@ -1,7 +1,11 @@
 'use strict';
 // Leitura das páginas de produto e utilidades (sem dependências; testável com ficheiros guardados).
 
+const ACC = { acute: '\u0301', grave: '\u0300', circ: '\u0302', tilde: '\u0303', uml: '\u0308', cedil: '\u0327' };
+const NAMED = { ordf: 'ª', ordm: 'º', nbsp: ' ', euro: '€', deg: '°', reg: '®', trade: '™', copy: '©', frac12: '½' };
 const unesc = s => String(s || '')
+  .replace(/&([a-zA-Z])(acute|grave|circ|tilde|uml|cedil);/g, (_, l, a) => (l + ACC[a]).normalize('NFC'))
+  .replace(/&(ordf|ordm|nbsp|euro|deg|reg|trade|copy|frac12);/g, (_, n) => NAMED[n])
   .replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
   .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&amp;/g, '&');
 const clean = s => unesc(String(s || '').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
@@ -64,7 +68,7 @@ function parseContinente(html) {
   if (!it || !num(it.price)) return null;
   const sizeText = textOf(html, 'ct-pdp--unit');
   const list = num(it.pre_discount_price);
-  return { price: num(it.price), listPrice: list && list > num(it.price) ? list : null, promo: !!(list && list > num(it.price)), name: it.item_name, sizeText, size: parseSize(sizeText) };
+  return { price: num(it.price), listPrice: list && list > num(it.price) ? list : null, promo: !!(list && list > num(it.price)), name: unesc(it.item_name), sizeText, size: parseSize(sizeText) };
 }
 
 function parsePingoDoce(html, url) {
@@ -78,7 +82,7 @@ function parsePingoDoce(html, url) {
   const disc = Number(it.discount) || 0;
   const sizeText = textOf(html, 'product-unit-measure').split('|')[0].trim();
   const ld = jsonLdProduct(html);
-  return { price, listPrice: disc > 0 ? num(price + disc) : null, promo: disc > 0, name: it.item_name, sizeText, size: parseSize(sizeText) || parseSize(ld && ld.description) };
+  return { price, listPrice: disc > 0 ? num(price + disc) : null, promo: disc > 0, name: unesc(it.item_name), sizeText, size: parseSize(sizeText) || parseSize(ld && ld.description) };
 }
 
 function parseAuchan(html) {
@@ -150,4 +154,4 @@ function robotsAllows(rules, url) {
   return !best || best.allow;
 }
 
-module.exports = { parse, parseContinente, parsePingoDoce, parseAuchan, parseSize, sizeMatches, xmlLocs, slugOf, candidates, parseRobots, robotsAllows };
+module.exports = { unesc, parse, parseContinente, parsePingoDoce, parseAuchan, parseSize, sizeMatches, xmlLocs, slugOf, candidates, parseRobots, robotsAllows };
