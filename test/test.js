@@ -166,5 +166,25 @@ const t = (name, fn) => Promise.resolve().then(fn).then(() => { n++; console.log
     L.online = null; L.useSimulated = true;
   });
 
+  await t('imagens: lidas das páginas e usadas na app', () => {
+    for (const st of ['continente', 'pingodoce', 'auchan']) {
+      const r = P.parse(st, fx(st + '.html'), 'https://x/a-1007100.html');
+      assert(/^https:\/\//.test(r.img), st);
+    }
+    L.online = { produtos: { ovos: { pingodoce: { preco: 1, img: 'https://static.pingodoce.pt/a.png' }, auchan: { preco: 1, img: 'javascript:alert(1)' } } } };
+    assert.strictEqual(L.imageFor('ovos'), 'https://static.pingodoce.pt/a.png');
+    assert.strictEqual(L.imageFor('x:pao caseiro'), null);
+    assert.strictEqual(L.iconFor('Bebidas'), '🥤');
+    L.online = null;
+  });
+
+  await t('convite: ida e volta, e rejeita lixo', () => {
+    const cfg = { repo: 'pilot-xls/compras-casa-dados', path: 'compras.json', token: 'github_pat_x' };
+    const code = L.inviteCode(cfg, S.b64enc);
+    assert.deepStrictEqual(L.readInvite(code, S.b64dec), cfg);
+    assert.throws(() => L.readInvite('CC1:' + S.b64enc('{"a":1}'), S.b64dec));
+    assert.throws(() => L.readInvite('lixo', S.b64dec));
+  });
+
   console.log(`\n${n} testes passaram`);
 })();

@@ -128,6 +128,22 @@
   const priceTag = p => `${p.before ? `<s class="muted">${L.eur(p.before)}</s> ` : ''}${L.eur(p.price)}${p.promo ? ' <span class="promo">promo</span>' : ''} ${SRC[p.source] || ''}`;
   const priceLine = (p, extra) => `<div class="row line${extra || ''}"><span class="grow">${storeChip(p.store)}${p.source === 'online' && p.name && /^https:\/\//.test(p.url || '') ? `<br><a class="pname" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}${p.size ? ' · ' + esc(p.size) : ''}</a>` : ''}</span><span class="pr">${priceTag(p)}</span></div>`;
 
+  const thumb = (key, cat) => {
+    const img = L.imageFor(key);
+    return img ? `<img class="thumb" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-ic="${L.iconFor(cat)}">`
+      : `<span class="thumb ic">${L.iconFor(cat)}</span>`;
+  };
+
+  // Imagem que não carrega: troca pelo ícone da categoria.
+  document.addEventListener('error', e => {
+    const t = e.target;
+    if (t && t.tagName === 'IMG' && t.classList.contains('thumb')) {
+      const sp = document.createElement('span');
+      sp.className = 'thumb ic'; sp.textContent = t.dataset.ic || '🛒';
+      t.replaceWith(sp);
+    }
+  }, true);
+
   // ---------- topo e navegação ----------
   function paintTop() {
     const h = currentHouse();
@@ -161,13 +177,21 @@
   // ---------- vistas ----------
   function viewNoHouse() {
     return `<div class="card hero"><h2>Bem-vindo 👋</h2>
-      <p>Cria a primeira casa para começar a lista. Se a família já usa a app, liga primeiro a sincronização em <a href="#/definicoes">Definições</a> para veres as casas que já existem.</p>
+      <p><b>Recebeste um convite da família?</b> Abre o link do convite, ou cola-o aqui.</p>
+      <div class="row"><input type="text" id="wi" placeholder="Link ou código do convite" autocomplete="off"><button class="primary" id="wib">Entrar</button></div>
+      <button class="big" id="wip">📋 Colar convite copiado</button>
+      <h3>Ou começa uma lista nova</h3>
       <label class="f">Nome da casa</label><input type="text" id="wh" placeholder="Ex.: Casa Lisboa" maxlength="40">
       <button class="primary big" id="whb">Criar casa</button></div>`;
   }
   function bindNoHouse() {
     const b = $('#whb');
     if (!b) return;
+    $('#wib').onclick = () => joinInvite($('#wi').value);
+    $('#wip').onclick = async () => {
+      try { joinInvite(await navigator.clipboard.readText()); }
+      catch { toast('Não consegui ler. Cola o convite na caixa acima.'); }
+    };
     b.onclick = () => {
       const n = $('#wh').value.trim();
       if (!n) return toast('Escreve um nome.');
@@ -192,6 +216,7 @@
         <a class="stat st-nao" href="#/lista?f=nao"><b>${c.nao}</b>Não há</a>
         <a class="stat st-ha" href="#/lista?f=ha"><b>${c.ha}</b>Há</a>
       </div>
+      ${nNeed ? `<h3>Para comprar (${nNeed})</h3><div class="card need">${items.filter(i => L.NEEDS(i.status)).sort((a, b) => a.name.localeCompare(b.name, 'pt')).slice(0, 12).map(i => `<a class="row line" href="#/lista?f=falta">${thumb(L.keyOf(i), i.cat)}<span class="grow">${esc(i.name)}${i.qty ? ` <span class="muted">· ${esc(i.qty)}</span>` : ''}</span><span class="chip ${L.STATUS[i.status].cls}">${L.STATUS[i.status].label}</span></a>`).join('')}${nNeed > 12 ? `<a class="more" href="#/lista?f=falta">Ver todos (${nNeed})</a>` : ''}</div>` : ''}
       <h3>O que comprar aqui</h3>
       ${nNeed ? `<div class="stores">${stores().map(s => `<a class="storebtn" style="--sc:${s.color}" href="#/loja/${s.id}">${esc(s.name)}</a>`).join('')}</div>` : '<div class="empty small">Nada para comprar. 🎉</div>'}
       ${baskets.length ? `<h3>Tudo numa só loja (estimativa)</h3><div class="card">${baskets.map((b, i) => `<div class="row line"><span class="grow">${storeChip(b.store)}${i === 0 ? ' <span class="best">mais barato</span>' : ''}</span><span class="muted">${b.known}/${b.count}</span><b>${L.eur(b.total)}</b></div>`).join('')}<small class="muted">Só conta produtos com preço conhecido (online ou registado pela família).</small></div>` : ''}
@@ -220,8 +245,8 @@
   }
   function itemRow(i) {
     return `<div class="item ${L.STATUS[i.status].cls}" data-id="${esc(i.id)}">
-      <div class="info" data-edit><div class="name">${esc(i.name)}${i.qty ? ` <span class="muted">· ${esc(i.qty)}</span>` : ''}</div>
-      <div class="meta">${esc(i.by || '')} ${ago(i.updatedAt)}${i.note ? ' · ' + esc(i.note) : ''}</div></div>
+      <div class="info row" data-edit>${thumb(L.keyOf(i), i.cat)}<div class="grow"><div class="name">${esc(i.name)}${i.qty ? ` <span class="muted">· ${esc(i.qty)}</span>` : ''}</div>
+      <div class="meta">${esc(i.by || '')} ${ago(i.updatedAt)}${i.note ? ' · ' + esc(i.note) : ''}</div></div></div>
       <div class="seg3">${Object.keys(L.STATUS).map(k => `<button data-st="${k}" class="${i.status === k ? 'on ' + L.STATUS[k].cls : ''}">${L.STATUS[k].label}</button>`).join('')}</div></div>`;
   }
   function bindList() {
@@ -284,7 +309,7 @@
       const prices = L.pricesFor(shared, key, storeIds());
       const it = inList.get(key);
       return `<div class="card prod" data-key="${esc(key)}" data-name="${esc(name)}" data-cat="${esc(cat)}" data-pid="${esc(pid || '')}">
-        <div class="row"><div class="grow"><b>${esc(name)}</b>${unit ? ` <span class="muted">${esc(unit)}</span>` : ''}</div>
+        <div class="row">${thumb(key, cat)}<div class="grow"><b>${esc(name)}</b>${unit ? ` <span class="muted">${esc(unit)}</span>` : ''}</div>
         ${it ? `<span class="chip ${L.STATUS[it.status].cls}">${L.STATUS[it.status].label}</span>` : ''}</div>
         ${prices.length ? `<div class="prices">${prices.map((p, i) => priceLine(p, i === 0 && prices.length > 1 ? ' cheapest' : '')).join('')}</div>` : '<p class="muted small">Sem preços conhecidos. Regista um quando o vires na loja.</p>'}
         <div class="row gap"><button class="primary" data-add="comprar">${it ? 'Marcar Comprar' : '＋ Comprar'}</button>${it ? '' : '<button data-add="ha">＋ Já há</button>'}<span class="grow"></span><button data-price>€ Registar preço</button></div></div>`;
@@ -320,7 +345,7 @@
     const st = STORES.find(s => s.id === id);
     if (!st) return '<div class="empty">Loja desconhecida.</div>';
     const plan = L.planFor(shared, h.id, id, storeIds());
-    const row = (x, extra) => `<div class="buy" data-id="${esc(x.item.id)}"><button class="check" aria-label="Comprado">✓</button>
+    const row = (x, extra) => `<div class="buy" data-id="${esc(x.item.id)}"><button class="check" aria-label="Comprado">✓</button>${thumb(L.keyOf(x.item), x.item.cat)}
       <div class="grow"><div class="name">${esc(x.item.name)}${x.item.qty ? ` <span class="muted">· ${esc(x.item.qty)}</span>` : ''}</div>${extra || ''}</div></div>`;
     const laterBy = {};
     plan.later.forEach(x => { (laterBy[x.price.store] = laterBy[x.price.store] || []).push(x); });
@@ -373,8 +398,9 @@
           <li>Repository access: <b>Only select repositories</b> → escolhe o repositório dos dados.</li>
           <li>Permissions → Repository → <b>Contents: Read and write</b>.</li>
           <li>Copia o token e cola aqui. Cada familiar pode ter o seu, ou usar o mesmo.</li></ol></details>
-        <button class="big" id="share"${syncCfg ? '' : ' disabled'}>Copiar código de ligação para um familiar</button>
-        <label class="f">Colar código de ligação</label><div class="row"><input type="text" id="code" placeholder="CC1:…" autocomplete="off"><button id="codeb">Usar</button></div>
+        <button class="primary big" id="share"${syncCfg ? '' : ' disabled'}>📨 Convidar familiar (link)</button>
+        <p class="muted small">O link liga o telemóvel do familiar à lista sem configurar nada. Leva o token: envia só à família. Para cortar o acesso, apaga o token no GitHub e cria outro.</p>
+        <label class="f">Colar convite</label><div class="row"><input type="text" id="code" placeholder="Link ou código" autocomplete="off"><button id="codeb">Usar</button></div>
       </div>
       <h3>Cópia de segurança</h3>
       <div class="card row gap"><button id="exp">Exportar</button><button id="imp">Importar</button><input type="file" id="impf" accept="application/json" class="hidden"></div>
@@ -436,17 +462,13 @@
     if (off) off.onclick = () => { syncCfg = null; localStorage.removeItem(SKEY); syncInfo = { status: 'off', lastOk: null, error: null }; render(); toast('Partilha desligada neste telemóvel.'); };
     $('#share').onclick = async () => {
       if (!syncCfg) return;
-      const code = 'CC1:' + S.b64enc(JSON.stringify(syncCfg));
-      try { await navigator.clipboard.writeText(code); toast('Copiado. Envia só a familiares: contém o token.'); }
-      catch { modal(`<h2>Código de ligação</h2><p class="muted small">Contém o token: envia só a familiares.</p><textarea readonly rows="4">${esc(code)}</textarea><button class="big" data-close>Fechar</button>`); }
+      const link = inviteLink();
+      const text = 'Lista de compras da casa: abre este link para entrares (é só para a família)';
+      if (navigator.share) { try { await navigator.share({ title: 'Compras casa', text, url: link }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+      try { await navigator.clipboard.writeText(link); toast('Link copiado. Envia só à família.'); }
+      catch { modal(`<h2>Link de convite</h2><p class="muted small">Envia só à família: dá acesso à lista.</p><textarea readonly rows="5">${esc(link)}</textarea><button class="big" data-close>Fechar</button>`); }
     };
-    $('#codeb').onclick = () => {
-      try {
-        const c = JSON.parse(S.b64dec($('#code').value.trim().replace(/^CC1:/, '')));
-        $('#sr').value = c.repo || ''; $('#sp').value = c.path || 'compras.json'; $('#st').value = c.token || '';
-        $('#son').click();
-      } catch { $('#se').textContent = 'Código inválido.'; }
-    };
+    $('#codeb').onclick = () => joinInvite($('#code').value);
     $('#exp').onclick = () => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([L.exportShared(shared)], { type: 'application/json' }));
@@ -462,6 +484,43 @@
     };
   }
 
+  // ---------- convite ----------
+  function inviteLink() {
+    return location.origin + location.pathname + '#/entrar?c=' + encodeURIComponent(L.inviteCode(syncCfg, S.b64enc));
+  }
+  const standalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+  async function joinInvite(raw, fromLink) {
+    let cfg;
+    try {
+      const m = /[#&?]c=([^&\s]+)/.exec(String(raw || ''));
+      cfg = L.readInvite(m ? decodeURIComponent(m[1]) : raw, S.b64dec);
+    } catch { toast('Convite inválido.'); return; }
+    toast('A entrar…');
+    try { await S.check(cfg); } catch (e) { modal(`<h2>Não deu para entrar</h2><p>${esc(e.message)}</p><p class="muted small">Pede um convite novo a quem te enviou.</p><button class="big" data-close>OK</button>`); return; }
+    syncCfg = cfg; localStorage.setItem(SKEY, JSON.stringify(cfg));
+    syncInfo.status = 'idle';
+    await runSync();
+    if (!houses().find(h => h.id === local.house) && houses()[0]) local.house = houses()[0].id;
+    local.filter = 'falta'; saveLocal();
+    location.replace('#/lista?f=falta'); // tira o convite do histórico
+    render();
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    const installTip = fromLink && !standalone()
+      ? (ios ? `<p class="small"><b>Instalar no iPhone:</b> 1) toca em <b>Copiar convite</b>; 2) Partilhar → <b>Adicionar ao ecrã principal</b>; 3) abre a app pelo ícone e toca em "📋 Colar convite copiado".</p><button class="big" id="jcp">Copiar convite</button>`
+        : `<p class="small"><b>Instalar:</b> menu ⋮ do Chrome → <b>Instalar aplicação</b>. A app abre já ligada.</p>`)
+      : '';
+    modal(`<h2>Bem-vindo à lista 🛒</h2>
+      <p>Estás ligado à lista da família. Já vês o que é preciso comprar.</p>
+      ${local.user ? '' : '<label class="f">O teu nome (para a família saber quem mexeu)</label><input type="text" id="jn" maxlength="24" placeholder="Ex.: Ana">'}
+      ${installTip}
+      <button class="primary big" id="jok">Começar</button>`, () => {
+      const cp = $('#jcp');
+      if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(raw); toast('Convite copiado.'); } catch { toast('Não deu para copiar.'); } };
+      $('#jok').onclick = () => { const n = $('#jn'); if (n && n.value.trim()) { local.user = n.value.trim(); saveLocal(); } closeModal(); render(); };
+    });
+  }
+
   // ---------- router ----------
   function parse() {
     const raw = location.hash || '#/';
@@ -475,6 +534,11 @@
     paintTop();
     paintNav(path);
     const v = $('#view');
+    if (path === '#/entrar') {
+      v.innerHTML = '<div class="empty"><b>A entrar na lista…</b></div>';
+      if (!render.joining) { render.joining = true; joinInvite(location.href, true).finally(() => { render.joining = false; }); }
+      return;
+    }
     if (path.startsWith('#/loja/')) { v.innerHTML = viewStore(path.slice(7)); bindStore(); }
     else if (path === '#/lista') { v.innerHTML = viewList(params); bindList(); }
     else if (path === '#/pesquisa') { v.innerHTML = viewSearch(); bindSearch(); }
