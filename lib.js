@@ -363,28 +363,42 @@
     for (const s of ['continente', 'pingodoce', 'auchan']) if (d[s] && /^https:\/\//.test(d[s].img || '')) return small(d[s].img);
     return null;
   }
-  const CAT_ICON = { 'Laticínios': '🥛', 'Padaria': '🍞', 'Mercearia': '🥫', 'Bebidas': '🥤', 'Talho e peixaria': '🥩', 'Congelados': '🧊', 'Frutas e legumes': '🥕', 'Casa e limpeza': '🧽', 'Higiene': '🧴', 'Animais': '🐾', 'Outros': '🛒' };
+  // Ícone de categoria: só quando a categoria não engana (nunca um alimento por outro: nada de cenoura para batata).
+  // Categorias mistas de comida ficam com o carrinho neutro 🛒; o nome do produto decide o resto.
+  const CAT_ICON = { 'Laticínios': '🥛', 'Padaria': '🍞', 'Mercearia': '🛒', 'Bebidas': '🥤', 'Talho e peixaria': '🛒', 'Congelados': '🧊', 'Frutas e legumes': '🛒', 'Casa e limpeza': '🧽', 'Higiene': '🧴', 'Animais': '🐾', 'Outros': '🛒' };
   // Categorias livres (vindas de listas importadas): ícone por palavra-chave.
-  const ICON_WORDS = [[/frutos secos|semente/, '🥜'], [/frut|legum|horta/, '🥕'], [/padaria|pao/, '🍞'], [/latic|ovos|frescos/, '🥛'], [/conserva|enlatad/, '🥫'],
-    [/especiar|tempero/, '🧂'], [/higiene|beleza|wells/, '🧴'], [/limpeza|drogaria/, '🧽'], [/peix/, '🐟'], [/talho|carne/, '🥩'], [/congelad/, '🧊'],
-    [/casa|utilidad|cozinha/, '🏠'], [/bebe|crianc/, '👶'], [/tecnolog|pilhas/, '🔋'], [/snack|doce|lanche/, '🍫'], [/cafe|bebida/, '☕'], [/animai/, '🐾'],
-    [/farmac/, '💊'], [/mercearia|acompanhamento/, '🍚'], [/takeaway|refei|rosmaninho/, '🍱']];
-  // Ícone pelo nome do produto primeiro (alho 🧄, batata 🥔…), depois pela categoria.
-  const NAME_ICON = [[/\balho/, '🧄'], [/batata doce/, '🍠'], [/\bbatat|\bpure\b/, '🥔'], [/cogumel/, '🍄'], [/tomate/, '🍅'], [/cebol/, '🧅'], [/cenour/, '🥕'], [/alface|legumes/, '🥬'],
-    [/banana/, '🍌'], [/\bmac(a|as)\b/, '🍎'], [/laranja|tangerin/, '🍊'], [/limao/, '🍋'], [/\bpera/, '🍐'], [/morango/, '🍓'], [/\buva/, '🍇'],
-    [/frango|peru|perna/, '🍗'], [/hamburg/, '🍔'], [/salmao|peixe|pescad|bacalhau|atum|douradinh/, '🐟'], [/camar|gamba/, '🦐'], [/\bovo/, '🥚'],
-    [/queijo/, '🧀'], [/leite/, '🥛'], [/iogurt/, '🥛'], [/manteiga/, '🧈'], [/\bpao|tosta|madalen|bolo|croissant/, '🍞'], [/pizza/, '🍕'],
-    [/arroz/, '🍚'], [/esparguet|massa|massinha|macarr/, '🍝'], [/cervej/, '🍺'], [/vinho/, '🍷'], [/cafe|capsul/, '☕'], [/\bcha\b/, '🍵'],
-    [/sumo|compal|sumol|ice tea|\bcola\b/, '🧃'], [/agua/, '💧'], [/bolach|chocolat/, '🍪'], [/gelado/, '🍨'], [/fralda|toalhit/, '👶'],
-    [/gilete|lamina/, '🪒'], [/papel/, '🧻'], [/sabonet|champo|gel de banho|desodoriz/, '🧴'], [/compress|penso|ben-u-ron|paracetamol/, '🩹']];
+  const ICON_WORDS = [[/higiene|beleza|wells/, '🧴'], [/limpeza|drogaria/, '🧽'], [/peix/, '🐟'], [/talho/, '🥩'], [/congelad/, '🧊'], [/especiar|tempero/, '🧂'],
+    [/casa|utilidad/, '🏠'], [/bebe|crianc/, '👶'], [/tecnolog|pilhas/, '🔋'], [/animai/, '🐾'], [/farmac/, '💊'], [/conserva|enlatad/, '🥫'], [/padaria/, '🍞'], [/takeaway|refei|rosmaninho/, '🍱']];
+  // Categorias em que o nome nunca manda (biscoitos de salmão para gato continuam 🐾).
+  const CAT_FIRST = /animai|farmac|tecnolog|pilhas/;
+  // Ícone pelo nome, por ordem: o primeiro que bate ganha. Só entra aqui o que o nome justifica claramente.
+  const NAME_ICON = [
+    // não-alimentares primeiro, para "água oxigenada", "Dodot aqua pure", "pasta de dentes" não caírem em comida
+    [/oxigenad|compress|penso|soro fisiolog|ben-?u-?ron|paracetamol|brufen/, '🩹'], [/fralda|dodot|toalhit|resguard/, '👶'], [/escova de dentes|escova dentes|pasta de dentes|fio dental/, '🪥'],
+    [/gilete|lamina/, '🪒'], [/sabao|sabonet/, '🧼'], [/champo|gel de banho|desodoriz|protetor solar|creme/, '🧴'], [/luvas/, '🧤'], [/sacos? (do )?lixo/, '🗑️'],
+    [/papel (higien|de cozinha)|rolo de cozinha|lencos de papel|guardanap/, '🧻'], [/pilhas/, '🔋'], [/detergente|lixivia|limpa|lava tudo|esponja|amaciador|vanish|mistolin|abrilhant|maquina/, '🧽'],
+    // comida
+    [/manteiga de amendoim|amendoim|amendoa|avela|caju|nozes/, '🥜'], [/feijao|grao/, '🫘'], [/\bmilho\b/, '🌽'], [/flocos de aveia|cereais|papa\b/, '🥣'],
+    [/batata doce/, '🍠'], [/\bbatat|\bpure\b/, '🥔'], [/cebol/, '🧅'], [/\balho/, '🧄'], [/cogumel/, '🍄'], [/tomate/, '🍅'], [/cenour/, '🥕'], [/alface|legumes|couve|espinafre/, '🥬'],
+    [/tomilho|salsa|coentro|alecrim|oregao|manjeric/, '🌿'], [/\bfruta\b/, '🧺'],
+    [/banana/, '🍌'], [/\bmac(a|as)\b/, '🍎'], [/laranja|tangerin/, '🍊'], [/limao|limoes/, '🍋'], [/\bperas?\b/, '🍐'], [/morango/, '🍓'], [/\buvas?\b/, '🍇'],
+    [/hamburg/, '🍔'], [/frango|\bperu\b|pernas? de/, '🍗'], [/salmao|peixe|pescad|bacalhau|atum|douradinh|robalo|dourada|\braia\b|sardinh|petinga/, '🐟'], [/camar|gamba/, '🦐'],
+    [/bife|entrecosto|febra|carne|costeleta|lombo/, '🥩'], [/\bovos?\b/, '🥚'],
+    [/queij/, '🧀'], [/manteiga\b/, '🧈'], [/pudim/, '🍮'], [/petit gateau|bolo\b/, '🍰'], [/gelado/, '🍨'],
+    [/\bpao\b|\bpaes\b|paezinho|tosta|madalen|croissant/, '🍞'], [/barra|chocolat/, '🍫'], [/bolach|biscoit/, '🍪'],
+    [/leite|iogurt|natas/, '🥛'], [/pizza/, '🍕'], [/arroz/, '🍚'], [/esparguet|massa de lasanha|massinha|macarr|\bmassa\b(?! de pimentao)/, '🍝'],
+    [/cervej/, '🍺'], [/vinho/, '🍷'], [/cafe|descafein|capsul/, '☕'], [/\bcha\b/, '🍵'], [/sumo|compal|sumol|ice tea|\bcola\b/, '🧃'], [/\bagua\b/, '💧'],
+    [/azeite/, '🫒'], [/\bmel\b/, '🍯'], [/\bsal\b|\bpimenta\b|paprica|acafrao/, '🧂']];
   const iconFor = (cat, name) => {
+    const n = norm(cat || '');
+    if (CAT_ICON[cat] && CAT_FIRST.test(n)) return CAT_ICON[cat];
+    const catHit = ICON_WORDS.find(([re]) => re.test(n));
+    if (catHit && CAT_FIRST.test(n)) return catHit[1];
     const nn = name ? norm(name) : '';
     const byName = nn && NAME_ICON.find(([re]) => re.test(nn));
     if (byName) return byName[1];
     if (CAT_ICON[cat]) return CAT_ICON[cat];
-    const n = norm(cat);
-    const hit = ICON_WORDS.find(([re]) => re.test(n));
-    return hit ? hit[1] : '🛒';
+    return catHit ? catHit[1] : '🛒';
   };
 
   // Código de convite: configuração da partilha em base64 (vai no # do link, não chega a nenhum servidor).

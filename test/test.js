@@ -278,7 +278,11 @@ const t = (name, fn) => Promise.resolve().then(fn).then(() => { n++; console.log
     assert.strictEqual(L.iconFor('Farmácia'), '💊');
     assert.strictEqual(L.iconFor('Frutaria e Legumes', 'Alhos'), '🧄', 'ícone pelo nome');
     assert.strictEqual(L.iconFor('Frutaria e Legumes', 'Batata sopa'), '🥔');
-    assert.strictEqual(L.iconFor('Snacks', 'Tablete de chocolate'), '🍪', 'chocolate não é cola');
+    assert.strictEqual(L.iconFor('Snacks', 'Tablete de chocolate'), '🍫', 'chocolate não é cola');
+    for (const [cat, name, ic] of [['Frutaria e Legumes', 'Cebolas / Alho francês', '🧅'], ['Frutaria e Legumes', 'Tomilho', '🌿'], ['Frutaria e Legumes', 'Chia', '🛒'],
+      ['Padaria', 'Pãezinhos de leite', '🍞'], ['Conservas', 'Manteiga de amendoim', '🥜'], ['Conservas', 'Feijão manteiga', '🫘'], ['Conservas', 'Massa de pimentão', '🥫'],
+      ['Higiene', 'Água oxigenada', '🩹'], ['Bebé', 'Dodots aqua pure', '👶'], ['Limpeza', 'Sal para máquina', '🧽'], ['Cafés e Bebidas', 'Óleo para fritar', '🛒'],
+      ['Animais', 'Biscoitos Felix (salmão)', '🐾'], ['Talho', 'Almôndegas', '🥩']]) assert.strictEqual(L.iconFor(cat, name), ic, name);
     assert.strictEqual(L.matchCatalog('Leite inteiro (Leite gordo X)'), 'leite-gordo', 'nota entre parênteses ignorada');
     assert.strictEqual(L.keyOf({ name: 'Arroz basmati' }), 'arroz-basmati', 'itens antigos ligam ao catálogo pelo nome');
     assert.strictEqual(L.keyOf({ name: 'Pão avô' }), 'x:pao avo');
