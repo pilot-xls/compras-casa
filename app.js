@@ -1,0 +1,466 @@
+'use strict';
+(function () {
+  const L = window.CCLib, S = window.CCSync, { STORES, CATEGORIES } = window.CCCatalog;
+
+  const KEY = 'compras.shared.v1', LKEY = 'compras.local.v1', SKEY = 'compras.sync.v1';
+
+  // ---------- estado ----------
+  let shared = L.emptyShared();
+  let local = { user: '', house: null, stores: STORES.map(s => s.id), simulated: true, filter: 'todos' };
+  let syncCfg = null;
+  let syncInfo = { status: 'off', lastOk: null, error: null };
+  let syncing = false, again = false, pushTimer = null;
+
+  function load() {
+    try { shared = L.sanitize(JSON.parse(localStorage.getItem(KEY))); } catch { shared = L.emptyShared(); }
+    try { local = Object.assign(local, JSON.parse(localStorage.getItem(LKEY)) || {}); } catch { /* usa omissão */ }
+    try { syncCfg = JSON.parse(localStorage.getItem(SKEY)); } catch { syncCfg = null; }
+    if (!syncCfg || !syncCfg.token || !syncCfg.repo) syncCfg = null;
+    syncInfo.status = syncCfg ? 'idle' : 'off';
+    L.useSimulated = local.simulated !== false;
+  }
+  function saveLocal() { localStorage.setItem(LKEY, JSON.stringify(local)); }
+  function saveShared() {
+    localStorage.setItem(KEY, JSON.stringify(shared));
+    schedulePush(1500);
+  }
+
+  const houses = () => L.alive(shared.houses).sort((a, b) => a.name.localeCompare(b.name, 'pt'));
+  function currentHouse() {
+    const hs = houses();
+    return hs.find(h => h.id === local.house) || hs[0] || null;
+  }
+  const stores = () => STORES.filter(s => local.stores.includes(s.id));
+  const storeIds = () => stores().map(s => s.id);
+  const storeName = id => (STORES.find(s => s.id === id) || { name: id }).name;
+  const me = () => local.user || 'Alguém';
+
+  // ---------- sincronização ----------
+  function schedulePush(ms) {
+    if (!syncCfg) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(runSync, ms);
+  }
+
+  async function runSync() {
+    if (!syncCfg) return;
+    if (syncing) { again = true; return; }
+    syncing = true;
+    syncInfo.status = 'syncing';
+    paintSync();
+    try {
+      const r = await S.syncOnce(syncCfg, shared, { by: local.user });
+      localStorage.setItem(KEY, JSON.stringify(shared));
+      syncInfo = { status: 'ok', lastOk: Date.now(), error: null };
+      if (r.changed) render();
+    } catch (e) {
+      syncInfo = { status: 'error', lastOk: syncInfo.lastOk, error: e.message };
+    } finally {
+      syncing = false;
+      paintSync();
+      if (again) { again = false; schedulePush(500); }
+    }
+  }
+
+  // Vai buscar alterações dos outros a cada 20 s enquanto a app está aberta.
+  setInterval(() => { if (syncCfg && document.visibilityState === 'visible') runSync(); }, 20000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') runSync(); });
+  window.addEventListener('online', () => runSync());
+
+  // ---------- utilidades de interface ----------
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ago = t => {
+    if (!t) return '';
+    const m = Math.round((Date.now() - t) / 60000);
+    if (m < 1) return 'agora';
+    if (m < 60) return `há ${m} min`;
+    const h = Math.round(m / 60);
+    if (h < 24) return `há ${h} h`;
+    return `há ${Math.round(h / 24)} d`;
+  };
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => t.classList.add('hidden'), 2200);
+  }
+  function modal(html, onMount) {
+    const m = $('#modal');
+    m.innerHTML = '<div class="box">' + html + '</div>';
+    m.classList.remove('hidden');
+    m.onclick = e => { if (e.target === m || e.target.closest('[data-close]')) closeModal(); };
+    if (onMount) onMount(m);
+  }
+  function closeModal() { $('#modal').classList.add('hidden'); $('#modal').innerHTML = ''; }
+  const storeChip = id => {
+    const s = STORES.find(x => x.id === id);
+    return `<span class="store" style="--sc:${s ? s.color : '#888'}">${esc(storeName(id))}</span>`;
+  };
+  const priceTag = p => `${L.eur(p.price)}${p.promo ? ' <span class="promo">promo</span>' : ''}${p.source === 'simulado' ? ' <span class="sim" title="Preço simulado, não é real">sim.</span>' : ' <span class="real" title="Registado pela família">✓</span>'}`;
+
+  // ---------- topo e navegação ----------
+  function paintTop() {
+    const h = currentHouse();
+    const hs = houses();
+    $('#top').innerHTML =
+      `<span class="logo">🛒</span>` +
+      (hs.length
+        ? `<select id="house" aria-label="Casa">${hs.map(x => `<option value="${esc(x.id)}"${h && x.id === h.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`
+        : '<span class="grow">Compras</span>') +
+      `<span class="grow"></span><button id="syncdot" class="sync" title="Sincronização"></button>`;
+    const sel = $('#house');
+    if (sel) sel.onchange = () => { local.house = sel.value; saveLocal(); render(); };
+    $('#syncdot').onclick = () => { if (syncCfg) runSync(); else go('#/definicoes'); };
+    paintSync();
+  }
+  function paintSync() {
+    const d = $('#syncdot');
+    if (!d) return;
+    const map = { off: ['○', 'Sem partilha (só neste telemóvel)'], idle: ['●', 'Ligado'], syncing: ['↻', 'A sincronizar…'], ok: ['●', 'Sincronizado ' + ago(syncInfo.lastOk)], error: ['!', syncInfo.error || 'Erro'] };
+    const [ic, tip] = map[syncInfo.status] || map.off;
+    d.textContent = ic;
+    d.title = tip;
+    d.className = 'sync s-' + syncInfo.status;
+  }
+  function paintNav(route) {
+    const items = [['#/', '🏠', 'Início'], ['#/lista', '📋', 'Lista'], ['#/pesquisa', '🔍', 'Pesquisar'], ['#/definicoes', '⚙️', 'Definições']];
+    $('#nav').innerHTML = items.map(([h, i, t]) => `<a href="${h}" class="${route === h || (h !== '#/' && route.startsWith(h)) ? 'on' : ''}"><span>${i}</span>${t}</a>`).join('');
+  }
+  const go = h => { location.hash = h; };
+
+  // ---------- vistas ----------
+  function viewNoHouse() {
+    return `<div class="card hero"><h2>Bem-vindo 👋</h2>
+      <p>Cria a primeira casa para começar a lista. Se a família já usa a app, liga primeiro a sincronização em <a href="#/definicoes">Definições</a> para veres as casas que já existem.</p>
+      <label class="f">Nome da casa</label><input type="text" id="wh" placeholder="Ex.: Casa Lisboa" maxlength="40">
+      <button class="primary big" id="whb">Criar casa</button></div>`;
+  }
+  function bindNoHouse() {
+    const b = $('#whb');
+    if (!b) return;
+    b.onclick = () => {
+      const n = $('#wh').value.trim();
+      if (!n) return toast('Escreve um nome.');
+      const h = L.addHouse(shared, n, me());
+      local.house = h.id; saveLocal(); saveShared(); render();
+    };
+  }
+
+  function viewDashboard() {
+    const h = currentHouse();
+    if (!h) return viewNoHouse();
+    const items = L.alive(shared.items).filter(i => i.houseId === h.id);
+    const c = { ha: 0, nao: 0, comprar: 0 };
+    items.forEach(i => { c[i.status] = (c[i.status] || 0) + 1; });
+    const baskets = L.basketByStore(shared, h.id, storeIds()).filter(b => b.known).sort((a, b) => a.total - b.total);
+    const recent = items.slice().sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 5);
+    const nNeed = c.nao + c.comprar;
+    return `
+      ${local.user ? '' : '<div class="card warn">Define o teu nome em <a href="#/definicoes">Definições</a> para a família saber quem alterou o quê.</div>'}
+      <div class="stats">
+        <a class="stat st-comprar" href="#/lista?f=comprar"><b>${c.comprar}</b>Comprar</a>
+        <a class="stat st-nao" href="#/lista?f=nao"><b>${c.nao}</b>Não há</a>
+        <a class="stat st-ha" href="#/lista?f=ha"><b>${c.ha}</b>Há</a>
+      </div>
+      <h3>O que comprar aqui</h3>
+      ${nNeed ? `<div class="stores">${stores().map(s => `<a class="storebtn" style="--sc:${s.color}" href="#/loja/${s.id}">${esc(s.name)}</a>`).join('')}</div>` : '<div class="empty small">Nada para comprar. 🎉</div>'}
+      ${baskets.length ? `<h3>Tudo numa só loja (estimativa)</h3><div class="card">${baskets.map((b, i) => `<div class="row line"><span class="grow">${storeChip(b.store)}${i === 0 ? ' <span class="best">mais barato</span>' : ''}</span><span class="muted">${b.known}/${b.count}</span><b>${L.eur(b.total)}</b></div>`).join('')}<small class="muted">Só conta produtos com preço conhecido. Preços marcados "sim." são simulados.</small></div>` : ''}
+      <h3>Últimas alterações</h3>
+      ${recent.length ? `<div class="card">${recent.map(i => `<div class="row line"><span class="dot ${L.STATUS[i.status].cls}"></span><span class="grow">${esc(i.name)}</span><span class="muted">${esc(L.STATUS[i.status].label)} · ${esc(i.by || '')} ${ago(i.updatedAt)}</span></div>`).join('')}</div>` : '<div class="empty small">Ainda não há produtos. <a href="#/pesquisa">Adicionar</a></div>'}`;
+  }
+
+  function viewList(params) {
+    const h = currentHouse();
+    if (!h) return viewNoHouse();
+    if (params.f) { local.filter = params.f; saveLocal(); }
+    const f = local.filter || 'todos';
+    const q = L.norm(viewList.q || '');
+    const items = L.alive(shared.items).filter(i => i.houseId === h.id)
+      .filter(i => f === 'todos' || i.status === f || (f === 'falta' && L.NEEDS(i.status)))
+      .filter(i => !q || L.norm(i.name).includes(q));
+    const groups = {};
+    items.forEach(i => { (groups[i.cat || 'Outros'] = groups[i.cat || 'Outros'] || []).push(i); });
+    const cats = CATEGORIES.filter(c => groups[c]).concat(Object.keys(groups).filter(c => !CATEGORIES.includes(c)));
+    const fl = [['todos', 'Todos'], ['falta', 'Falta'], ['comprar', 'Comprar'], ['nao', 'Não há'], ['ha', 'Há']];
+    return `
+      <div class="row"><input type="text" id="lq" placeholder="Filtrar a lista…" value="${esc(viewList.q || '')}"><a class="btn primary" href="#/pesquisa">＋</a></div>
+      <div class="filters">${fl.map(([k, t]) => `<button data-f="${k}" class="${f === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+      ${cats.length ? cats.map(c => `<h3>${esc(c)}</h3>` + groups[c].sort((a, b) => a.name.localeCompare(b.name, 'pt')).map(itemRow).join('')).join('')
+        : '<div class="empty"><b>Sem produtos aqui</b>Usa <a href="#/pesquisa">Pesquisar</a> para adicionar.</div>'}`;
+  }
+  function itemRow(i) {
+    return `<div class="item ${L.STATUS[i.status].cls}" data-id="${esc(i.id)}">
+      <div class="info" data-edit><div class="name">${esc(i.name)}${i.qty ? ` <span class="muted">· ${esc(i.qty)}</span>` : ''}</div>
+      <div class="meta">${esc(i.by || '')} ${ago(i.updatedAt)}${i.note ? ' · ' + esc(i.note) : ''}</div></div>
+      <div class="seg3">${Object.keys(L.STATUS).map(k => `<button data-st="${k}" class="${i.status === k ? 'on ' + L.STATUS[k].cls : ''}">${L.STATUS[k].label}</button>`).join('')}</div></div>`;
+  }
+  function bindList() {
+    const lq = $('#lq');
+    if (lq) lq.oninput = () => { viewList.q = lq.value; const pos = lq.selectionStart; render(); const n = $('#lq'); n.focus(); n.setSelectionRange(pos, pos); };
+    document.querySelectorAll('.filters button').forEach(b => { b.onclick = () => { local.filter = b.dataset.f; saveLocal(); go('#/lista'); render(); }; });
+    bindItems();
+  }
+  function bindItems() {
+    document.querySelectorAll('.item').forEach(el => {
+      const it = shared.items.find(i => i.id === el.dataset.id);
+      if (!it) return;
+      el.querySelectorAll('[data-st]').forEach(b => {
+        b.onclick = () => { it.status = b.dataset.st; L.touch(it, me()); saveShared(); render(); };
+      });
+      const ed = el.querySelector('[data-edit]');
+      if (ed) ed.onclick = () => editItem(it);
+    });
+  }
+  function editItem(it) {
+    const prices = L.pricesFor(shared, L.keyOf(it), storeIds());
+    modal(`<h2>${esc(it.name)}</h2>
+      <label class="f">Quantidade</label><input type="text" id="eq" value="${esc(it.qty)}" placeholder="Ex.: 2 pacotes" maxlength="30">
+      <label class="f">Nota</label><input type="text" id="en" value="${esc(it.note)}" placeholder="Ex.: marca X" maxlength="80">
+      <label class="f">Categoria</label><select id="ec">${CATEGORIES.map(c => `<option${c === it.cat ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
+      <h3>Preços</h3>${prices.length ? prices.map(p => `<div class="row line"><span class="grow">${storeChip(p.store)}</span>${priceTag(p)}</div>`).join('') : '<p class="muted">Sem preços conhecidos.</p>'}
+      <button class="big" id="ep">Registar preço que vi</button>
+      <div class="row gap"><button class="danger" id="ed">Apagar</button><span class="grow"></span><button data-close>Cancelar</button><button class="primary" id="es">Guardar</button></div>`, () => {
+      $('#es').onclick = () => { it.qty = $('#eq').value.trim(); it.note = $('#en').value.trim(); it.cat = $('#ec').value; L.touch(it, me()); saveShared(); closeModal(); render(); };
+      $('#ed').onclick = () => { it.deleted = true; L.touch(it, me()); saveShared(); closeModal(); render(); toast('Apagado.'); };
+      $('#ep').onclick = () => priceDialog(L.keyOf(it), it.name);
+    });
+  }
+
+  function priceDialog(key, name, after) {
+    modal(`<h2>Registar preço</h2><p class="muted">${esc(name)}</p>
+      <label class="f">Supermercado</label><select id="ps">${stores().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select>
+      <label class="f">Preço (€)</label><input type="text" id="pp" inputmode="decimal" placeholder="1,69">
+      <label class="switch">Está em promoção <input type="checkbox" id="pr"></label>
+      <div class="err" id="pe"></div>
+      <div class="row gap"><span class="grow"></span><button data-close>Cancelar</button><button class="primary" id="pk">Guardar</button></div>`, () => {
+      $('#pp').focus();
+      $('#pk').onclick = () => {
+        try {
+          L.addPrice(shared, key, $('#ps').value, $('#pp').value, $('#pr').checked, me());
+          saveShared(); closeModal(); toast('Preço guardado. Obrigado!'); render();
+          if (after) after();
+        } catch (e) { $('#pe').textContent = e.message; }
+      };
+    });
+  }
+
+  function viewSearch() {
+    const h = currentHouse();
+    if (!h) return viewNoHouse();
+    const q = viewSearch.q || '';
+    const res = L.search(q, 25);
+    const inList = new Map(L.alive(shared.items).filter(i => i.houseId === h.id).map(i => [L.keyOf(i), i]));
+    const card = (key, name, unit, cat, pid) => {
+      const prices = L.pricesFor(shared, key, storeIds());
+      const it = inList.get(key);
+      return `<div class="card prod" data-key="${esc(key)}" data-name="${esc(name)}" data-cat="${esc(cat)}" data-pid="${esc(pid || '')}">
+        <div class="row"><div class="grow"><b>${esc(name)}</b>${unit ? ` <span class="muted">${esc(unit)}</span>` : ''}</div>
+        ${it ? `<span class="chip ${L.STATUS[it.status].cls}">${L.STATUS[it.status].label}</span>` : ''}</div>
+        ${prices.length ? `<div class="prices">${prices.map((p, i) => `<div class="row line${i === 0 ? ' cheapest' : ''}"><span class="grow">${storeChip(p.store)}${i === 0 && prices.length > 1 ? ' <span class="best">mais barato</span>' : ''}</span>${priceTag(p)}</div>`).join('')}</div>` : '<p class="muted small">Sem preços conhecidos. Regista um quando o vires na loja.</p>'}
+        <div class="row gap"><button class="primary" data-add="comprar">${it ? 'Marcar Comprar' : '＋ Comprar'}</button>${it ? '' : '<button data-add="ha">＋ Já há</button>'}<span class="grow"></span><button data-price>€ Registar preço</button></div></div>`;
+    };
+    const exact = res.some(p => L.norm(p.name) === L.norm(q));
+    return `<input type="text" id="sq" placeholder="Pesquisar produto (ex.: sumol)" value="${esc(q)}" autocomplete="off">
+      ${!q ? '<p class="muted small">Escreve o nome de um produto para ver os preços de referência por supermercado e adicioná-lo à lista.</p>' : ''}
+      ${res.map(p => card(p.id, p.name, p.unit, p.cat, p.id)).join('')}
+      ${q.trim() && !exact ? card('x:' + L.norm(q), q.trim(), '', 'Outros', '').replace('<b>', '<b>＋ ').replace('</b>', '</b> <span class="muted">(produto novo)</span>') : ''}
+      ${q ? '<p class="muted small">"sim." = preço simulado de exemplo. ✓ = preço registado pela família.</p>' : ''}`;
+  }
+  function bindSearch() {
+    const sq = $('#sq');
+    if (!sq) return;
+    sq.oninput = () => { viewSearch.q = sq.value; const pos = sq.selectionStart; render(); const n = $('#sq'); n.focus(); n.setSelectionRange(pos, pos); };
+    if (!viewSearch.q) sq.focus();
+    document.querySelectorAll('.prod').forEach(el => {
+      const d = el.dataset;
+      el.querySelectorAll('[data-add]').forEach(b => {
+        b.onclick = () => {
+          const h = currentHouse();
+          L.addItem(shared, h.id, { productId: d.pid || null, name: d.name, cat: d.cat, status: b.dataset.add }, me());
+          saveShared(); toast(`${d.name}: ${L.STATUS[b.dataset.add].label}`); render();
+        };
+      });
+      el.querySelector('[data-price]').onclick = () => priceDialog(d.key, d.name);
+    });
+  }
+
+  function viewStore(id) {
+    const h = currentHouse();
+    if (!h) return viewNoHouse();
+    const st = STORES.find(s => s.id === id);
+    if (!st) return '<div class="empty">Loja desconhecida.</div>';
+    const plan = L.planFor(shared, h.id, id, storeIds());
+    const row = (x, extra) => `<div class="buy" data-id="${esc(x.item.id)}"><button class="check" aria-label="Comprado">✓</button>
+      <div class="grow"><div class="name">${esc(x.item.name)}${x.item.qty ? ` <span class="muted">· ${esc(x.item.qty)}</span>` : ''}</div>${extra || ''}</div></div>`;
+    const laterBy = {};
+    plan.later.forEach(x => { (laterBy[x.price.store] = laterBy[x.price.store] || []).push(x); });
+    return `<div class="storehead" style="--sc:${st.color}"><h2>Comprar no ${esc(st.name)}</h2>
+        <span>${plan.buyHere.length} produto(s) · ${L.eur(plan.total)}</span></div>
+      <p class="muted small">Toca em ✓ quando meteres no carrinho: passa a "Há" para todos.</p>
+      ${plan.buyHere.length ? plan.buyHere.map(x => row(x, `<div class="meta">${priceTag(x.price)}${x.saving > 0.005 ? ` · poupas até ${L.eur(x.saving)}` : ''}</div>`)).join('') : '<div class="empty small">Nada é mais barato aqui. 👇</div>'}
+      ${plan.unknown.length ? `<h3>Sem preço conhecido (compra onde houver)</h3>${plan.unknown.map(x => row(x)).join('')}` : ''}
+      ${plan.later.length ? `<h3>Fica para outra loja</h3>${Object.keys(laterBy).map(s => `<div class="card"><div class="row"><span class="grow">${storeChip(s)}</span><a href="#/loja/${s}">abrir</a></div>${laterBy[s].map(x => `<div class="row line small"><span class="grow">${esc(x.item.name)}</span>${L.eur(x.price.price)}${x.here ? ` <span class="muted">(aqui ${L.eur(x.here.price)})</span>` : ''}</div>`).join('')}</div>`).join('')}` : ''}`;
+  }
+  function bindStore() {
+    document.querySelectorAll('.buy').forEach(el => {
+      const it = shared.items.find(i => i.id === el.dataset.id);
+      el.querySelector('.check').onclick = () => {
+        el.classList.add('done');
+        it.status = 'ha'; L.touch(it, me()); saveShared();
+        setTimeout(render, 350);
+      };
+    });
+  }
+
+  function viewSettings() {
+    const hs = houses();
+    return `
+      <h3>Eu</h3>
+      <div class="card"><label class="f">O meu nome (aparece nas alterações)</label>
+        <div class="row"><input type="text" id="un" value="${esc(local.user)}" placeholder="Ex.: Ricardo" maxlength="24"><button id="unb">Guardar</button></div></div>
+      <h3>Casas</h3>
+      <div class="card">${hs.map(h => `<div class="row line"><span class="grow">${esc(h.name)}${currentHouse() && currentHouse().id === h.id ? ' <span class="best">atual</span>' : ''}</span>
+          <button data-hr="${esc(h.id)}">Renomear</button><button class="danger" data-hd="${esc(h.id)}">Apagar</button></div>`).join('') || '<p class="muted">Ainda sem casas.</p>'}
+        <div class="row gap"><input type="text" id="nh" placeholder="Nova casa (ex.: Casa da praia)" maxlength="40"><button class="primary" id="nhb">Adicionar</button></div></div>
+      <h3>Supermercados</h3>
+      <div class="card">${STORES.map(s => `<label class="switch">${storeChip(s.id)}<input type="checkbox" data-store="${s.id}"${local.stores.includes(s.id) ? ' checked' : ''}></label>`).join('')}</div>
+      <h3>Preços</h3>
+      <div class="card"><label class="switch">Mostrar preços simulados de exemplo<input type="checkbox" id="sim"${local.simulated !== false ? ' checked' : ''}></label>
+        <p class="muted small">Não existe API pública de preços do Continente, Pingo Doce, Lidl, etc. Os preços "sim." são valores de exemplo gerados pela app para testar. Os preços com ✓ foram registados pela família na loja e são usados sempre que existem (até 90 dias).</p></div>
+      <h3>Partilha com a família</h3>
+      <div class="card">
+        <p class="muted small">A lista fica num ficheiro de um repositório GitHub <b>privado</b>. Cada telemóvel precisa do repositório e de um token com acesso "Contents: Read and write" só a esse repositório.</p>
+        <label class="f">Repositório (dono/nome)</label><input type="text" id="sr" value="${esc(syncCfg ? syncCfg.repo : '')}" placeholder="pilot-xls/compras-casa-dados" autocapitalize="off" spellcheck="false">
+        <label class="f">Ficheiro</label><input type="text" id="sp" value="${esc(syncCfg ? syncCfg.path || 'compras.json' : 'compras.json')}" autocapitalize="off" spellcheck="false">
+        <label class="f">Token</label><input type="password" id="st" value="${esc(syncCfg ? syncCfg.token : '')}" placeholder="github_pat_…" autocomplete="off">
+        <div class="err" id="se">${syncInfo.status === 'error' ? esc(syncInfo.error) : ''}</div>
+        <div class="row gap">${syncCfg ? '<button class="danger" id="soff">Desligar</button>' : ''}<span class="grow"></span><button class="primary" id="son">${syncCfg ? 'Guardar e sincronizar' : 'Ligar'}</button></div>
+        ${syncCfg ? `<p class="muted small">Estado: ${esc($('#syncdot') ? $('#syncdot').title : '')}</p>` : ''}
+        <details><summary>Como criar o token</summary><ol class="small">
+          <li>No GitHub: Settings → Developer settings → Fine-grained tokens → <b>Generate new token</b>.</li>
+          <li>Repository access: <b>Only select repositories</b> → escolhe o repositório dos dados.</li>
+          <li>Permissions → Repository → <b>Contents: Read and write</b>.</li>
+          <li>Copia o token e cola aqui. Cada familiar pode ter o seu, ou usar o mesmo.</li></ol></details>
+        <button class="big" id="share"${syncCfg ? '' : ' disabled'}>Copiar código de ligação para um familiar</button>
+        <label class="f">Colar código de ligação</label><div class="row"><input type="text" id="code" placeholder="CC1:…" autocomplete="off"><button id="codeb">Usar</button></div>
+      </div>
+      <h3>Cópia de segurança</h3>
+      <div class="card row gap"><button id="exp">Exportar</button><button id="imp">Importar</button><input type="file" id="impf" accept="application/json" class="hidden"></div>
+      <p class="muted small center">Compras casa · v1</p>`;
+  }
+  function bindSettings() {
+    $('#unb').onclick = () => { local.user = $('#un').value.trim(); saveLocal(); toast('Nome guardado.'); render(); };
+    $('#nhb').onclick = () => {
+      const n = $('#nh').value.trim();
+      if (!n) return toast('Escreve um nome.');
+      const h = L.addHouse(shared, n, me()); local.house = local.house || h.id; saveLocal(); saveShared(); render();
+    };
+    document.querySelectorAll('[data-hr]').forEach(b => {
+      b.onclick = () => {
+        const h = shared.houses.find(x => x.id === b.dataset.hr);
+        modal(`<h2>Renomear casa</h2><input type="text" id="rn" value="${esc(h.name)}" maxlength="40">
+          <div class="row gap"><span class="grow"></span><button data-close>Cancelar</button><button class="primary" id="rnb">Guardar</button></div>`, () => {
+          $('#rnb').onclick = () => { const n = $('#rn').value.trim(); if (!n) return; h.name = n; L.touch(h, me()); saveShared(); closeModal(); render(); };
+        });
+      };
+    });
+    document.querySelectorAll('[data-hd]').forEach(b => {
+      b.onclick = () => {
+        const h = shared.houses.find(x => x.id === b.dataset.hd);
+        modal(`<h2>Apagar "${esc(h.name)}"?</h2><p>A casa e a lista de produtos dela desaparecem para toda a família.</p>
+          <div class="row gap"><span class="grow"></span><button data-close>Cancelar</button><button class="primary danger-bg" id="hdb">Apagar</button></div>`, () => {
+          $('#hdb').onclick = () => {
+            h.deleted = true; L.touch(h, me());
+            shared.items.filter(i => i.houseId === h.id && !i.deleted).forEach(i => { i.deleted = true; L.touch(i, me()); });
+            if (local.house === h.id) { local.house = null; saveLocal(); }
+            saveShared(); closeModal(); render();
+          };
+        });
+      };
+    });
+    document.querySelectorAll('[data-store]').forEach(c => {
+      c.onchange = () => {
+        const set = new Set(local.stores);
+        if (c.checked) set.add(c.dataset.store); else set.delete(c.dataset.store);
+        if (!set.size) { c.checked = true; return toast('Deixa pelo menos um supermercado.'); }
+        local.stores = STORES.map(s => s.id).filter(id => set.has(id)); saveLocal();
+      };
+    });
+    $('#sim').onchange = () => { local.simulated = $('#sim').checked; L.useSimulated = local.simulated; saveLocal(); };
+    $('#son').onclick = async () => {
+      const cfg = { repo: $('#sr').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, ''), path: $('#sp').value.trim() || 'compras.json', token: $('#st').value.trim() };
+      if (!cfg.repo || !cfg.token) { $('#se').textContent = 'Preenche o repositório e o token.'; return; }
+      $('#se').textContent = 'A verificar…';
+      try {
+        await S.check(cfg);
+        syncCfg = cfg; localStorage.setItem(SKEY, JSON.stringify(cfg));
+        syncInfo.status = 'idle'; await runSync();
+        if (!local.house && houses()[0]) { local.house = houses()[0].id; saveLocal(); }
+        render(); toast(syncInfo.status === 'ok' ? 'Ligado e sincronizado.' : 'Ligado, mas: ' + syncInfo.error);
+      } catch (e) { $('#se').textContent = e.message; }
+    };
+    const off = $('#soff');
+    if (off) off.onclick = () => { syncCfg = null; localStorage.removeItem(SKEY); syncInfo = { status: 'off', lastOk: null, error: null }; render(); toast('Partilha desligada neste telemóvel.'); };
+    $('#share').onclick = async () => {
+      if (!syncCfg) return;
+      const code = 'CC1:' + S.b64enc(JSON.stringify(syncCfg));
+      try { await navigator.clipboard.writeText(code); toast('Copiado. Envia só a familiares: contém o token.'); }
+      catch { modal(`<h2>Código de ligação</h2><p class="muted small">Contém o token: envia só a familiares.</p><textarea readonly rows="4">${esc(code)}</textarea><button class="big" data-close>Fechar</button>`); }
+    };
+    $('#codeb').onclick = () => {
+      try {
+        const c = JSON.parse(S.b64dec($('#code').value.trim().replace(/^CC1:/, '')));
+        $('#sr').value = c.repo || ''; $('#sp').value = c.path || 'compras.json'; $('#st').value = c.token || '';
+        $('#son').click();
+      } catch { $('#se').textContent = 'Código inválido.'; }
+    };
+    $('#exp').onclick = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([L.exportShared(shared)], { type: 'application/json' }));
+      a.download = 'compras-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+    };
+    $('#imp').onclick = () => $('#impf').click();
+    $('#impf').onchange = async () => {
+      const f = $('#impf').files[0];
+      if (!f) return;
+      try { L.mergeInto(shared, JSON.parse(await f.text())); saveShared(); render(); toast('Importado.'); }
+      catch { toast('Ficheiro inválido.'); }
+    };
+  }
+
+  // ---------- router ----------
+  function parse() {
+    const raw = location.hash || '#/';
+    const [path, qs] = raw.split('?');
+    const params = {};
+    (qs || '').split('&').filter(Boolean).forEach(kv => { const [k, v] = kv.split('='); params[k] = decodeURIComponent(v || ''); });
+    return { path, params };
+  }
+  function render() {
+    const { path, params } = parse();
+    paintTop();
+    paintNav(path);
+    const v = $('#view');
+    if (path.startsWith('#/loja/')) { v.innerHTML = viewStore(path.slice(7)); bindStore(); }
+    else if (path === '#/lista') { v.innerHTML = viewList(params); bindList(); }
+    else if (path === '#/pesquisa') { v.innerHTML = viewSearch(); bindSearch(); }
+    else if (path === '#/definicoes') { v.innerHTML = viewSettings(); bindSettings(); }
+    else { v.innerHTML = viewDashboard(); }
+    bindNoHouse();
+  }
+  let lastPath = '';
+  window.addEventListener('hashchange', () => {
+    const p = parse().path;
+    if (p !== lastPath) $('#view').scrollTop = 0;
+    lastPath = p;
+    render();
+  });
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  load();
+  render();
+  runSync();
+})();
