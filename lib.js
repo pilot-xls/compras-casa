@@ -80,7 +80,8 @@
 
   // ---------- produtos da lista ----------
   // key: identificador de preço — id do catálogo, ou "x:" + nome normalizado para produtos livres.
-  const keyOf = item => item.productId || ('x:' + norm(item.name));
+  // Sem produto do catálogo, tenta ligar pelo nome (ex.: itens importados antes de o catálogo ter esse produto).
+  const keyOf = item => item.productId || matchCatalog(item.name) || ('x:' + norm(item.name));
 
   function addItem(state, houseId, data, by, now) {
     const pid = data.productId && byId(data.productId) ? data.productId : null;
@@ -135,11 +136,17 @@
     'cervejas': 'cerveja', 'cerveja': 'cerveja', 'pescada': 'pescada', 'bacalhau': 'bacalhau', 'carne picada': 'carne-picada', 'febras': 'febras',
     'sal': 'sal', 'acucar': 'acucar', 'farinha': 'farinha', 'feijao encarnado': 'feijao-lata', 'grao': 'grao-lata', 'grao de bico': 'grao-lata',
     'esponjas': 'esponjas', 'papel higienico': 'papel-higienico', 'sacos do lixo': 'sacos-lixo', 'fiambre': 'fiambre', 'ketchup': 'ketchup', 'maionese': 'maionese',
-    'bolacha maria': 'bolachas-maria', 'cafe moido': 'cafe-moido', 'agua com gas': 'agua-gas', 'coca-cola': 'coca-cola', 'ice tea': 'ice-tea', 'iogurte grego': 'iogurte-grego'
+    'bolacha maria': 'bolachas-maria', 'cafe moido': 'cafe-moido', 'agua com gas': 'agua-gas', 'coca-cola': 'coca-cola', 'ice tea': 'ice-tea', 'iogurte grego': 'iogurte-grego',
+    'arroz basmati': 'arroz-basmati', 'leite gordo': 'leite-gordo', 'leite inteiro': 'leite-gordo', 'cogumelos lata': 'cogumelos-lata', 'cogumelos laminados': 'cogumelos-lata',
+    'cervejas sem alcool': 'cerveja-sem-alcool', 'cerveja sem alcool': 'cerveja-sem-alcool', 'batata doce': 'batata-doce', 'batatas doces': 'batata-doce',
+    'sal para maquina': 'sal-maquina', 'sal maquina loica': 'sal-maquina', 'batatas': 'batata', 'batata': 'batata'
   };
   function matchCatalog(name) {
-    const n = norm(name).replace(/\s+/g, ' ');
+    const n = norm(name).replace(/\s+/g, ' ').trim();
+    // "Queijo fatiado (Limiano)" → também tenta sem o que está entre parênteses.
+    const b = n.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
     if (ALIASES[n]) return ALIASES[n];
+    if (ALIASES[b]) return ALIASES[b];
     const p = PRODUCTS.find(x => norm(x.name) === n);
     return p ? p.id : null;
   }
@@ -362,7 +369,18 @@
     [/especiar|tempero/, '🧂'], [/higiene|beleza|wells/, '🧴'], [/limpeza|drogaria/, '🧽'], [/peix/, '🐟'], [/talho|carne/, '🥩'], [/congelad/, '🧊'],
     [/casa|utilidad|cozinha/, '🏠'], [/bebe|crianc/, '👶'], [/tecnolog|pilhas/, '🔋'], [/snack|doce|lanche/, '🍫'], [/cafe|bebida/, '☕'], [/animai/, '🐾'],
     [/farmac/, '💊'], [/mercearia|acompanhamento/, '🍚'], [/takeaway|refei|rosmaninho/, '🍱']];
-  const iconFor = cat => {
+  // Ícone pelo nome do produto primeiro (alho 🧄, batata 🥔…), depois pela categoria.
+  const NAME_ICON = [[/\balho/, '🧄'], [/batata doce/, '🍠'], [/\bbatat|\bpure\b/, '🥔'], [/cogumel/, '🍄'], [/tomate/, '🍅'], [/cebol/, '🧅'], [/cenour/, '🥕'], [/alface|legumes/, '🥬'],
+    [/banana/, '🍌'], [/\bmac(a|as)\b/, '🍎'], [/laranja|tangerin/, '🍊'], [/limao/, '🍋'], [/\bpera/, '🍐'], [/morango/, '🍓'], [/\buva/, '🍇'],
+    [/frango|peru|perna/, '🍗'], [/hamburg/, '🍔'], [/salmao|peixe|pescad|bacalhau|atum|douradinh/, '🐟'], [/camar|gamba/, '🦐'], [/\bovo/, '🥚'],
+    [/queijo/, '🧀'], [/leite/, '🥛'], [/iogurt/, '🥛'], [/manteiga/, '🧈'], [/\bpao|tosta|madalen|bolo|croissant/, '🍞'], [/pizza/, '🍕'],
+    [/arroz/, '🍚'], [/esparguet|massa|massinha|macarr/, '🍝'], [/cervej/, '🍺'], [/vinho/, '🍷'], [/cafe|capsul/, '☕'], [/\bcha\b/, '🍵'],
+    [/sumo|compal|sumol|ice tea|\bcola\b/, '🧃'], [/agua/, '💧'], [/bolach|chocolat/, '🍪'], [/gelado/, '🍨'], [/fralda|toalhit/, '👶'],
+    [/gilete|lamina/, '🪒'], [/papel/, '🧻'], [/sabonet|champo|gel de banho|desodoriz/, '🧴'], [/compress|penso|ben-u-ron|paracetamol/, '🩹']];
+  const iconFor = (cat, name) => {
+    const nn = name ? norm(name) : '';
+    const byName = nn && NAME_ICON.find(([re]) => re.test(nn));
+    if (byName) return byName[1];
     if (CAT_ICON[cat]) return CAT_ICON[cat];
     const n = norm(cat);
     const hit = ICON_WORDS.find(([re]) => re.test(n));

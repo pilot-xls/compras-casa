@@ -147,10 +147,10 @@
   };
   const priceLine = (p, extra) => `<div class="row line${extra || ''}${p.ref ? ' ref' : ''}"><span class="grow">${storeChip(p.store)}${p.source === 'online' && p.name && /^https:\/\//.test(p.url || '') ? `<br><a class="pname" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}${p.size ? ' · ' + esc(p.size) : ''}</a>` : ''}${priceNote(p) ? '<br>' + priceNote(p) : ''}</span><span class="pr">${priceTag(p)}</span></div>`;
 
-  const thumb = (key, cat) => {
+  const thumb = (key, cat, name) => {
     const img = L.imageFor(key);
-    return img ? `<img class="thumb" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-ic="${L.iconFor(cat)}">`
-      : `<span class="thumb ic">${L.iconFor(cat)}</span>`;
+    return img ? `<img class="thumb" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-ic="${L.iconFor(cat, name)}">`
+      : `<span class="thumb ic">${L.iconFor(cat, name)}</span>`;
   };
 
   // Imagem que não carrega: troca pelo ícone da categoria.
@@ -228,8 +228,8 @@
 
   const pic = i => {
     const img = L.imageFor(L.keyOf(i));
-    return img ? `<img class="pic" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-ic="${L.iconFor(i.cat)}">`
-      : `<span class="pic ic">${L.iconFor(i.cat)}</span>`;
+    return img ? `<img class="pic" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-ic="${L.iconFor(i.cat, i.name)}">`
+      : `<span class="pic ic">${L.iconFor(i.cat, i.name)}</span>`;
   };
 
   // Mosaico de prateleira: foto, nome, etiqueta (estado + preço) e um botão com o passo seguinte.
@@ -426,7 +426,7 @@
       const prices = L.pricesFor(shared, key, storeIds());
       const it = inList.get(key);
       return `<div class="card prod" data-key="${esc(key)}" data-name="${esc(name)}" data-cat="${esc(cat)}" data-pid="${esc(pid || '')}">
-        <div class="row">${thumb(key, cat)}<div class="grow"><b>${esc(name)}</b>${unit ? ` <span class="muted">${esc(unit)}</span>` : ''}</div>
+        <div class="row">${thumb(key, cat, name)}<div class="grow"><b>${esc(name)}</b>${unit ? ` <span class="muted">${esc(unit)}</span>` : ''}</div>
         ${it ? `<span class="chip ${L.STATUS[it.status].cls}">${L.STATUS[it.status].label}</span>` : ''}</div>
         ${prices.length ? `<div class="prices">${prices.map(p => priceLine(p, !p.ref && p === prices.find(x => !x.ref) && prices.filter(x => !x.ref).length > 1 ? ' cheapest' : '')).join('')}</div>` : '<p class="muted small">Sem preços conhecidos. Regista um quando o vires na loja.</p>'}
         <div class="row gap"><button class="primary" data-add="comprar">${it ? 'Marcar Comprar' : '＋ Comprar'}</button>${it ? '' : '<button data-add="ha">＋ Já há</button>'}<span class="grow"></span><button data-price>€ Registar preço</button></div></div>`;
@@ -462,7 +462,7 @@
     const st = STORES.find(s => s.id === id);
     if (!st) return '<div class="empty">Loja desconhecida.</div>';
     const plan = L.planFor(shared, h.id, id, storeIds());
-    const row = (x, extra) => `<div class="buy" data-id="${esc(x.item.id)}"><button class="check" aria-label="Comprado">✓</button>${thumb(L.keyOf(x.item), x.item.cat)}
+    const row = (x, extra) => `<div class="buy" data-id="${esc(x.item.id)}"><button class="check" aria-label="Comprado">✓</button>${thumb(L.keyOf(x.item), x.item.cat, x.item.name)}
       <div class="grow"><div class="name">${esc(x.item.name)}${x.item.qty ? ` <span class="muted">· ${esc(x.item.qty)}</span>` : ''}</div>${extra || ''}</div></div>`;
     const laterBy = {};
     plan.later.forEach(x => { (laterBy[x.price.store] = laterBy[x.price.store] || []).push(x); });
