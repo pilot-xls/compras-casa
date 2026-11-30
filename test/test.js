@@ -106,5 +106,65 @@ const t = (name, fn) => Promise.resolve().then(fn).then(() => { n++; console.log
     assert.strictEqual(L.alive(p1.items).length, 2);
   });
 
+  // ---------- preços online ----------
+  const P = require('../scripts/parsers.js');
+  const fs = require('fs');
+  const fx = f => fs.readFileSync(require('path').join(__dirname, 'fixtures', f), 'utf8');
+
+  await t('lê preço do Continente (com promoção)', () => {
+    const r = P.parse('continente', fx('continente.html'));
+    assert.strictEqual(r.price, 1.29); assert.strictEqual(r.listPrice, 1.75); assert.strictEqual(r.promo, true);
+    assert.deepStrictEqual(r.size, { q: 1500, u: 'ml' });
+  });
+
+  await t('lê preço do Pingo Doce (produto certo entre vários)', () => {
+    const r = P.parse('pingodoce', fx('pingodoce.html'), 'https://www.pingodoce.pt/home/produtos/a/refrigerante-sumol-de-laranja-sumol-1007100.html');
+    assert.strictEqual(r.price, 1.29); assert.strictEqual(r.promo, false); assert.deepStrictEqual(r.size, { q: 1500, u: 'ml' });
+    assert.strictEqual(P.parse('pingodoce', fx('pingodoce.html'), 'https://x/outro-999999.html'), null);
+  });
+
+  await t('lê preço do Auchan (JSON-LD)', () => {
+    const r = P.parse('auchan', fx('auchan.html'));
+    assert.strictEqual(r.price, 1.29); assert.strictEqual(r.promo, false); assert.deepStrictEqual(r.size, { q: 1500, u: 'ml' });
+  });
+
+  await t('tamanhos e candidatos', () => {
+    assert.deepStrictEqual(P.parseSize('emb. 6 x 1,5 lt'), { q: 9000, u: 'ml' });
+    assert.deepStrictEqual(P.parseSize('emb. 12 rolos'), { q: 12, u: 'un' });
+    assert.deepStrictEqual(P.parseSize('Arroz 1 Kg'), { q: 1000, u: 'g' });
+    assert(P.sizeMatches({ q: 1000, u: 'ml' }, { q: 1000, u: 'ml' }));
+    assert(!P.sizeMatches({ q: 1500, u: 'ml' }, { q: 2000, u: 'ml' }));
+    const urls = [
+      'https://www.continente.pt/produto/refrigerante-com-gas-laranja-sumol-8771755.html',
+      'https://www.continente.pt/produto/refrigerante-com-gas-laranja-zero-sumol-1.html',
+      'https://www.continente.pt/produto/leite-uht-meio-gordo-continente-2.html',
+      'https://www.continente.pt/produto/leite-uht-meio-gordo-mimosa-3.html'
+    ];
+    assert.deepStrictEqual(P.candidates(urls, { t: ['sumol', 'laranja'], x: ['zero'] }, ['continente']), [urls[0]]);
+    assert.strictEqual(P.candidates(urls, { t: ['leite', 'meio', 'gordo'], x: [] }, ['continente'])[0], urls[2]);
+  });
+
+  await t('robots.txt: pesquisa proibida, produto permitido', () => {
+    const rules = P.parseRobots('User-agent: *\nDisallow: /pesquisa\nDisallow: /*?q\nUser-agent: GPTBot\nDisallow:\n');
+    assert(!P.robotsAllows(rules, 'https://www.continente.pt/pesquisa/?q=sumol'));
+    assert(P.robotsAllows(rules, 'https://www.continente.pt/produto/refrigerante-com-gas-laranja-sumol-8771755.html'));
+  });
+
+  await t('app: online vs família, vale o mais recente; simulados desligados', () => {
+    const s = L.emptyShared();
+    L.useSimulated = false;
+    const ontem = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+    L.online = { atualizado: ontem, produtos: { 'sumol-laranja': { continente: { preco: 1.29, antes: 1.75, promo: true, nome: 'Sumol', em: ontem, url: 'https://x' } } } };
+    let p = L.pricesFor(s, 'sumol-laranja', ids);
+    assert.strictEqual(p.length, 1); assert.strictEqual(p[0].source, 'online'); assert.strictEqual(p[0].before, 1.75);
+    L.addPrice(s, 'sumol-laranja', 'continente', 1.10, false, 'Ana');
+    L.addPrice(s, 'sumol-laranja', 'lidl', 0.99, false, 'Ana');
+    p = L.pricesFor(s, 'sumol-laranja', ids);
+    assert.deepStrictEqual(p.map(x => [x.store, x.source]), [['lidl', 'familia'], ['continente', 'familia']]);
+    L.online.produtos['sumol-laranja'].continente.em = '2000-01-01';
+    assert(!L.pricesFor(L.emptyShared(), 'sumol-laranja', ids).length, 'preço online antigo é ignorado');
+    L.online = null; L.useSimulated = true;
+  });
+
   console.log(`\n${n} testes passaram`);
 })();

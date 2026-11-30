@@ -2,11 +2,12 @@
 (function () {
   const L = window.CCLib, S = window.CCSync, { STORES, CATEGORIES } = window.CCCatalog;
 
-  const KEY = 'compras.shared.v1', LKEY = 'compras.local.v1', SKEY = 'compras.sync.v1';
+  const KEY = 'compras.shared.v1', LKEY = 'compras.local.v1', SKEY = 'compras.sync.v1', OKEY = 'compras.online.v1';
+  const ONLINE_URLS = ['https://raw.githubusercontent.com/pilot-xls/compras-casa/main/precos.json', 'precos.json'];
 
   // ---------- estado ----------
   let shared = L.emptyShared();
-  let local = { user: '', house: null, stores: STORES.map(s => s.id), simulated: true, filter: 'todos' };
+  let local = { v: 2, user: '', house: null, stores: STORES.map(s => s.id), simulated: false, filter: 'todos' };
   let syncCfg = null;
   let syncInfo = { status: 'off', lastOk: null, error: null };
   let syncing = false, again = false, pushTimer = null;
@@ -17,7 +18,28 @@
     try { syncCfg = JSON.parse(localStorage.getItem(SKEY)); } catch { syncCfg = null; }
     if (!syncCfg || !syncCfg.token || !syncCfg.repo) syncCfg = null;
     syncInfo.status = syncCfg ? 'idle' : 'off';
-    L.useSimulated = local.simulated !== false;
+    if (!local.v || local.v < 2) { local.v = 2; local.simulated = false; } // preços reais chegaram: simulados desligados
+    L.useSimulated = !!local.simulated;
+    try { L.online = JSON.parse(localStorage.getItem(OKEY)); } catch { L.online = null; }
+  }
+
+  // ---------- preços online (precos.json) ----------
+  async function loadOnline(force) {
+    const age = L.online && L.online._lido ? Date.now() - L.online._lido : Infinity;
+    if (!force && age < 3 * 3600e3) return;
+    for (const u of ONLINE_URLS) {
+      try {
+        const r = await fetch(u + '?t=' + Math.floor(Date.now() / 600e3), { cache: 'no-store' });
+        if (!r.ok) continue;
+        const d = await r.json();
+        if (!d || !d.produtos) continue;
+        d._lido = Date.now();
+        L.online = d;
+        localStorage.setItem(OKEY, JSON.stringify(d));
+        render();
+        return;
+      } catch { /* tenta o seguinte */ }
+    }
   }
   function saveLocal() { localStorage.setItem(LKEY, JSON.stringify(local)); }
   function saveShared() {
@@ -98,7 +120,13 @@
     const s = STORES.find(x => x.id === id);
     return `<span class="store" style="--sc:${s ? s.color : '#888'}">${esc(storeName(id))}</span>`;
   };
-  const priceTag = p => `${L.eur(p.price)}${p.promo ? ' <span class="promo">promo</span>' : ''}${p.source === 'simulado' ? ' <span class="sim" title="Preço simulado, não é real">sim.</span>' : ' <span class="real" title="Registado pela família">✓</span>'}`;
+  const SRC = {
+    simulado: '<span class="sim" title="Preço simulado, não é real">sim.</span>',
+    familia: '<span class="real" title="Registado pela família">✓</span>',
+    online: '<span class="onl" title="Preço da loja online">online</span>'
+  };
+  const priceTag = p => `${p.before ? `<s class="muted">${L.eur(p.before)}</s> ` : ''}${L.eur(p.price)}${p.promo ? ' <span class="promo">promo</span>' : ''} ${SRC[p.source] || ''}`;
+  const priceLine = (p, extra) => `<div class="row line${extra || ''}"><span class="grow">${storeChip(p.store)}${p.source === 'online' && p.name && /^https:\/\//.test(p.url || '') ? `<br><a class="pname" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}${p.size ? ' · ' + esc(p.size) : ''}</a>` : ''}</span><span class="pr">${priceTag(p)}</span></div>`;
 
   // ---------- topo e navegação ----------
   function paintTop() {
@@ -166,7 +194,7 @@
       </div>
       <h3>O que comprar aqui</h3>
       ${nNeed ? `<div class="stores">${stores().map(s => `<a class="storebtn" style="--sc:${s.color}" href="#/loja/${s.id}">${esc(s.name)}</a>`).join('')}</div>` : '<div class="empty small">Nada para comprar. 🎉</div>'}
-      ${baskets.length ? `<h3>Tudo numa só loja (estimativa)</h3><div class="card">${baskets.map((b, i) => `<div class="row line"><span class="grow">${storeChip(b.store)}${i === 0 ? ' <span class="best">mais barato</span>' : ''}</span><span class="muted">${b.known}/${b.count}</span><b>${L.eur(b.total)}</b></div>`).join('')}<small class="muted">Só conta produtos com preço conhecido. Preços marcados "sim." são simulados.</small></div>` : ''}
+      ${baskets.length ? `<h3>Tudo numa só loja (estimativa)</h3><div class="card">${baskets.map((b, i) => `<div class="row line"><span class="grow">${storeChip(b.store)}${i === 0 ? ' <span class="best">mais barato</span>' : ''}</span><span class="muted">${b.known}/${b.count}</span><b>${L.eur(b.total)}</b></div>`).join('')}<small class="muted">Só conta produtos com preço conhecido (online ou registado pela família).</small></div>` : ''}
       <h3>Últimas alterações</h3>
       ${recent.length ? `<div class="card">${recent.map(i => `<div class="row line"><span class="dot ${L.STATUS[i.status].cls}"></span><span class="grow">${esc(i.name)}</span><span class="muted">${esc(L.STATUS[i.status].label)} · ${esc(i.by || '')} ${ago(i.updatedAt)}</span></div>`).join('')}</div>` : '<div class="empty small">Ainda não há produtos. <a href="#/pesquisa">Adicionar</a></div>'}`;
   }
@@ -219,7 +247,7 @@
       <label class="f">Quantidade</label><input type="text" id="eq" value="${esc(it.qty)}" placeholder="Ex.: 2 pacotes" maxlength="30">
       <label class="f">Nota</label><input type="text" id="en" value="${esc(it.note)}" placeholder="Ex.: marca X" maxlength="80">
       <label class="f">Categoria</label><select id="ec">${CATEGORIES.map(c => `<option${c === it.cat ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
-      <h3>Preços</h3>${prices.length ? prices.map(p => `<div class="row line"><span class="grow">${storeChip(p.store)}</span>${priceTag(p)}</div>`).join('') : '<p class="muted">Sem preços conhecidos.</p>'}
+      <h3>Preços</h3>${prices.length ? prices.map(p => priceLine(p)).join('') : '<p class="muted">Sem preços conhecidos.</p>'}
       <button class="big" id="ep">Registar preço que vi</button>
       <div class="row gap"><button class="danger" id="ed">Apagar</button><span class="grow"></span><button data-close>Cancelar</button><button class="primary" id="es">Guardar</button></div>`, () => {
       $('#es').onclick = () => { it.qty = $('#eq').value.trim(); it.note = $('#en').value.trim(); it.cat = $('#ec').value; L.touch(it, me()); saveShared(); closeModal(); render(); };
@@ -258,7 +286,7 @@
       return `<div class="card prod" data-key="${esc(key)}" data-name="${esc(name)}" data-cat="${esc(cat)}" data-pid="${esc(pid || '')}">
         <div class="row"><div class="grow"><b>${esc(name)}</b>${unit ? ` <span class="muted">${esc(unit)}</span>` : ''}</div>
         ${it ? `<span class="chip ${L.STATUS[it.status].cls}">${L.STATUS[it.status].label}</span>` : ''}</div>
-        ${prices.length ? `<div class="prices">${prices.map((p, i) => `<div class="row line${i === 0 ? ' cheapest' : ''}"><span class="grow">${storeChip(p.store)}${i === 0 && prices.length > 1 ? ' <span class="best">mais barato</span>' : ''}</span>${priceTag(p)}</div>`).join('')}</div>` : '<p class="muted small">Sem preços conhecidos. Regista um quando o vires na loja.</p>'}
+        ${prices.length ? `<div class="prices">${prices.map((p, i) => priceLine(p, i === 0 && prices.length > 1 ? ' cheapest' : '')).join('')}</div>` : '<p class="muted small">Sem preços conhecidos. Regista um quando o vires na loja.</p>'}
         <div class="row gap"><button class="primary" data-add="comprar">${it ? 'Marcar Comprar' : '＋ Comprar'}</button>${it ? '' : '<button data-add="ha">＋ Já há</button>'}<span class="grow"></span><button data-price>€ Registar preço</button></div></div>`;
     };
     const exact = res.some(p => L.norm(p.name) === L.norm(q));
@@ -266,7 +294,7 @@
       ${!q ? '<p class="muted small">Escreve o nome de um produto para ver os preços de referência por supermercado e adicioná-lo à lista.</p>' : ''}
       ${res.map(p => card(p.id, p.name, p.unit, p.cat, p.id)).join('')}
       ${q.trim() && !exact ? card('x:' + L.norm(q), q.trim(), '', 'Outros', '').replace('<b>', '<b>＋ ').replace('</b>', '</b> <span class="muted">(produto novo)</span>') : ''}
-      ${q ? '<p class="muted small">"sim." = preço simulado de exemplo. ✓ = preço registado pela família.</p>' : ''}`;
+      ${q ? '<p class="muted small">online = preço da loja online (lido 1x por dia). ✓ = registado pela família. Lidl e Aldi não vendem online: só têm preço se alguém o registar.</p>' : ''}`;
   }
   function bindSearch() {
     const sq = $('#sq');
@@ -327,8 +355,10 @@
       <h3>Supermercados</h3>
       <div class="card">${STORES.map(s => `<label class="switch">${storeChip(s.id)}<input type="checkbox" data-store="${s.id}"${local.stores.includes(s.id) ? ' checked' : ''}></label>`).join('')}</div>
       <h3>Preços</h3>
-      <div class="card"><label class="switch">Mostrar preços simulados de exemplo<input type="checkbox" id="sim"${local.simulated !== false ? ' checked' : ''}></label>
-        <p class="muted small">Não existe API pública de preços do Continente, Pingo Doce, Lidl, etc. Os preços "sim." são valores de exemplo gerados pela app para testar. Os preços com ✓ foram registados pela família na loja e são usados sempre que existem (até 90 dias).</p></div>
+      <div class="card">
+        <p class="small"><b>Online</b>: ${L.online && L.online.atualizado ? 'lidos ' + esc(new Date(L.online.atualizado).toLocaleString('pt-PT', { dateStyle: 'short', timeStyle: 'short' })) : 'ainda sem leitura'} <button id="onr">Atualizar</button></p>
+        <p class="muted small">Continente, Pingo Doce e Auchan: preço da loja online, lido 1x por dia (pode diferir da loja física). Lidl e Aldi não vendem online, por isso só têm preço quando alguém o regista (✓). Entre online e ✓ vale o mais recente.</p>
+        <label class="switch">Mostrar preços simulados quando não há outro<input type="checkbox" id="sim"${local.simulated ? ' checked' : ''}></label></div>
       <h3>Partilha com a família</h3>
       <div class="card">
         <p class="muted small">A lista fica num ficheiro de um repositório GitHub <b>privado</b>. Cada telemóvel precisa do repositório e de um token com acesso "Contents: Read and write" só a esse repositório.</p>
@@ -389,6 +419,7 @@
       };
     });
     $('#sim').onchange = () => { local.simulated = $('#sim').checked; L.useSimulated = local.simulated; saveLocal(); };
+    $('#onr').onclick = () => { toast('A atualizar preços…'); loadOnline(true); };
     $('#son').onclick = async () => {
       const cfg = { repo: $('#sr').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, ''), path: $('#sp').value.trim() || 'compras.json', token: $('#st').value.trim() };
       if (!cfg.repo || !cfg.token) { $('#se').textContent = 'Preenche o repositório e o token.'; return; }
@@ -463,4 +494,6 @@
   load();
   render();
   runSync();
+  loadOnline();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadOnline(); });
 })();
