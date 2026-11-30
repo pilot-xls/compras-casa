@@ -263,6 +263,29 @@
     });
   }
 
+  // Quadro "na loja": cada produto em falta vai para a coluna da loja onde é mais barato.
+  // Sem preço conhecido: coluna à parte ("compra onde houver"). Simulados nunca contam.
+  function boardByStore(state, houseId, stores, now) {
+    const need = alive(state.items).filter(i => i.houseId === houseId && NEEDS(i.status));
+    const cols = new Map(stores.map(s => [s, []]));
+    const unknown = [];
+    for (const it of need) {
+      const best = pricesFor(state, keyOf(it), stores, now, { decide: true })[0];
+      if (!best) unknown.push({ item: it });
+      else cols.get(best.store).push({ item: it, price: best });
+    }
+    const columns = stores.map(s => ({ store: s, items: cols.get(s), total: Math.round(cols.get(s).reduce((t, x) => t + x.price.price, 0) * 100) / 100 }))
+      .filter(c => c.items.length);
+    return { columns, unknown };
+  }
+
+  // Passo seguinte mais provável de cada estado (botão único nos cartões).
+  const NEXT_STEP = {
+    comprar: { to: 'ha', label: 'Comprei ✓' },
+    nao: { to: 'comprar', label: 'Comprar' },
+    ha: { to: 'nao', label: 'Acabou' }
+  };
+
   // Imagem do produto: a primeira que as lojas online tenham (Continente, Pingo Doce, Auchan).
   // Produto escrito à mão (ex.: "sumol"): usa a imagem do produto do catálogo mais parecido.
   // As imagens das lojas vêm enormes (2000 px): pede uma versão pequena quando a loja o permite.
@@ -292,7 +315,7 @@
     useSimulated: false,
     online: null,
     STATUS, NEEDS, uid, norm, byId, emptyShared, sanitize, mergeInto, prune, exportShared, alive, touch,
-    addHouse, addItem, keyOf, simulated, familyPrice, onlinePrice, onlineAvg, storeRatio, estimated, pricesFor, addPrice, search, planFor, basketByStore, eur, imageFor, iconFor, inviteCode, readInvite
+    addHouse, addItem, keyOf, simulated, familyPrice, onlinePrice, onlineAvg, storeRatio, estimated, pricesFor, addPrice, search, planFor, basketByStore, boardByStore, NEXT_STEP, eur, imageFor, iconFor, inviteCode, readInvite
   };
   root.CCLib = api;
   if (typeof module !== 'undefined') module.exports = api;

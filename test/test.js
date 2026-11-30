@@ -44,6 +44,26 @@ const t = (name, fn) => Promise.resolve().then(fn).then(() => { n++; console.log
     assert.strictEqual(L.keyOf(s.items[1]), 'x:pao caseiro');
   });
 
+  await t('quadro na loja: cada produto vai para a loja mais barata, sem preço à parte', () => {
+    const s = L.emptyShared();
+    const h = L.addHouse(s, 'Casa', 'Ana');
+    const a = L.addItem(s, h.id, { name: 'Produto A' }, 'Ana');
+    const b = L.addItem(s, h.id, { name: 'Produto B', status: 'nao' }, 'Ana');
+    L.addItem(s, h.id, { name: 'Produto C' }, 'Ana');
+    const d = L.addItem(s, h.id, { name: 'Produto D', status: 'ha' }, 'Ana');
+    L.addPrice(s, L.keyOf(a), 'continente', 1.00, false, 'Ana');
+    L.addPrice(s, L.keyOf(a), 'lidl', 1.50, false, 'Ana');
+    L.addPrice(s, L.keyOf(b), 'continente', 3.00, false, 'Ana');
+    L.addPrice(s, L.keyOf(b), 'lidl', 2.00, false, 'Ana');
+    L.addPrice(s, L.keyOf(d), 'lidl', 0.10, false, 'Ana');
+    const q = L.boardByStore(s, h.id, ids);
+    assert.deepStrictEqual(q.columns.map(c => [c.store, c.items.map(x => x.item.name), c.total]), [['continente', ['Produto A'], 1], ['lidl', ['Produto B'], 2]]);
+    assert.deepStrictEqual(q.unknown.map(x => x.item.name), ['Produto C']);
+    assert.strictEqual(L.NEXT_STEP.comprar.to, 'ha');
+    assert.strictEqual(L.NEXT_STEP.nao.to, 'comprar');
+    assert.strictEqual(L.NEXT_STEP.ha.to, 'nao');
+  });
+
   await t('plano por loja: mais barato aqui fica, resto vai para outra loja', () => {
     const s = L.emptyShared();
     const h = L.addHouse(s, 'Casa', 'Ana');
