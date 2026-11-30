@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'compras-v3';
+const CACHE = 'compras-v4';
 const ASSETS = ['./', 'index.html', 'catalog.js', 'lib.js', 'sync.js', 'app.js', 'style.css',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 

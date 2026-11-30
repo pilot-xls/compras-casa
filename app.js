@@ -26,7 +26,8 @@
   // ---------- preços online (precos.json) ----------
   async function loadOnline(force) {
     const age = L.online && L.online._lido ? Date.now() - L.online._lido : Infinity;
-    if (!force && age < 3 * 3600e3) return;
+    const semImagens = L.online && L.online.produtos && !Object.values(L.online.produtos).some(v => Object.values(v).some(x => x && x.img));
+    if (!force && !semImagens && age < 10 * 60e3) return; // ficheiro pequeno: volta a ler ao abrir (no máximo 1x a cada 10 min)
     for (const u of ONLINE_URLS) {
       try {
         const r = await fetch(u + '?t=' + Math.floor(Date.now() / 600e3), { cache: 'no-store' });
