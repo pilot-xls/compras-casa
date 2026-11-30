@@ -264,10 +264,15 @@
   }
 
   // Imagem do produto: a primeira que as lojas online tenham (Continente, Pingo Doce, Auchan).
+  // Produto escrito à mão (ex.: "sumol"): usa a imagem do produto do catálogo mais parecido.
+  // As imagens das lojas vêm enormes (2000 px): pede uma versão pequena quando a loja o permite.
+  const small = u => /\/dw\/image\/v2\//.test(u) ? u.replace(/[?#].*$/, '') + '?sw=160&sh=160&sm=fit' : u;
   function imageFor(key) {
-    const d = !String(key).startsWith('x:') && api.online && api.online.produtos && api.online.produtos[key];
+    let pid = key;
+    if (String(key).startsWith('x:')) { const m = search(key.slice(2), 1)[0]; pid = m ? m.id : null; }
+    const d = pid && api.online && api.online.produtos && api.online.produtos[pid];
     if (!d) return null;
-    for (const s of ['continente', 'pingodoce', 'auchan']) if (d[s] && /^https:\/\//.test(d[s].img || '')) return d[s].img;
+    for (const s of ['continente', 'pingodoce', 'auchan']) if (d[s] && /^https:\/\//.test(d[s].img || '')) return small(d[s].img);
     return null;
   }
   const CAT_ICON = { 'Laticínios': '🥛', 'Padaria': '🍞', 'Mercearia': '🥫', 'Bebidas': '🥤', 'Talho e peixaria': '🥩', 'Congelados': '🧊', 'Frutas e legumes': '🥕', 'Casa e limpeza': '🧽', 'Higiene': '🧴', 'Animais': '🐾', 'Outros': '🛒' };

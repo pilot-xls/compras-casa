@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'compras-v5';
+const CACHE = 'compras-v6';
 const ASSETS = ['./', 'index.html', 'catalog.js', 'lib.js', 'sync.js', 'app.js', 'style.css',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
@@ -15,7 +15,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== self.location.origin) return;
-  e.respondWith(fetch(r).then(res => {
+  // no-cache: confirma sempre com o servidor (o GitHub Pages deixa o browser guardar 10 min).
+  e.respondWith(fetch(r, { cache: 'no-cache' }).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); }
     return res;
   }).catch(() => caches.match(r, { ignoreSearch: true })

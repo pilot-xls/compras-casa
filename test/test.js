@@ -174,6 +174,9 @@ const t = (name, fn) => Promise.resolve().then(fn).then(() => { n++; console.log
     L.online = { produtos: { ovos: { pingodoce: { preco: 1, img: 'https://static.pingodoce.pt/a.png' }, auchan: { preco: 1, img: 'javascript:alert(1)' } } } };
     assert.strictEqual(L.imageFor('ovos'), 'https://static.pingodoce.pt/a.png');
     assert.strictEqual(L.imageFor('x:pao caseiro'), null);
+    assert.strictEqual(L.imageFor('x:ovos'), 'https://static.pingodoce.pt/a.png', 'escrito à mão usa o produto do catálogo');
+    L.online.produtos.ovos.continente = { preco: 1, img: 'https://www.continente.pt/dw/image/v2/X/a.jpg?sw=2000&sh=2000' };
+    assert.strictEqual(L.imageFor('ovos'), 'https://www.continente.pt/dw/image/v2/X/a.jpg?sw=160&sh=160&sm=fit');
     assert.strictEqual(L.iconFor('Bebidas'), '🥤');
     L.online = null;
   });
