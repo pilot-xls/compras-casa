@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: '17 5 * * *'   # todos os dias às 05:17 UTC
   workflow_dispatch: {}
-  push:
-    branches: [precos-reais]
-    paths: ['scripts/**', 'precos/regras.json', '.github/workflows/precos.yml']
 
 permissions:
   contents: write
