@@ -1,0 +1,218 @@
+'use strict';
+// Lógica pura (sem DOM): estado partilhado, junção de versões, preços e plano por loja.
+// Funciona no browser e em Node (testes).
+(function (root) {
+  const Cat = root.CCCatalog || (typeof require !== 'undefined' ? require('./catalog.js') : null);
+  const { STORES, PRODUCTS } = Cat;
+
+  const STATUS = {
+    ha: { label: 'Há', cls: 'st-ha' },
+    nao: { label: 'Não há', cls: 'st-nao' },
+    comprar: { label: 'Comprar', cls: 'st-comprar' }
+  };
+  const NEEDS = s => s === 'nao' || s === 'comprar';
+  const PRICE_MAX_AGE_DAYS = 90;
+
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  const byId = id => PRODUCTS.find(p => p.id === id) || null;
+
+  // ---------- estado partilhado ----------
+  // Cada registo tem id + updatedAt; apagar = deleted:true (para a remoção chegar aos outros).
+  function emptyShared() {
+    return { v: 1, houses: [], items: [], prices: [] };
+  }
+
+  function sanitize(s) {
+    const out = emptyShared();
+    if (!s || typeof s !== 'object') return out;
+    for (const k of ['houses', 'items', 'prices']) {
+      if (Array.isArray(s[k])) out[k] = s[k].filter(r => r && typeof r.id === 'string' && typeof r.updatedAt === 'number');
+    }
+    return out;
+  }
+
+  // Junta "remote" em "local" (última alteração ganha, registo a registo). Devolve true se o local mudou.
+  function mergeInto(local, remote) {
+    let changed = false;
+    remote = sanitize(remote);
+    for (const k of ['houses', 'items', 'prices']) {
+      const map = new Map(local[k].map(r => [r.id, r]));
+      for (const r of remote[k]) {
+        const cur = map.get(r.id);
+        if (!cur || r.updatedAt > cur.updatedAt) {
+          map.set(r.id, r);
+          changed = true;
+        }
+      }
+      local[k] = Array.from(map.values());
+    }
+    return changed;
+  }
+
+  // Remove lápides com mais de 60 dias (já chegaram a todos).
+  function prune(state, now) {
+    const lim = now - 60 * 864e5;
+    for (const k of ['houses', 'items', 'prices']) state[k] = state[k].filter(r => !(r.deleted && r.updatedAt < lim));
+    return state;
+  }
+
+  function exportShared(state) {
+    const s = sanitize(state);
+    for (const k of ['houses', 'items', 'prices']) s[k].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    return JSON.stringify(s, null, 1);
+  }
+
+  const alive = list => list.filter(r => !r.deleted);
+
+  function touch(rec, by, now) {
+    rec.updatedAt = Math.max((now || Date.now()), (rec.updatedAt || 0) + 1);
+    if (by) rec.by = by;
+    return rec;
+  }
+
+  // ---------- casas ----------
+  function addHouse(state, name, by, now) {
+    const h = touch({ id: uid(), name: String(name).trim() || 'Casa' }, by, now);
+    state.houses.push(h);
+    return h;
+  }
+
+  // ---------- produtos da lista ----------
+  // key: identificador de preço — id do catálogo, ou "x:" + nome normalizado para produtos livres.
+  const keyOf = item => item.productId || ('x:' + norm(item.name));
+
+  function addItem(state, houseId, data, by, now) {
+    const pid = data.productId && byId(data.productId) ? data.productId : null;
+    const name = pid ? byId(pid).name : String(data.name || '').trim();
+    if (!name) throw new Error('Falta o nome do produto.');
+    const exists = alive(state.items).find(i => i.houseId === houseId && keyOf(i) === (pid || 'x:' + norm(name)));
+    if (exists) {
+      exists.status = data.status || exists.status;
+      touch(exists, by, now);
+      return exists;
+    }
+    const p = pid && byId(pid);
+    const it = touch({
+      id: uid(), houseId, productId: pid, name,
+      cat: data.cat || (p ? p.cat : 'Outros'),
+      status: data.status || 'comprar', qty: data.qty || '', note: ''
+    }, by, now);
+    state.items.push(it);
+    return it;
+  }
+
+  // ---------- preços ----------
+  // Preço SIMULADO, determinístico (mesmo valor em todos os telemóveis).
+  function hash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  function simulated(productId, storeId) {
+    const p = byId(productId);
+    const st = STORES.find(s => s.id === storeId);
+    if (!p || !st) return null;
+    const h = hash(productId + '|' + storeId);
+    const jitter = 0.94 + (h % 1300) / 10000; // 0,94 a 1,07
+    let price = p.base * st.factor * jitter;
+    const promo = (h >>> 11) % 8 === 0; // ~1 em cada 8
+    if (promo) price *= 0.75;
+    return { store: storeId, price: Math.round(price * 100) / 100, promo, source: 'simulado' };
+  }
+
+  // Último preço registado pela família para (key, loja), se for recente.
+  function familyPrice(state, key, storeId, now) {
+    const lim = (now || Date.now()) - PRICE_MAX_AGE_DAYS * 864e5;
+    let best = null;
+    for (const r of state.prices) {
+      if (r.deleted || r.key !== key || r.store !== storeId || r.updatedAt < lim) continue;
+      if (!best || r.updatedAt >= best.updatedAt) best = r;
+    }
+    return best ? { store: storeId, price: best.price, promo: !!best.promo, source: 'familia', by: best.by, at: best.updatedAt } : null;
+  }
+
+  // Adaptador de preços: junta o que a família registou (real) com o simulado.
+  // Para ligar uma fonte real no futuro, basta acrescentar aqui outra origem.
+  function pricesFor(state, key, stores, now) {
+    const pid = key.startsWith('x:') ? null : key;
+    const out = [];
+    for (const s of stores) {
+      const fam = familyPrice(state, key, s, now);
+      const sim = pid && api.useSimulated ? simulated(pid, s) : null;
+      const pr = fam || sim;
+      if (pr) out.push(pr);
+    }
+    return out.sort((a, b) => a.price - b.price);
+  }
+
+  function addPrice(state, key, storeId, price, promo, by, now) {
+    const v = Math.round(Number(String(price).replace(',', '.')) * 100) / 100;
+    if (!(v > 0) || v > 10000) throw new Error('Preço inválido.');
+    const r = touch({ id: uid(), key, store: storeId, price: v, promo: !!promo }, by, now);
+    state.prices.push(r);
+    return r;
+  }
+
+  // ---------- pesquisa ----------
+  function search(q, limit) {
+    const n = norm(q);
+    if (!n) return [];
+    const words = n.split(/\s+/);
+    return PRODUCTS
+      .map(p => {
+        const t = norm(p.name + ' ' + p.cat + ' ' + p.id.replace(/-/g, ' '));
+        if (!words.every(w => t.includes(w))) return null;
+        return { p, score: norm(p.name).startsWith(n) ? 0 : 1 };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.score - b.score || a.p.name.localeCompare(b.p.name, 'pt'))
+      .slice(0, limit || 30)
+      .map(x => x.p);
+  }
+
+  // ---------- plano por loja ----------
+  // Para a loja "here": compra aqui o que é mais barato aqui (ou empatado até 2%) ou está em promoção aqui.
+  // O resto fica para a loja onde é mais barato. Sem preço conhecido: "compra onde houver".
+  function planFor(state, houseId, here, stores, now) {
+    const need = alive(state.items).filter(i => i.houseId === houseId && NEEDS(i.status));
+    const buyHere = [], later = [], unknown = [];
+    for (const it of need) {
+      const prices = pricesFor(state, keyOf(it), stores, now);
+      const mine = prices.find(p => p.store === here);
+      if (!prices.length) { unknown.push({ item: it }); continue; }
+      const best = prices[0];
+      if (mine && (mine.promo || mine.price <= best.price * 1.02)) {
+        buyHere.push({ item: it, price: mine, best, saving: prices.length > 1 ? prices[prices.length - 1].price - mine.price : 0 });
+      } else {
+        later.push({ item: it, price: best, here: mine || null });
+      }
+    }
+    const total = buyHere.reduce((s, x) => s + x.price.price, 0);
+    return { buyHere, later, unknown, total: Math.round(total * 100) / 100 };
+  }
+
+  // Custo estimado de comprar tudo numa só loja (para o dashboard).
+  function basketByStore(state, houseId, stores, now) {
+    const need = alive(state.items).filter(i => i.houseId === houseId && NEEDS(i.status));
+    return stores.map(s => {
+      let total = 0, known = 0;
+      for (const it of need) {
+        const p = pricesFor(state, keyOf(it), [s], now)[0];
+        if (p) { total += p.price; known++; }
+      }
+      return { store: s, total: Math.round(total * 100) / 100, known, count: need.length };
+    });
+  }
+
+  const eur = v => (v == null ? '—' : v.toFixed(2).replace('.', ',') + ' €');
+
+  const api = {
+    useSimulated: true,
+    STATUS, NEEDS, uid, norm, byId, emptyShared, sanitize, mergeInto, prune, exportShared, alive, touch,
+    addHouse, addItem, keyOf, simulated, familyPrice, pricesFor, addPrice, search, planFor, basketByStore, eur
+  };
+  root.CCLib = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
