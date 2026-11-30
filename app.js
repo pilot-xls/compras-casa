@@ -262,12 +262,19 @@
     const max = Math.max(1, ...baskets.map(b => b.total));
     const recent = items.slice().sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 5);
     const color = id => (STORES.find(s => s.id === id) || { color: '#888' }).color;
+    // Só compara cestos completos; os parciais não representam o custo total.
+    const complete = baskets.filter(b => b.known === b.count).sort((a,b) => a.total - b.total);
+    const best = complete[0];
+    const saving = complete.length > 1 ? complete[complete.length - 1].total - best.total : null;
     return `
+      <section class="management"><h2>Painel de gestão</h2><p class="muted small">Resumo das compras da tua casa</p>
       ${local.user ? '' : '<div class="card warn">Define o teu nome em <a href="#/definicoes">Definições</a> para a família saber quem alterou o quê.</div>'}
       <div class="counts">${COLS.map(k => `<a class="cnt k-${k}" href="#/lista?f=${k}" data-mode="casa"><b>${c[k]}</b><span>${L.STATUS[k].label}</span></a>`).join('')}</div>
-      ${need.length ? `<button class="go" data-mode="loja" data-to="#/lista"><span>Vou às compras<small>${need.length} produto(s)${baskets[0] ? ` · cesto completo ${L.eur(baskets[0].total)} no ${esc(storeName(baskets[0].store))}` : ''}</small></span><span aria-hidden="true">›</span></button>` : ''}
+      <div class="manage-kpis"><div class="card"><small>Melhor cesto completo</small><strong>${best ? L.eur(best.total) : "—"}</strong><span>${best ? esc(storeName(best.store)) : "Sem cobertura completa"}</span></div><div class="card"><small>Diferença entre lojas</small><strong>${saving === null ? "—" : L.eur(saving)}</strong><span>${saving === null ? "Dados insuficientes" : "Entre cestos completos"}</span></div></div>
+      ${need.length ? `<button class="go" data-mode="loja" data-to="#/lista"><span>Vou às compras<small>${need.length} produto(s)${best ? ` · cesto completo ${L.eur(best.total)} no ${esc(storeName(best.store))}` : ''}</small></span><span aria-hidden="true">›</span></button>` : ''}
+      ${baskets.length ? `<h3>Tudo numa só loja (estimativa)</h3><div class="card bars">${baskets.map(b => `<div class="br"><span>${esc(storeName(b.store))}</span><span class="trk"><i style="width:${Math.max(0, b.total / max * 100)}%;background:${color(b.store)}"></i></span><b>${L.eur(b.total)}</b><small>${b.known} de ${b.count} com preço · ${b.known === b.count ? "Completo" : "Parcial"}</small></div>`).join('')}<small class="muted">Conta preços online, registados pela família (✓) e estimados. Os simulados nunca contam.</small></div>` : ''}
+      </section>
       ${need.length ? `<h3>Para comprar</h3><div class="rail">${need.slice(0, 12).map(i => tile(i)).join('')}</div>` : `<div class="card">${emptyCol('Nada em falta', 'Quando alguém marcar "Acabou", aparece aqui.')}</div>`}
-      ${baskets.length ? `<h3>Tudo numa só loja (estimativa)</h3><div class="card bars">${baskets.map(b => `<div class="br"><span>${esc(storeName(b.store))}</span><span class="trk"><i style="width:${Math.max(5, b.total / max * 100)}%;background:${color(b.store)}"></i></span><b>${L.eur(b.total)}</b><small>${b.known} de ${b.count} com preço</small></div>`).join('')}<small class="muted">Conta preços online, registados pela família (✓) e estimados. Os simulados nunca contam.</small></div>` : ''}
       <h3>Atividade da família</h3>
       ${recent.length ? `<div class="card">${recent.map(i => `<div class="ev"><i class="dot ${L.STATUS[i.status].cls}"></i><span><b>${esc(i.by || 'Alguém')}</b> · ${esc(i.name)} → ${esc(L.STATUS[i.status].label)} <span class="muted">${ago(i.updatedAt)}</span></span></div>`).join('')}</div>` : '<div class="empty small">Ainda não há produtos. <a href="#/pesquisa">Adicionar</a></div>'}`;
   }

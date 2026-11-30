@@ -212,3 +212,109 @@ button.go small { display: block; font-size: 12.5px; font-weight: 500; opacity: 
 #toast button { border: 0; background: none; color: inherit; font-weight: 800; text-decoration: underline; padding: 0; }
 .st-comprar { --c: var(--cp); }
 .sp { height: 12px; }
+
+
+/* Interface iOS: cores do sistema, superfícies agrupadas e contraste. */
+:root {
+ --bg:#f2f2f7; --card:#fff; --text:#1c1c1e; --muted:#636366; --line:#dedee4;
+ --btn:#e9e9ef; --accent:#0063cc; --edge:#dedee4; --ha:#237b3e; --nao:#b8323c;
+ --cpt:#875b00; --tagy:#fff1d2; --tagink:#704b00; --selection:#e4efff;
+ --shadow:0 2px 8px rgba(0,0,0,.045);
+}
+@media (prefers-color-scheme:dark) {
+ :root { --bg:#000; --card:#1c1c1e; --text:#f5f5f7; --muted:#b0b0b8; --line:#38383c;
+ --btn:#2c2c2e; --accent:#72b5ff; --edge:#38383c; --ha:#65d68a; --nao:#ff858a;
+ --cpt:#ffd477; --tagy:#463616; --tagink:#ffe0a1; --selection:#173454; --shadow:none; }
+}
+/* Estrutura responsiva com navegação inferior e áreas seguras. */
+body { font:16px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+#app { height:100%; height:100dvh; max-width:1100px; margin-inline:auto; min-width:0; }
+#top { background:var(--card); padding-inline:16px; border-bottom:1px solid var(--line); }
+#top .logo { display:grid; place-items:center; width:40px; height:40px; flex:none; border-radius:12px; background:var(--selection); }
+#top select { min-width:0; min-height:44px; }
+#view { min-height:0; padding:16px 16px 24px; }
+h2 { font-size:26px; letter-spacing:-.03em; line-height:1.2; }
+h3 { text-transform:none; letter-spacing:-.015em; font-size:17px; font-weight:700; color:var(--text); margin:22px 0 10px; }
+.card,.cnt,.tile,.item,.buy { border-radius:16px; border:0; box-shadow:var(--shadow); }
+.card { padding:16px; margin-bottom:12px; }
+#nav { gap:3px; padding:5px 8px calc(5px + env(safe-area-inset-bottom)); }
+#nav a { min-height:52px; border-radius:11px; font-size:11px; padding:5px 0; }
+#nav a.on { color:var(--accent); background:var(--selection); font-weight:700; }
+#nav a span { margin-bottom:3px; }
+/* Painel de gestão: métricas e comparação de cestos. */
+.management > p { margin:4px 0 16px; }
+.counts { margin-top:0; gap:8px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.cnt { padding:14px 10px; gap:5px; font-size:12px; letter-spacing:0; text-transform:none; overflow-wrap:anywhere; }
+.cnt b { font-size:clamp(26px,7vw,34px); }
+.manage-kpis { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+.manage-kpis .card { margin:0; display:flex; flex-direction:column; gap:4px; min-width:0; padding:14px; }
+.manage-kpis small,.manage-kpis span { color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+.manage-kpis strong { color:var(--accent); font-size:clamp(20px,5vw,30px); letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+button.go { margin-top:14px; border-radius:14px; padding:16px; gap:10px; font-weight:650; color:#fff; }
+.bars { gap:16px; }
+.br { grid-template-columns:minmax(76px,1fr) minmax(0,2fr) minmax(65px,auto); }
+.br .trk { height:10px; border-radius:8px; }
+.br small { font-size:12px; }
+/* Produtos em linhas agrupadas, mantendo os botões originais e o texto de cada ação. */
+.rail,.grid { display:flex; flex-direction:column; gap:0; margin:0; padding:0; overflow:visible; background:var(--card); border-radius:16px; box-shadow:var(--shadow); }
+.rail .tile,.grid .tile { display:grid; width:100%; min-width:0; grid-template-columns:48px minmax(0,1fr) minmax(66px,auto); grid-template-areas:"pic name price" "pic act act"; align-items:center; gap:4px 10px; min-height:82px; padding:10px 12px; border-radius:0; background:transparent; box-shadow:none; overflow:visible; }
+.rail .tile+.tile,.grid .tile+.tile { border-top:1px solid var(--line); }
+.tile .tpic { grid-area:pic; width:48px; height:48px; border-radius:10px; padding:3px; overflow:hidden; background:#fff; }
+.tile .tpic:has(.ic) { background:var(--btn); }
+.pic.ic { font-size:27px; background:var(--btn); }
+.tile .tname { grid-area:name; padding:0; min-height:44px; font-size:15px; line-height:1.25; }
+.tile .tname span { font-size:12px; margin-top:3px; }
+.shelf { grid-area:price; border:0; flex-direction:column-reverse; gap:3px; align-items:flex-end; padding:0; min-width:0; }
+.tp { font-size:15px; max-width:120px; }
+.tp small { font-size:11px; white-space:normal; overflow-wrap:anywhere; }
+.tag { font-size:10px; padding:2px 6px; border-radius:5px; }
+.st-ha .tag { background:var(--habg); color:var(--hafg); }
+.st-nao .tag { background:var(--naobg); color:var(--naofg); }
+.tile .act { grid-area:act; justify-self:start; margin:0; min-height:44px; padding:8px 14px; border-radius:10px; font-size:13px; font-weight:600; }
+.tile .act.to-ha { background:var(--selection); color:var(--accent); }
+.tile .act.to-comprar { background:var(--cpbg); color:var(--cpfg); }
+.tile .act.to-nao { background:var(--naobg); color:var(--naofg); }
+/* Formulários, controlos segmentados e acessibilidade por teclado. */
+button,.btn { border-radius:10px; min-height:44px; }
+input[type=text],input[type=password],select,textarea { min-height:44px; border-radius:11px; padding:10px 12px; }
+.sync,.sync.s-error { width:44px; height:44px; flex:none; }
+.qhead { flex-wrap:wrap; margin-top:0; gap:10px; }
+.qhead input { min-width:120px; flex-basis:100%; background:var(--btn); border-color:transparent; }
+.mtog { flex:1; background:var(--btn); border-radius:10px; }
+.mtog button { flex:1; font-weight:600; }
+.mtog button.on,.seg button.on { background:var(--card); color:var(--text); box-shadow:0 1px 4px rgba(0,0,0,.12); }
+#dock { padding:8px 16px; background:var(--card); }
+.seg { min-width:0; background:var(--btn); border-radius:11px; }
+.seg button { text-transform:none; font-weight:600; }
+.addbtn { background:var(--accent); color:#fff; border-radius:12px; }
+.coltitle b { text-transform:none; font-size:25px; }
+.shead { flex-wrap:wrap; }
+.buy .check { width:44px; height:44px; }
+.switch input { accent-color:var(--ha); }
+#modal .box { background:var(--card); border-radius:22px; padding:20px; max-width:480px; }
+#toast.undo { white-space:normal; }
+#toast { overflow-wrap:anywhere; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media (prefers-color-scheme:dark) {
+ .primary,.addbtn,.onl,button.go { color:#071d35; }
+ .seg3 button.on { color:#111; }
+}
+@media (max-width:360px) {
+ #view { padding-inline:10px; }
+ .rail .tile,.grid .tile { grid-template-columns:36px minmax(0,1fr) minmax(56px,auto); gap:4px 6px; padding-inline:8px; }
+ .tile .tpic { width:36px; height:44px; }
+ .tile .tname { font-size:14px; }
+ .tp { font-size:13px; max-width:84px; }
+ .manage-kpis .card { padding:10px; }
+}
+@media (min-width:760px) {
+ #app { border-inline:1px solid var(--line); }
+ #view { padding:24px 32px; }
+ #top,#dock { padding-inline:32px; }
+ .counts,.manage-kpis { gap:16px; }
+ .cnt,.manage-kpis .card { padding:20px; }
+ .rail .tile,.grid .tile { grid-template-columns:56px minmax(0,1fr) minmax(110px,auto) minmax(120px,auto); grid-template-areas:"pic name price act"; gap:14px; }
+ .tile .tpic { width:56px; height:56px; }
+ .tp { max-width:180px; }
+}
+@media (prefers-reduced-motion:reduce) { button:active,.btn:active { transform:none; } }
