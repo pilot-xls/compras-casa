@@ -850,5 +850,92 @@
  "desodorizante": null,
  "fraldas": null,
  "racao-cao": null,
- "racao-gato": null
+ "racao-gato": null,
+ "leite-gordo": {
+  "t": [
+   "leite",
+   "gordo"
+  ],
+  "x": [
+   "lactose",
+   "chocolate",
+   "achocolatado",
+   "soja",
+   "aveia",
+   "condensado",
+   "po",
+   "creme",
+   "cabra",
+   "proteina",
+   "calcio",
+   "vitamina",
+   "fermentado",
+   "acucar",
+   "cafe",
+   "meio",
+   "magro"
+  ],
+  "q": 1000,
+  "u": "ml"
+ },
+ "arroz-basmati": {
+  "t": [
+   "arroz",
+   "basmati"
+  ],
+  "x": [
+   "integral",
+   "cozido",
+   "microondas",
+   "saquetas",
+   "vaporizado",
+   "jasmim"
+  ],
+  "q": 1000,
+  "u": "g"
+ },
+ "cogumelos-lata": {
+  "t": [
+   "cogumelos",
+   "laminados"
+  ],
+  "x": [
+   "frescos",
+   "congelados",
+   "bandeja",
+   "frasco"
+  ],
+  "q": null
+ },
+ "cerveja-sem-alcool": {
+  "t": [
+   "cerveja",
+   "sem",
+   "alcool"
+  ],
+  "x": [
+   "radler",
+   "lata",
+   "preta",
+   "stout",
+   "ipa",
+   "trigo",
+   "limao"
+  ],
+  "q": 1500,
+  "u": "ml"
+ },
+ "batata-doce": null,
+ "sal-maquina": {
+  "t": [
+   "sal",
+   "maquina"
+  ],
+  "x": [
+   "pastilhas",
+   "detergente",
+   "abrilhantador"
+  ],
+  "q": null
+ }
 }

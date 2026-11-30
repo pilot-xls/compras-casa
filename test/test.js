@@ -276,6 +276,12 @@ const t = (name, fn) => Promise.resolve().then(fn).then(() => { n++; console.log
     assert.strictEqual(leite.productId, 'leite-magro'); assert.strictEqual(leite.cat, 'Frescos, Ovos e Laticínios');
     assert.strictEqual(L.importRows(s, h.id, rows, 'Ana').added.length, 0, 'importar 2x não duplica');
     assert.strictEqual(L.iconFor('Farmácia'), '💊');
+    assert.strictEqual(L.iconFor('Frutaria e Legumes', 'Alhos'), '🧄', 'ícone pelo nome');
+    assert.strictEqual(L.iconFor('Frutaria e Legumes', 'Batata sopa'), '🥔');
+    assert.strictEqual(L.iconFor('Snacks', 'Tablete de chocolate'), '🍪', 'chocolate não é cola');
+    assert.strictEqual(L.matchCatalog('Leite inteiro (Leite gordo X)'), 'leite-gordo', 'nota entre parênteses ignorada');
+    assert.strictEqual(L.keyOf({ name: 'Arroz basmati' }), 'arroz-basmati', 'itens antigos ligam ao catálogo pelo nome');
+    assert.strictEqual(L.keyOf({ name: 'Pão avô' }), 'x:pao avo');
   });
 
   console.log(`\n${n} testes passaram`);
