@@ -116,3 +116,10 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: v
 .onl { font-size: 10.5px; color: #fff; background: var(--accent); border-radius: 5px; padding: 0 5px; font-weight: 600; }
 .pname { font-size: 11.5px; color: var(--muted); text-decoration: none; }
 .pr { text-align: right; white-space: nowrap; }
+.thumb { width: 44px; height: 44px; flex: none; border-radius: 9px; object-fit: contain; background: #fff; border: 1px solid var(--line); }
+.thumb.ic { display: inline-flex; align-items: center; justify-content: center; font-size: 22px; background: var(--btn); }
+.item .info.row { gap: 10px; }
+.buy .thumb { width: 40px; height: 40px; }
+.need a.row { color: var(--text); text-decoration: none; gap: 10px; }
+.need .thumb { width: 36px; height: 36px; }
+.need .more { display: block; text-align: center; padding-top: 8px; font-size: 13px; }

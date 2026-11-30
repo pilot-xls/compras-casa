@@ -39,6 +39,15 @@ const textOf = (html, cls) => {
   return m ? clean(m[1]) : '';
 };
 
+function imageOf(html, ld) {
+  let img = ld && ld.image;
+  if (Array.isArray(img)) img = img[0];
+  if (img && typeof img === 'object') img = img.url;
+  if (!img) img = (/<meta[^>]*property="og:image"[^>]*content="([^"]+)"/.exec(html) || /<meta[^>]*content="([^"]+)"[^>]*property="og:image"/.exec(html) || [])[1];
+  img = unesc(img || '');
+  return /^https:\/\//.test(img) ? img : null;
+}
+
 // ---------- tamanhos ----------
 // "emb. 6 x 1,5 lt" -> { q: 9000, u: 'ml' };  "12 rolos" -> { q: 12, u: 'un' }
 function parseSize(text) {
@@ -68,7 +77,7 @@ function parseContinente(html) {
   if (!it || !num(it.price)) return null;
   const sizeText = textOf(html, 'ct-pdp--unit');
   const list = num(it.pre_discount_price);
-  return { price: num(it.price), listPrice: list && list > num(it.price) ? list : null, promo: !!(list && list > num(it.price)), name: unesc(it.item_name), sizeText, size: parseSize(sizeText) };
+  return { price: num(it.price), listPrice: list && list > num(it.price) ? list : null, promo: !!(list && list > num(it.price)), name: unesc(it.item_name), sizeText, size: parseSize(sizeText), img: imageOf(html, jsonLdProduct(html)) };
 }
 
 function parsePingoDoce(html, url) {
@@ -82,7 +91,7 @@ function parsePingoDoce(html, url) {
   const disc = Number(it.discount) || 0;
   const sizeText = textOf(html, 'product-unit-measure').split('|')[0].trim();
   const ld = jsonLdProduct(html);
-  return { price, listPrice: disc > 0 ? num(price + disc) : null, promo: disc > 0, name: unesc(it.item_name), sizeText, size: parseSize(sizeText) || parseSize(ld && ld.description) };
+  return { price, listPrice: disc > 0 ? num(price + disc) : null, promo: disc > 0, name: unesc(it.item_name), sizeText, size: parseSize(sizeText) || parseSize(ld && ld.description), img: imageOf(html, ld) };
 }
 
 function parseAuchan(html) {
@@ -96,7 +105,7 @@ function parseAuchan(html) {
   const label = textOf(html, 'auc-pdp__promo-label');
   const name = clean(p.name).toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
   const sizeText = (/(\d+(?:[.,]\d+)?\s*(?:kg|gr|g|lt|l|cl|ml|un|rolos)\b)/i.exec(p.name) || [''])[0];
-  return { price, listPrice: list && list > price ? list : null, promo: !!((list && list > price) || label), name, sizeText, size: parseSize(p.name) };
+  return { price, listPrice: list && list > price ? list : null, promo: !!((list && list > price) || label), name, sizeText, size: parseSize(p.name), img: imageOf(html, p) };
 }
 
 function parse(store, html, url) {

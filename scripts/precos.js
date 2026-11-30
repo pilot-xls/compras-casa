@@ -117,7 +117,7 @@ async function main() {
 
       if (data && entry && entry.url) {
         out.produtos[pid] = out.produtos[pid] || {};
-        out.produtos[pid][store] = { preco: data.price, antes: data.listPrice || null, promo: !!data.promo, nome: data.name, tamanho: data.sizeText || '', url: entry.url, em: hoje };
+        out.produtos[pid][store] = { preco: data.price, antes: data.listPrice || null, promo: !!data.promo, nome: data.name, tamanho: data.sizeText || '', url: entry.url, img: data.img || null, em: hoje };
         console.log(`  ${pid}: ${data.price} €${data.promo ? ' (promo)' : ''} ${data.name}`);
       } else if (antes[pid] && antes[pid][store] && now - Date.parse(antes[pid][store].em || 0) < 7 * 864e5) {
         out.produtos[pid] = out.produtos[pid] || {};

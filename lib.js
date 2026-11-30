@@ -218,13 +218,31 @@
     });
   }
 
+  // Imagem do produto: a primeira que as lojas online tenham (Continente, Pingo Doce, Auchan).
+  function imageFor(key) {
+    const d = !String(key).startsWith('x:') && api.online && api.online.produtos && api.online.produtos[key];
+    if (!d) return null;
+    for (const s of ['continente', 'pingodoce', 'auchan']) if (d[s] && /^https:\/\//.test(d[s].img || '')) return d[s].img;
+    return null;
+  }
+  const CAT_ICON = { 'Laticínios': '🥛', 'Padaria': '🍞', 'Mercearia': '🥫', 'Bebidas': '🥤', 'Talho e peixaria': '🥩', 'Congelados': '🧊', 'Frutas e legumes': '🥕', 'Casa e limpeza': '🧽', 'Higiene': '🧴', 'Animais': '🐾', 'Outros': '🛒' };
+  const iconFor = cat => CAT_ICON[cat] || '🛒';
+
+  // Código de convite: configuração da partilha em base64 (vai no # do link, não chega a nenhum servidor).
+  function inviteCode(cfg, b64) { return 'CC1:' + b64(JSON.stringify({ repo: cfg.repo, path: cfg.path, token: cfg.token })); }
+  function readInvite(code, b64d) {
+    const c = JSON.parse(b64d(String(code).trim().replace(/^CC1:/, '')));
+    if (!c || typeof c.repo !== 'string' || typeof c.token !== 'string' || !c.repo.includes('/')) throw new Error('Convite inválido.');
+    return { repo: c.repo, path: c.path || 'compras.json', token: c.token };
+  }
+
   const eur = v => (v == null ? '—' : v.toFixed(2).replace('.', ',') + ' €');
 
   const api = {
     useSimulated: false,
     online: null,
     STATUS, NEEDS, uid, norm, byId, emptyShared, sanitize, mergeInto, prune, exportShared, alive, touch,
-    addHouse, addItem, keyOf, simulated, familyPrice, onlinePrice, pricesFor, addPrice, search, planFor, basketByStore, eur
+    addHouse, addItem, keyOf, simulated, familyPrice, onlinePrice, pricesFor, addPrice, search, planFor, basketByStore, eur, imageFor, iconFor, inviteCode, readInvite
   };
   root.CCLib = api;
   if (typeof module !== 'undefined') module.exports = api;
