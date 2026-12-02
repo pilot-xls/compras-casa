@@ -912,5 +912,103 @@
    "tamanho": "200G",
    "visto": "2026-11-30T14:57:42.511Z"
   }
+ },
+ "leite-gordo": {
+  "continente": {
+   "url": null,
+   "visto": "2026-12-01T23:58:04.359Z"
+  },
+  "pingodoce": {
+   "url": "https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais/leite/leite-meio-gordo-e-gordo%E2%80%8B/leite-uht-gordo-pingo-doce-48151.html",
+   "nome": "Leite UHT Gordo",
+   "tamanho": "1 L",
+   "visto": "2026-12-01T23:59:38.874Z"
+  },
+  "auchan": {
+   "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-do-dia/leite-vigor-pasteurizado-especial-gordo-1l/21633.html",
+   "nome": "Leite Vigor Pasteurizado Especial Gordo 1l",
+   "tamanho": "1L",
+   "visto": "2026-12-02T00:01:11.906Z"
+  }
+ },
+ "arroz-basmati": {
+  "continente": {
+   "url": "https://www.continente.pt/produto/arroz-basmati-continente-4949515.html",
+   "nome": "Arroz Basmati Continente",
+   "tamanho": "emb. 1 kg",
+   "visto": "2026-12-01T23:58:11.907Z"
+  },
+  "pingodoce": {
+   "url": "https://www.pingodoce.pt/home/produtos/mercearia/arroz-massa-e-leguminosas/arroz/arroz-basmati-pingo-doce-651101.html",
+   "nome": "Arroz Basmati",
+   "tamanho": "1 Kg",
+   "visto": "2026-12-01T23:59:46.542Z"
+  },
+  "auchan": {
+   "url": "https://www.auchan.pt/pt/alimentacao/mercearia/arroz-e-massa/arroz/arroz-basmati-auchan-extra-longo-1kg/548510.html",
+   "nome": "Arroz Basmati Auchan Extra Longo 1kg",
+   "tamanho": "1KG",
+   "visto": "2026-12-02T00:01:19.371Z"
+  }
+ },
+ "cogumelos-lata": {
+  "continente": {
+   "url": "https://www.continente.pt/produto/cogumelos-laminados-continente-6744532.html",
+   "nome": "Cogumelos Laminados Continente",
+   "tamanho": "emb. 400 gr",
+   "visto": "2026-12-01T23:58:19.336Z"
+  },
+  "pingodoce": {
+   "url": "https://www.pingodoce.pt/home/produtos/mercearia/conservas/cogumelos-e-outros-vegetais/cogumelos-laminados-em-lata-pingo-doce-598150.html",
+   "nome": "Cogumelos Laminados em Lata",
+   "tamanho": "0.185 Kg",
+   "visto": "2026-12-01T23:59:52.404Z"
+  },
+  "auchan": {
+   "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/cogumelo-milho-ervilha-feijao-e-outros/cogumelos-laminados-auchan-essencial-355%28185%29g/366734.html",
+   "nome": "Cogumelos Laminados Auchan Essencial 355(185)g",
+   "tamanho": "",
+   "visto": "2026-12-02T00:01:26.857Z"
+  }
+ },
+ "cerveja-sem-alcool": {
+  "continente": {
+   "url": "https://www.continente.pt/produto/cerveja-sem-alcool-00--heineken-6841782.html",
+   "nome": "Cerveja sem Álcool 0,0% Heineken",
+   "tamanho": "emb. 6 x 25 cl",
+   "visto": "2026-12-01T23:58:26.878Z"
+  },
+  "pingodoce": {
+   "url": "https://www.pingodoce.pt/home/produtos/cervejas-e-sidras/cervejas-sem-alcool/cerveja-sem-alcool-pack-6-heineken-880533.html",
+   "nome": "Cerveja sem Álcool Pack 6",
+   "tamanho": "6 x0.25 L",
+   "visto": "2026-12-01T23:59:59.854Z"
+  },
+  "auchan": {
+   "url": "https://www.auchan.pt/pt/bebidas-e-garrafeira/cervejas-e-sidras/cerveja-estrangeira/cerveja-free-damm-sem-alcool-6x0.25l/1125300.html",
+   "nome": "Cerveja Free Damm Sem Álcool 6x0.25l",
+   "tamanho": "0.25L",
+   "visto": "2026-12-02T00:01:34.353Z"
+  }
+ },
+ "sal-maquina": {
+  "continente": {
+   "url": "https://www.continente.pt/produto/sal-maquina-loica-power-continente-8716751.html",
+   "nome": "Sal Máquina Loiça Power+ Continente",
+   "tamanho": "emb. 2 kg",
+   "visto": "2026-12-01T23:58:31.654Z"
+  },
+  "pingodoce": {
+   "url": "https://www.pingodoce.pt/home/produtos/limpeza/loica/aditivos-sal-e-abrilhantadores/sal-para-maquina-da-loica-ultra-752916.html",
+   "nome": "Sal para Máquina da Loiça",
+   "tamanho": "1 Kg",
+   "visto": "2026-12-02T00:00:04.859Z"
+  },
+  "auchan": {
+   "url": "https://www.auchan.pt/pt/limpeza-e-cuidados-do-lar/limpeza-cozinha/aditivos-maquina-loica/sal-auchan-maquina-loica-2kg/3167060.html",
+   "nome": "Sal Auchan Máquina Loiça 2kg",
+   "tamanho": "2KG",
+   "visto": "2026-12-02T00:01:38.898Z"
+  }
  }
 }
