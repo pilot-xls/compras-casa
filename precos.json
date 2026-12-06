@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-05T14:26:45.067Z",
+ "atualizado": "2026-12-06T14:28:05.026Z",
  "fonte": "Páginas de produto das lojas online, lidas 1x por dia",
  "lojas": [
   "continente",
@@ -16,10 +16,10 @@
     "tamanho": "emb. 1 lt",
     "url": "https://www.continente.pt/produto/leite-meio-gordo-acores-com-tampa-rosca-continente-8912985.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwefa8691e/images/col/891/8912985-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.87,
     "media90": 0.87,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.85,
@@ -29,10 +29,10 @@
     "tamanho": "1 L",
     "url": "https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais/leite/leite-meio-gordo-e-gordo%E2%80%8B/leite-uht-meio-gordo-pingo-doce-48150.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/48150_caf5b3c16439abbb06c0f2c93717a573.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.85,
     "media90": 0.85,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.85,
@@ -42,10 +42,10 @@
     "tamanho": "1L",
     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-uht-auchan-meio-gordo-1l/3010403.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw8d0b4864/images/hi-res/003010403.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.85,
     "media90": 0.85,
-    "dias": 4
+    "dias": 5
    }
   },
   "leite-magro": {
@@ -57,10 +57,10 @@
     "tamanho": "emb. 1 lt",
     "url": "https://www.continente.pt/produto/leite-magro-acores-com-tampa-rosca-continente-8912893.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw385dd2b3/images/col/891/8912893-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.87,
     "media90": 0.87,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.85,
@@ -70,10 +70,10 @@
     "tamanho": "1 L",
     "url": "https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais/leite/leite-magro%E2%80%8B/leite-uht-magro-pingo-doce-48149.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/48149_1_b5dc4ceb4dbaf8a34f8f23dae892bc02.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.85,
     "media90": 0.85,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.85,
@@ -83,10 +83,10 @@
     "tamanho": "1L",
     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-uht-auchan-magro-1l/3010400.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw10d494ff/images/hi-res/003010400.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.85,
     "media90": 0.85,
-    "dias": 4
+    "dias": 5
    }
   },
   "iogurte-grego": {
@@ -98,10 +98,10 @@
     "tamanho": "emb. 460 gr (4 un)",
     "url": "https://www.continente.pt/produto/iogurte-grego-mythos-natural-continente-8966544.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwb171b9ca/images/col/896/8966544-frente.png?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.69,
     "media90": 1.69,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.65,
@@ -111,10 +111,10 @@
     "tamanho": "0.5 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/iogurtes-e-sobremesas/iogurtes/iogurtes-naturais%E2%80%8B/iogurte-grego-natural-acucarado-pack-4-pingo-doce-753134.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/753134_f40b37a94da014e277a850f278d5fe7b.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.65,
     "media90": 1.65,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.49,
@@ -124,10 +124,10 @@
     "tamanho": "125G",
     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/magros-e-naturais/iogurte-auchan-grego-natural-acucarado-4x125g/1039534.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw0e357145/images/hi-res/001039534.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.49,
     "media90": 1.49,
-    "dias": 4
+    "dias": 5
    }
   },
   "manteiga": {
@@ -139,10 +139,10 @@
     "tamanho": "emb. 250 gr",
     "url": "https://www.continente.pt/produto/manteiga-com-sal-continente-8696605.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwfca7be42/images/col/869/8696605-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.99,
     "media90": 1.99,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.99,
@@ -152,10 +152,10 @@
     "tamanho": "0.25 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/manteiga-margarina-e-natas/manteiga-e-margarina/manteiga-com-sal-pingo-doce-893201.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/893201_1_410b3a202739f5b00f06b9c3f06e38ff.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.99,
     "media90": 1.99,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.99,
@@ -165,10 +165,10 @@
     "tamanho": "250G",
     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/manteiga-cremes-e-margarina/manteiga/manteiga-gresso-com-sal-250g/358612.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw85c2378e/images/hi-res/000358612.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.99,
     "media90": 1.99,
-    "dias": 4
+    "dias": 5
    }
   },
   "natas": {
@@ -180,10 +180,10 @@
     "tamanho": "emb. 200 ml",
     "url": "https://www.continente.pt/produto/natas-uht-para-culinaria-continente-6896860.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw0feadd40/images/col/689/6896860-hero.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.79,
     "media90": 0.79,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.79,
@@ -193,10 +193,10 @@
     "tamanho": "0.2 L",
     "url": "https://www.pingodoce.pt/home/produtos/manteiga-margarina-e-natas/natas-bechamel-e-chantilly/natas-uht-para-culinaria-pingo-doce-888830.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/888830_d88f5ed1fd385eab2a8270217bd92ee6.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.79,
     "media90": 0.79,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.79,
@@ -206,10 +206,10 @@
     "tamanho": "200ML",
     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-uht-auchan-para-culinaria--50-de-gordura-200ml/3290450.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw2638d5e8/images/hi-res/003290450.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.79,
     "media90": 0.79,
-    "dias": 4
+    "dias": 5
    }
   },
   "ovos": {
@@ -221,10 +221,10 @@
     "tamanho": "emb. 12 un",
     "url": "https://www.continente.pt/produto/ovos-de-ar-livre-classe-m-l-continente-8660017.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwfe30169b/images/col/866/8660017-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 3.45,
     "media90": 3.45,
-    "dias": 4
+    "dias": 5
    }
   },
   "pao-forma": {
@@ -236,10 +236,10 @@
     "tamanho": "emb. 520 gr",
     "url": "https://www.continente.pt/produto/pao-de-forma-com-codea-continente-7158620.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwfbff7637/images/col/715/7158620-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.21,
     "media90": 1.21,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.09,
@@ -249,10 +249,10 @@
     "tamanho": "0.6 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/padaria-e-pastelaria/pao-embalado/pao-de-forma-e-embalado/pao-de-forma-branco-com-codea-pingo-doce-872540.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/872540_b819a00e0826e8881ba696d604da27c9.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.09,
     "media90": 1.09,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.98,
@@ -262,10 +262,10 @@
     "tamanho": "600G",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-600g/3930693.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw43000f38/images/hi-res/003930693.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.98,
     "media90": 0.98,
-    "dias": 4
+    "dias": 5
    }
   },
   "tostas": {
@@ -277,10 +277,10 @@
     "tamanho": "2 un x 112.5 gr (225 gr)",
     "url": "https://www.continente.pt/produto/tostas-de-trigo-continente-5128353.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwe4158482/images/col/512/5128353-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.99,
@@ -290,10 +290,10 @@
     "tamanho": "0.225 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/bolachas-cereais-e-guloseimas/bolachas-e-biscoitos/tostas-gressinos-e-croutons/tostas-de-trigo-pingo-doce-33519.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/33519_7b627779453c5da273923ff04d36d433.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.19,
@@ -303,10 +303,10 @@
     "tamanho": "270G",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/tostas-mini-tostas-e-gressinos/tostas-auchan-de-trigo-270g/57770.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw9474dc89/images/hi-res/000057770.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.19,
     "media90": 1.19,
-    "dias": 4
+    "dias": 5
    }
   },
   "cereais": {
@@ -318,10 +318,10 @@
     "tamanho": "emb. 500 gr",
     "url": "https://www.continente.pt/produto/cereais-corn-flakes-milho-continente-2539737.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwe6148ff7/images/col/253/2539737-hero.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.75,
     "media90": 1.75,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.65,
@@ -331,10 +331,10 @@
     "tamanho": "0.5 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/bolachas-cereais-e-guloseimas/cereais-barras-e-bolsas-de-fruta/cereais-linha-e-fibra/cereais-corn-flakes-pingo-doce-723079.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/723079_2b3ae607a3962c21642f2b2b44893999.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.65,
     "media90": 1.65,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.65,
@@ -344,10 +344,10 @@
     "tamanho": "500G",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/cereais-e-barras/corn-flakes-e-muesli/cereais-auchan-corn-flakes-flocos-de-milho-500g/393671.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw9ca7d4cb/images/hi-res/000393671.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.65,
     "media90": 1.65,
-    "dias": 4
+    "dias": 5
    }
   },
   "arroz-agulha": {
@@ -359,10 +359,10 @@
     "tamanho": "emb. 1 kg",
     "url": "https://www.continente.pt/produto/arroz-agulha-continente-6927230.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwec347f89/images/col/692/6927230-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.15,
     "media90": 1.15,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.15,
@@ -372,10 +372,10 @@
     "tamanho": "1 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/arroz-massa-e-leguminosas/arroz/arroz-agulha-europa-pingo-doce-651178.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/651178_0cbef2345cd0f27be9f8eb0a4d050a53.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.15,
     "media90": 1.15,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.15,
@@ -385,10 +385,10 @@
     "tamanho": "1KG",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/arroz-e-massa/arroz/arroz-agulha-auchan-cob-extra-longo-1kg/4080849.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwbcb03b70/images/hi-res/004080849.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.15,
     "media90": 1.15,
-    "dias": 4
+    "dias": 5
    }
   },
   "arroz-carolino": {
@@ -400,10 +400,10 @@
     "tamanho": "emb. 1 kg",
     "url": "https://www.continente.pt/produto/arroz-carolino-continente-8966552.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwc46a5880/images/col/896/8966552-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.05,
     "media90": 1.05,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.99,
@@ -413,10 +413,10 @@
     "tamanho": "1 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/arroz-massa-e-leguminosas/arroz/arroz-carolino-pingo-doce-918813.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/918813_1_a102ec2410c8d3214ddcc3d559ac0f0e.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
-    "media90": 1.01,
-    "dias": 4
+    "media90": 1,
+    "dias": 5
    },
    "auchan": {
     "preco": 1.05,
@@ -426,10 +426,10 @@
     "tamanho": "1KG",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/arroz-e-massa/arroz/arroz-carolino-auchan-extra-longo-1kg/56832.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwfee94959/images/hi-res/000056832.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.05,
     "media90": 1.05,
-    "dias": 4
+    "dias": 5
    }
   },
   "massa-esparguete": {
@@ -441,10 +441,10 @@
     "tamanho": "emb. 500 gr",
     "url": "https://www.continente.pt/produto/massa-esparguete-continente-5254224.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwe63f6fe3/images/col/525/5254224-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.69,
     "media90": 0.69,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.69,
@@ -454,10 +454,10 @@
     "tamanho": "0.5 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/arroz-massa-e-leguminosas/massa-esparguete-pingo-doce-1010174.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/1010174_e479b4485ccbc7ba2fcaadb9940292cb.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.69,
     "media90": 0.69,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.69,
@@ -467,10 +467,10 @@
     "tamanho": "500G",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/arroz-e-massa/esparguete-aletria-e-meadas/esparguete-auchan-500g/3771760.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw848a2662/images/hi-res/003771760.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.69,
     "media90": 0.69,
-    "dias": 4
+    "dias": 5
    }
   },
   "massa-macarrao": {
@@ -482,10 +482,10 @@
     "tamanho": "emb. 500 gr",
     "url": "https://www.continente.pt/produto/massa-macarrao-riscado-continente-2015465.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwe021b68f/images/col/201/2015465-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.89,
     "media90": 0.89,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.56,
@@ -495,10 +495,10 @@
     "tamanho": "0.5 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/arroz-massa-e-leguminosas/massa/massa-macarrao-riscado-nacional-834106.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/834106_44591a039a3e44baee9040f7daa7b526.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.56,
     "media90": 1.56,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.74,
@@ -508,10 +508,10 @@
     "tamanho": "500G",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/arroz-e-massa/tagliatelli-e-macarrao/macarrao-auchan-riscado-500g/56770.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw7cbc5678/images/hi-res/000056770.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.74,
     "media90": 0.74,
-    "dias": 4
+    "dias": 5
    }
   },
   "acucar": {
@@ -523,10 +523,10 @@
     "tamanho": "emb. 1 kg",
     "url": "https://www.continente.pt/produto/acucar-branco-continente-8786957.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw52fd4a99/images/col/503/5038799-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.89,
     "media90": 0.89,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.89,
@@ -536,10 +536,10 @@
     "tamanho": "1 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/farinha-fermento-e-acucar/acucar-e-adocante/acucar-branco-granulado-pingo-doce-643460.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/643460_73a054f1eb48d2bcecc8da8143f60a58.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.89,
     "media90": 0.89,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.89,
@@ -549,10 +549,10 @@
     "tamanho": "1KG",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/acucar-e-adocante/acucar/acucar-auchan-branco-granulado-1kg/4002491.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw5172e488/images/hi-res/004002491.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.89,
     "media90": 0.89,
-    "dias": 4
+    "dias": 5
    }
   },
   "azeite": {
@@ -564,10 +564,10 @@
     "tamanho": "emb. 75 cl",
     "url": "https://www.continente.pt/produto/azeite-virgem-extra-continente-7108347.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw8d200792/images/col/710/7108347-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 3.65,
     "media90": 3.65,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 3.85,
@@ -577,10 +577,10 @@
     "tamanho": "0.75 L",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/azeite-oleo-e-vinagre/azeite/azeite-virgem-extra-os-nossos-planaltos-pingo-doce-653553.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/653553_7826d0a0bc57de4464ff58fc345fea60.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 3.85,
     "media90": 3.85,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 4.29,
@@ -590,10 +590,10 @@
     "tamanho": "750 ML",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/azeite-oleo-e-vinagre/azeite-virgem-e-extra-virgem/azeite-virgem-extra-auchan-750-ml/3829993.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwd97557e9/images/hi-res/003829993.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 4.29,
     "media90": 4.29,
-    "dias": 4
+    "dias": 5
    }
   },
   "oleo": {
@@ -605,10 +605,10 @@
     "tamanho": "emb. 1 lt",
     "url": "https://www.continente.pt/produto/oleo-alimentar-gesi-4603911.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw83cdac38/images/col/460/4603911-hero.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.55,
     "media90": 1.55,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.79,
@@ -618,10 +618,10 @@
     "tamanho": "1 L",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/azeite-oleo-e-vinagre/oleo/oleo-alimentar-pingo-doce-922815.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/922815_a72186ca6511c8c8c6f84252ab2c9454.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.79,
     "media90": 1.79,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.79,
@@ -631,10 +631,10 @@
     "tamanho": "1L",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/azeite-oleo-e-vinagre/oleo-girassol-amendoim-e-vegetal/oleo-alimentar-auchan-1l/3994247.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw248682a5/images/hi-res/003994247.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.79,
     "media90": 1.79,
-    "dias": 4
+    "dias": 5
    }
   },
   "feijao-lata": {
@@ -646,10 +646,10 @@
     "tamanho": "emb. 420 gr (peso escorrido 260 gr)",
     "url": "https://www.continente.pt/produto/feijao-encarnado-cozido-continente-2859808.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw4354342b/images/col/285/2859808-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.84,
     "media90": 0.84,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.84,
@@ -659,10 +659,10 @@
     "tamanho": "0.26 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/conservas/feijao-grao-e-outros/feijao-encarnado-em-lata-pingo-doce-44621.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/44621_0b03355921c89c4c6540f5ca2268731a.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.84,
     "media90": 0.84,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.84,
@@ -672,10 +672,10 @@
     "tamanho": "",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/cogumelo-milho-ervilha-feijao-e-outros/feijao-encarnado-auchan-cozido-420%28260%29g/640330.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw3dfba417/images/hi-res/000640330.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.84,
     "media90": 0.84,
-    "dias": 4
+    "dias": 5
    }
   },
   "grao-lata": {
@@ -687,10 +687,10 @@
     "tamanho": "emb. 420 gr (peso escorrido 260 gr)",
     "url": "https://www.continente.pt/produto/grao-de-bico-cozido-continente-2859825.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw2b7742c8/images/col/285/2859825-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.84,
     "media90": 0.84,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.84,
@@ -700,10 +700,10 @@
     "tamanho": "0.26 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/conservas/feijao-grao-e-outros/grao-de-bico-em-lata-pingo-doce-44611.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/44611_d74f79fd500d3a45b9dd22b92c174ddb.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.84,
     "media90": 0.84,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.84,
@@ -713,10 +713,10 @@
     "tamanho": "",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/cogumelo-milho-ervilha-feijao-e-outros/grao-de-bico-auchan-cozido-420%28260%29g/640352.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw368009f9/images/hi-res/000640352.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.84,
     "media90": 0.84,
-    "dias": 4
+    "dias": 5
    }
   },
   "atum": {
@@ -728,10 +728,10 @@
     "tamanho": "emb. 72 gr",
     "url": "https://www.continente.pt/produto/atum-em-oleo-tritao-8613074.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw2ee31d03/images/col/861/8613074-cima.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.85,
     "media90": 0.85,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.83,
@@ -741,10 +741,10 @@
     "tamanho": "0.072 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/conservas/atum/atum-em-oleo-dorita-978188.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/978188_28eb935180cc33e117e2ea9164f461e0.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.83,
     "media90": 0.83,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.79,
@@ -754,10 +754,10 @@
     "tamanho": "",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/atum/atum-polegar-em-oleo-110-%2872%29g/3877262.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw770c48dc/images/hi-res/003877262.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.79,
     "media90": 0.79,
-    "dias": 4
+    "dias": 5
    }
   },
   "salsichas": {
@@ -769,10 +769,10 @@
     "tamanho": "emb. 350 gr (peso escorrido 200 gr)",
     "url": "https://www.continente.pt/produto/salsichas-de-aves-em-lata-8-un-continente-6498858.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw333d5ec3/images/col/649/6498858-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.09,
     "media90": 1.09,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.95,
@@ -782,10 +782,10 @@
     "tamanho": "0.2 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/conservas/salsichas/salsichas-frankfurt-lata-pingo-doce-972377.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/972377_7abd29ede3a742f1537fffb03064d204.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.95,
     "media90": 0.95,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.85,
@@ -795,10 +795,10 @@
     "tamanho": "8UN",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/salsichas-porco/salsichas-polegar-frankfurt-lata-8un-350-%28200%29-g/3486452.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw86b57119/images/hi-res/003486452.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.85,
     "media90": 0.85,
-    "dias": 4
+    "dias": 5
    }
   },
   "polpa-tomate": {
@@ -810,10 +810,10 @@
     "tamanho": "emb. 500 gr",
     "url": "https://www.continente.pt/produto/polpa-de-tomate-continente-4898365.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw113637f1/images/col/489/4898365-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.99,
@@ -823,10 +823,10 @@
     "tamanho": "0.5 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/temperos-e-molhos/polpas-e-concentrados/polpa-de-tomate-pingo-doce-927480.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/927480_1dab627a76a83c45da9e30c3812d79a6.jpeg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.99,
@@ -836,10 +836,10 @@
     "tamanho": "500G",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/polpas-caldos-e-temperos/polpa-tomate/polpa-de-tomate-auchan-500g/3528662.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw169f6621/images/hi-res/003528662.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    }
   },
   "ketchup": {
@@ -851,10 +851,10 @@
     "tamanho": "emb. 340 gr",
     "url": "https://www.continente.pt/produto/ketchup-top-down-sem-gluten-continente-7441448.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw312c790f/images/col/744/7441448-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.98,
@@ -864,10 +864,10 @@
     "tamanho": "0.56 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/temperos-e-molhos/maionese-mostarda-e-ketchup/ketchup-top-down-pingo-doce-764927.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/764927_ce28ccf0d9be520c263631c436794784.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.98,
     "media90": 0.98,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.89,
@@ -877,10 +877,10 @@
     "tamanho": "340G",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/maionese-ketchup-mostarda-e-especialidades/maionese-ketchup-e-mostarda/ketchup-auchan-top-down-340g/4000623.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw5ace033b/images/hi-res/004000623.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.89,
     "media90": 0.89,
-    "dias": 4
+    "dias": 5
    }
   },
   "maionese": {
@@ -892,10 +892,10 @@
     "tamanho": "emb. 250 ml",
     "url": "https://www.continente.pt/produto/maionese-sem-gluten-continente-7466427.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw10327c8d/images/col/746/7466427-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.39,
     "media90": 1.39,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.59,
@@ -905,10 +905,10 @@
     "tamanho": "0.25 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/temperos-e-molhos/maionese-mostarda-e-ketchup/maionese-baixo-teor-de-sal-com-tomilho-top-down-pingo-doce-897433.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/897433_2567178341e2b4b25a0e151e8c6757b1.jpeg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.59,
     "media90": 1.59,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.59,
@@ -918,10 +918,10 @@
     "tamanho": "260ML",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/maionese-ketchup-mostarda-e-especialidades/maionese-ketchup-e-mostarda/maionese-top-down-260ml-auchan/3923406.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw78e932e7/images/hi-res/003923406.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.59,
     "media90": 1.59,
-    "dias": 4
+    "dias": 5
    }
   },
   "cafe-moido": {
@@ -933,10 +933,10 @@
     "tamanho": "emb. 250 gr",
     "url": "https://www.continente.pt/produto/cafe-moido-moagem-universal-intenso-int-10-continente-8773239.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw52cf6979/images/col/877/8773239-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 2.95,
     "media90": 2.95,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 2.95,
@@ -946,10 +946,10 @@
     "tamanho": "0.25 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/cafe-cha-e-achocolatados/cafe-moido-e-grao/cafe-moido-moagem-universal-intenso-pingo-doce-991804.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/991804_19edf0fd483fd2ba4fc53cae6c2664e9.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 2.95,
     "media90": 2.95,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 2.95,
@@ -959,10 +959,10 @@
     "tamanho": "250G",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/cafe-cha-e-infusao/cafe-de-maquina-grao-e-pastilhas/cafe-auchan-moido-tradicao-intensidade-8-250g/2956462.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw80e72cef/images/hi-res/002956462.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 2.95,
     "media90": 2.95,
-    "dias": 4
+    "dias": 5
    }
   },
   "cafe-capsulas": {
@@ -974,10 +974,10 @@
     "tamanho": "emb. 10 un",
     "url": "https://www.continente.pt/produto/capsulas-de-cafe-suave-int-8-continente-6231759.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw305c9714/images/col/623/6231759-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 2.09,
     "media90": 2.09,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.99,
@@ -987,10 +987,10 @@
     "tamanho": "10 UN",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/cafe-cha-e-infusao/capsulas-compativeis-nespresso/capsulas-cafe-polegar-nsp-classico-10-un/3493324.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw83e4636f/images/hi-res/003493324.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.99,
     "media90": 1.99,
-    "dias": 4
+    "dias": 5
    }
   },
   "cha": {
@@ -1002,10 +1002,10 @@
     "tamanho": "emb. 10 un",
     "url": "https://www.continente.pt/produto/cha-verde-limao-mel-e-ginseng-saquetas-continente-5679834.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwbff6ef54/images/col/567/5679834-hero.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.89,
     "media90": 0.89,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.99,
@@ -1015,10 +1015,10 @@
     "tamanho": "25 Un",
     "url": "https://www.pingodoce.pt/home/produtos/cafe-cha-e-achocolatados/cha-e-infusoes/cha-verde-pingo-doce-690943.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/690943_4a9ace80772fd1497f8f3d58147222b8.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.89,
@@ -1028,10 +1028,10 @@
     "tamanho": "",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/cafe-cha-e-infusao/cha-ervas-e-frutos/cha-auchan-verde-limao-e-mel-ginseng-10-saquetas/2231977.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwbee48530/images/hi-res/002231977.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.89,
     "media90": 0.89,
-    "dias": 4
+    "dias": 5
    }
   },
   "bolachas-maria": {
@@ -1043,10 +1043,10 @@
     "tamanho": "emb. 200 gr",
     "url": "https://www.continente.pt/produto/bolacha-maria-moida-vieira-8059874.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw1ed2f0e8/images/col/805/8059874-frente.png?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.21,
     "media90": 1.21,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.59,
@@ -1056,10 +1056,10 @@
     "tamanho": "0.2 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/bolachas-cereais-e-guloseimas/bolachas-e-biscoitos/maria-manteiga-e-classicas/bolacha-maria-pingo-doce-808838.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/808838_9e8f2e1aa0c7b44638b75c68736051b6.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.59,
     "media90": 0.59,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.99,
@@ -1069,10 +1069,10 @@
     "tamanho": "200G",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/bolachas-e-bolos/bolacha-maria-manteiga-e-sortidos/bolacha-cuetara-maria-200g/55274.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwf8c74958/images/hi-res/000055274.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    }
   },
   "chocolate": {
@@ -1084,10 +1084,10 @@
     "tamanho": "emb.100 gr",
     "url": "https://www.continente.pt/produto/tablete-de-chocolate-de-leite-continente-7367945.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwed2d0ae8/images/col/736/7367945-hero.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.99,
@@ -1097,10 +1097,10 @@
     "tamanho": "0.1 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/bolachas-cereais-e-guloseimas/chocolates-e-guloseimas/tabletes-de-chocolate/tablete-de-chocolate-de-leite-original-pingo-doce-1000468.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/1000468_b911351184856895b3e4515821fe62d0.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.59,
@@ -1110,10 +1110,10 @@
     "tamanho": "100 G",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/chocolates-e-achocolatados/tablete-de-chocolate/tablete-nestle-dolca-chocolate-leite-100-g/3793473.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw7c36b5ea/images/hi-res/003793473.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.59,
     "media90": 1.59,
-    "dias": 4
+    "dias": 5
    }
   },
   "sumol-laranja": {
@@ -1125,10 +1125,10 @@
     "tamanho": "emb. 1,5 lt",
     "url": "https://www.continente.pt/produto/refrigerante-com-gas-laranja-sem-acucar-sumol-8772094.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwb285f471/images/col/877/8772094-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.19,
     "media90": 1.19,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.75,
@@ -1138,10 +1138,10 @@
     "tamanho": "1.5 L",
     "url": "https://www.pingodoce.pt/home/produtos/aguas-sumos-e-refrigerantes/sumos-e-refrigerantes/refrigerantes-com-gas/refrigerante-sumol-de-laranja-sumol-1007100.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/1007100_c80571cf5aa8fa9a4de9692711c21759.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.75,
     "media90": 1.75,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.29,
@@ -1151,10 +1151,10 @@
     "tamanho": "1.5L",
     "url": "https://www.auchan.pt/pt/bebidas-e-garrafeira/refrigerantes/refrigerantes-com-gas/refrigerantes-com-gas-sumol-laranja-1.5l-%28sdr%29/4020795.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwafd3a46b/images/hi-res/004020795.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.29,
     "media90": 1.29,
-    "dias": 4
+    "dias": 5
    }
   },
   "sumol-ananas": {
@@ -1166,10 +1166,10 @@
     "tamanho": "emb. 1,5 lt",
     "url": "https://www.continente.pt/produto/refrigerante-com-gas-de-ananas-sumol-8771756.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwdeff8f43/images/col/877/8771756-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.75,
     "media90": 1.75,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.75,
@@ -1179,10 +1179,10 @@
     "tamanho": "1.5 L",
     "url": "https://www.pingodoce.pt/home/produtos/aguas-sumos-e-refrigerantes/sumos-e-refrigerantes/refrigerantes-com-gas/refrigerante-sumol-de-ananas-sumol-1007199.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/1007199_0a0806156f720b35d0b53707abf2d970.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.75,
     "media90": 1.75,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.29,
@@ -1192,10 +1192,10 @@
     "tamanho": "1.5L",
     "url": "https://www.auchan.pt/pt/bebidas-e-garrafeira/refrigerantes/refrigerantes-com-gas/refrigerantes-com-gas-sumol-ananas-1.5l--%28sdr%29/4020801.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwd2dfbcda/images/hi-res/004020801.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.29,
     "media90": 1.29,
-    "dias": 4
+    "dias": 5
    }
   },
   "ice-tea": {
@@ -1207,10 +1207,10 @@
     "tamanho": "emb. 1,5 lt",
     "url": "https://www.continente.pt/produto/ice-tea-limao-continente-8502742.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw4ff723c1/images/col/850/8502742-frente.png?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.19,
     "media90": 1.19,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.19,
@@ -1220,10 +1220,10 @@
     "tamanho": "1.5 L",
     "url": "https://www.pingodoce.pt/home/produtos/aguas-sumos-e-refrigerantes/sumos-e-refrigerantes/iced-tea-tisanas-e-kombuchas/ice-tea-de-limao-pingo-doce-874240.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/874240_1_a0019cd45020c4d8919e8287ca796add.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.19,
     "media90": 1.19,
-    "dias": 4
+    "dias": 5
    }
   },
   "sumo-laranja": {
@@ -1235,10 +1235,10 @@
     "tamanho": "emb. 1 lt",
     "url": "https://www.continente.pt/produto/sumo-100--laranja-natural-continente-5727228.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw86217e3b/images/col/572/5727228-frente-com-copo.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 3.69,
     "media90": 3.69,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.99,
@@ -1248,10 +1248,10 @@
     "tamanho": "1 L",
     "url": "https://www.pingodoce.pt/home/produtos/aguas-sumos-e-refrigerantes/sumos-e-refrigerantes/nectares/sumo-de-100%25-laranja-compal-100%25-fruta-11825.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/11825_fb0bb8d0b192ceac0e5d23454094b0cd.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.99,
     "media90": 1.99,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 2.29,
@@ -1261,10 +1261,10 @@
     "tamanho": "1L",
     "url": "https://www.auchan.pt/pt/bebidas-e-garrafeira/sumos-e-nectares/100-fruta/sumo-compal-100-laranja-1l/22721.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw585e389e/images/hi-res/000022721.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 2.29,
     "media90": 2.29,
-    "dias": 4
+    "dias": 5
    }
   },
   "fiambre": {
@@ -1276,10 +1276,10 @@
     "tamanho": "emb. 200 gr",
     "url": "https://www.continente.pt/produto/fiambre-da-perna-extra-fatiado-continente-7102481.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwd21c5a42/images/col/710/7102481-frente.png?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.99,
     "media90": 1.99,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.99,
@@ -1289,10 +1289,10 @@
     "tamanho": "0.2 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/charcutaria-e-queijos/charcutaria/fiambre-mortadela-e-chouricao%E2%80%8B/fiambre-da-perna-extra-fatiado-pingo-doce-739880.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/739880_22568f1fe7341f9de6a88db2e02ed71d.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.99,
     "media90": 1.99,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.79,
@@ -1302,10 +1302,10 @@
     "tamanho": "200 G",
     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/fiambre-de-porco/fiambre-da-perna-extra-auchan-fatias-200-g/2179834.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw282840e9/images/hi-res/002179834.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.79,
-    "media90": 1.84,
-    "dias": 4
+    "media90": 1.83,
+    "dias": 5
    }
   },
   "douradinhos": {
@@ -1317,10 +1317,10 @@
     "tamanho": "emb. 450 gr (15 un)",
     "url": "https://www.continente.pt/produto/douradinhos-de-peixe-continente-8771114.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw6de5f1af/images/col/877/8771114-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 3.49,
     "media90": 3.49,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 2.99,
@@ -1330,10 +1330,10 @@
     "tamanho": "0.27 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/congelados/refeicoes-e-salgados/douradinhos-e-panados-de-peixe/douradinhos-de-salmao-pingo-doce-1008609.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/1008609_aa096e0bcee4cd640184201d7e5895ef.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 2.99,
     "media90": 2.99,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 2.79,
@@ -1342,11 +1342,11 @@
     "nome": "Douradinhos Polegar Peixe Panado 15un 450g",
     "tamanho": "15UN",
     "url": "https://www.auchan.pt/pt/congelados/refeicoes-rapidas/refeicoes-prontas/douradinhos-polegar-peixe-panado-15un-450g/3484695.html",
-    "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw124b98b2/images/hi-res/003484695.jpg",
-    "em": "2026-12-05",
+    "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwac028517/images/hi-res/003484695.jpg",
+    "em": "2026-12-06",
     "min90": 2.79,
     "media90": 2.79,
-    "dias": 4
+    "dias": 5
    }
   },
   "papel-higienico": {
@@ -1358,10 +1358,10 @@
     "tamanho": "emb. 12 rolos",
     "url": "https://www.continente.pt/produto/papel-higienico-2-folhas-suave-continente-8540751.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwb2e9ed73/images/col/854/8540751-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 2.59,
     "media90": 2.59,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 2.59,
@@ -1371,10 +1371,10 @@
     "tamanho": "12 Un",
     "url": "https://www.pingodoce.pt/home/produtos/limpeza/wc/papel-higienico/papel-higienico-2-folhas-12-rolos-pingo-doce-913052.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/913052_489b09a5f98c8a377d667ca5118c7f9c.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 2.59,
     "media90": 2.59,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 5.05,
@@ -1384,10 +1384,10 @@
     "tamanho": "12UN",
     "url": "https://www.auchan.pt/pt/beleza-e-higiene/papel-higienico-e-lencos-papel/papel-higienico/papel-higienico-auchan-extrassuave-e-sedoso-4f-12un/4042256.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw9f8e3d14/images/hi-res/004042256.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 5.05,
     "media90": 5.05,
-    "dias": 4
+    "dias": 5
    }
   },
   "rolo-cozinha": {
@@ -1399,10 +1399,10 @@
     "tamanho": "4 rolos",
     "url": "https://www.continente.pt/produto/rolo-de-cozinha-classico-continente-8586249.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw83ab380f/images/col/858/8586249-frente.png?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.85,
     "media90": 1.85,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.85,
@@ -1412,10 +1412,10 @@
     "tamanho": "4 Un",
     "url": "https://www.pingodoce.pt/home/produtos/casa-e-eletrodomesticos/guardanapos-e-rolos-de-cozinha/rolos-de-cozinha/rolo-de-cozinha-2-folhas---4-un-pingo-doce-921733.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/921733_0e03290a26a4095c453aac155277ba57.jpeg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.85,
     "media90": 1.85,
-    "dias": 4
+    "dias": 5
    }
   },
   "detergente-loica": {
@@ -1427,10 +1427,10 @@
     "tamanho": "emb. 1 lt",
     "url": "https://www.continente.pt/produto/detergente-manual-loica-limao-continente-7946224.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw4e4746d7/images/col/794/7946224-frente.png?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.99,
@@ -1440,10 +1440,10 @@
     "tamanho": "1 L",
     "url": "https://www.pingodoce.pt/home/produtos/limpeza/loica/detergentes-manuais/detergente-loica-manual-limao-ultra-744398.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/744398_93e4fa519380705f89465b9cf1e5130b.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.99,
@@ -1453,10 +1453,10 @@
     "tamanho": "1L",
     "url": "https://www.auchan.pt/pt/limpeza-e-cuidados-do-lar/limpeza-cozinha/detergente-manual-loica/detergente-loica-manual-polegar-maca-1l/3391383.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwfdd03ac3/images/hi-res/003391383.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    }
   },
   "lixivia": {
@@ -1468,10 +1468,10 @@
     "tamanho": "emb. 2 lt",
     "url": "https://www.continente.pt/produto/lixivia-power-tradicional-continente-8844292.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw81403c1f/images/col/884/8844292-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.79,
     "media90": 0.79,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.99,
@@ -1481,10 +1481,10 @@
     "tamanho": "2 L",
     "url": "https://www.pingodoce.pt/home/produtos/limpeza/casa/lixivias/lixivia-delicada-ultra-898839.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/898839_4ddcc1861c1efd50298e3ef923540c78.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.79,
@@ -1494,10 +1494,10 @@
     "tamanho": "2L",
     "url": "https://www.auchan.pt/pt/limpeza-e-cuidados-do-lar/limpeza-casa/lixivia/lixivia-auchan-tradicional-2l/2157643.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw349a7eca/images/hi-res/002157643.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.79,
     "media90": 0.79,
-    "dias": 4
+    "dias": 5
    }
   },
   "arroz-basmati": {
@@ -1509,10 +1509,10 @@
     "tamanho": "emb. 1 kg",
     "url": "https://www.continente.pt/produto/arroz-basmati-continente-4949515.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw38cccab2/images/col/494/4949515-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.79,
     "media90": 1.79,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.89,
@@ -1522,10 +1522,10 @@
     "tamanho": "1 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/arroz-massa-e-leguminosas/arroz/arroz-basmati-pingo-doce-651101.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/651101_1_42daa3591f4b85db43758eb943954efa.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.89,
     "media90": 1.89,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.89,
@@ -1535,10 +1535,10 @@
     "tamanho": "1KG",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/arroz-e-massa/arroz/arroz-basmati-auchan-extra-longo-1kg/548510.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw9b9534e9/images/hi-res/000548510.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.89,
     "media90": 1.89,
-    "dias": 4
+    "dias": 5
    }
   },
   "cogumelos-lata": {
@@ -1550,10 +1550,10 @@
     "tamanho": "emb. 400 gr",
     "url": "https://www.continente.pt/produto/cogumelos-laminados-continente-6744532.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dwf700d85e/images/col/674/6744532-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 1.12,
@@ -1563,10 +1563,10 @@
     "tamanho": "0.185 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/mercearia/conservas/cogumelos-e-outros-vegetais/cogumelos-laminados-em-lata-pingo-doce-598150.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/598150_3889fa89baab35846f07e9f1a52c799f.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.12,
     "media90": 1.12,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.09,
@@ -1576,10 +1576,10 @@
     "tamanho": "",
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/cogumelo-milho-ervilha-feijao-e-outros/cogumelos-laminados-auchan-essencial-355%28185%29g/366734.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw126b8555/images/hi-res/000366734.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.09,
     "media90": 1.09,
-    "dias": 4
+    "dias": 5
    }
   },
   "cerveja-sem-alcool": {
@@ -1591,10 +1591,10 @@
     "tamanho": "emb. 6 x 25 cl",
     "url": "https://www.continente.pt/produto/cerveja-sem-alcool-00--heineken-6841782.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw256c4264/images/col/684/6841782-hero.png?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 4.59,
     "media90": 4.59,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 4.59,
@@ -1604,10 +1604,10 @@
     "tamanho": "6 x0.25 L",
     "url": "https://www.pingodoce.pt/home/produtos/cervejas-e-sidras/cervejas-sem-alcool/cerveja-sem-alcool-pack-6-heineken-880533.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/880533_251319e17ba8fdef6e7a5c98a8de5dbd.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 4.59,
     "media90": 4.59,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 3.99,
@@ -1617,10 +1617,10 @@
     "tamanho": "0.25L",
     "url": "https://www.auchan.pt/pt/bebidas-e-garrafeira/cervejas-e-sidras/cerveja-estrangeira/cerveja-free-damm-sem-alcool-6x0.25l/1125300.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw9dbdd535/images/hi-res/001125300.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 3.99,
     "media90": 3.99,
-    "dias": 4
+    "dias": 5
    }
   },
   "sal-maquina": {
@@ -1632,10 +1632,10 @@
     "tamanho": "emb. 2 kg",
     "url": "https://www.continente.pt/produto/sal-maquina-loica-power-continente-8716751.html",
     "img": "https://www.continente.pt/dw/image/v2/BDVS_PRD/on/demandware.static/-/Sites-col-master-catalog/default/dw3641d5b5/images/col/871/8716751-frente.jpg?sw=2000&sh=2000",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.85,
     "media90": 0.85,
-    "dias": 4
+    "dias": 5
    },
    "pingodoce": {
     "preco": 0.44,
@@ -1645,10 +1645,10 @@
     "tamanho": "1 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/limpeza/loica/aditivos-sal-e-abrilhantadores/sal-para-maquina-da-loica-ultra-752916.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/752916_825477b0dbaea67e45a1243222819463.jpeg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.44,
     "media90": 0.44,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 0.85,
@@ -1658,10 +1658,10 @@
     "tamanho": "2KG",
     "url": "https://www.auchan.pt/pt/limpeza-e-cuidados-do-lar/limpeza-cozinha/aditivos-maquina-loica/sal-auchan-maquina-loica-2kg/3167060.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw861a6d5f/images/hi-res/003167060.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.85,
     "media90": 0.85,
-    "dias": 4
+    "dias": 5
    }
   },
   "ervilhas": {
@@ -1673,10 +1673,10 @@
     "tamanho": "1 Kg",
     "url": "https://www.pingodoce.pt/home/produtos/congelados/frutas-e-vegetais/vegetais-congelados/ervilhas-congeladas-pingo-doce-989315.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/989315_78132bdbebe141a51157200368268cc2.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.49,
     "media90": 1.49,
-    "dias": 4
+    "dias": 5
    }
   },
   "leite-gordo": {
@@ -1688,10 +1688,10 @@
     "tamanho": "1 L",
     "url": "https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais/leite/leite-meio-gordo-e-gordo%E2%80%8B/leite-uht-gordo-pingo-doce-48151.html",
     "img": "https://static.pingodoce.pt/dw/image/v2/BLJJ_PRD/on/demandware.static/-/Sites-pingo-doce-master/default/dw8cff88d2/images/large/48151_1_093fcb4162c16662d480b13e41d3298f.png",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.99,
     "media90": 0.99,
-    "dias": 4
+    "dias": 5
    },
    "auchan": {
     "preco": 1.08,
@@ -1701,10 +1701,10 @@
     "tamanho": "1L",
     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-do-dia/leite-vigor-pasteurizado-especial-gordo-1l/21633.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwff64c70c/images/hi-res/000021633.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.08,
     "media90": 1.08,
-    "dias": 4
+    "dias": 5
    }
   },
   "iogurte-natural": {
@@ -1716,10 +1716,10 @@
     "tamanho": "125G",
     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/magros-e-naturais/iogurte-auchan-natural-4x125g/726765.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw9f10bcdb/images/hi-res/000726765.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.79,
     "media90": 0.79,
-    "dias": 4
+    "dias": 5
    }
   },
   "queijo-flamengo": {
@@ -1731,10 +1731,10 @@
     "tamanho": "200G",
     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-fatiado-e-barra/queijo-flamengo-polegar-fatias--200g/3509339.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw2208a400/images/hi-res/003509339.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 1.79,
     "media90": 1.79,
-    "dias": 4
+    "dias": 5
    }
   },
   "sumol-lata": {
@@ -1746,10 +1746,10 @@
     "tamanho": "0.33L",
     "url": "https://www.auchan.pt/pt/bebidas-e-garrafeira/refrigerantes/refrigerantes-com-gas/refrigerante-com-gas-sumol-laranja-lata-0.33l-%28sdr%29/4018257.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwa939031a/images/hi-res/004018257.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 0.85,
     "media90": 0.85,
-    "dias": 4
+    "dias": 5
    }
   },
   "cerveja": {
@@ -1761,10 +1761,10 @@
     "tamanho": "0.25L",
     "url": "https://www.auchan.pt/pt/bebidas-e-garrafeira/cervejas-e-sidras/cerveja-estrangeira/cerveja-bud-6x0.25l/3506450.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw544f9151/images/hi-res/003506450.jpg",
-    "em": "2026-12-05",
+    "em": "2026-12-06",
     "min90": 8.89,
     "media90": 8.89,
-    "dias": 4
+    "dias": 5
    }
   }
  }
