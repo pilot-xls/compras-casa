@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-16T01:16:51.281Z",
+ "atualizado": "2026-12-16T16:01:26.989Z",
  "fonte": "Páginas de produto das lojas online, lidas 1x por dia",
  "lojas": [
   "continente",
@@ -583,7 +583,7 @@
     "dias": 14
    },
    "auchan": {
-    "preco": 4.29,
+    "preco": 3.69,
     "antes": null,
     "promo": false,
     "nome": "Azeite Virgem Extra Auchan 750 Ml",
@@ -591,8 +591,8 @@
     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/azeite-oleo-e-vinagre/azeite-virgem-e-extra-virgem/azeite-virgem-extra-auchan-750-ml/3829993.html",
     "img": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwd97557e9/images/hi-res/003829993.jpg",
     "em": "2026-12-16",
-    "min90": 4.29,
-    "media90": 4.29,
+    "min90": 3.69,
+    "media90": 4.25,
     "dias": 14
    }
   },
